@@ -1,0 +1,89 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Bulk Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="MerchantBulkCreationController as showCase" ng-init="init()">
+    <div class="row">
+        <div class="alert alert-info">
+            <h3>Instructions</h3>
+            <ol type="1">
+                <li>You can <a href="assets/MerchantBulkUpload.xlsx" target="_blank" download> click here</a> to download a sample</li>
+                <li><a data-toggle="modal" data-target="#merch_inst"> click here</a> to view instructions</li>
+            </ol>
+        </div>
+    </div>
+    <div class="row">
+        <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <div class="panel-body">
+                <form name="bulkUpload" novalidate>
+                    <div class="form-group">
+                        <br>
+                        <div class="form-group">
+                            <span>Please Select a File</span> <label class="btn btn-primary" for="my-file-selector"> <input
+								id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching"
+								onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+								Browse File
+							</label> <span class='label label-info' id="upload-file-info"></span> <input type="hidden" ng-mode="merchId" /> <input type="hidden" ng-mode="instnId" /> <input type="hidden" ng-mode="eventId" />
+                            <br>
+                            <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                                <div ng-show="B_loading">
+                                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                </div>
+                                <p id="B_errorBox" class="hidden"></p>
+                            </div>
+                            <br><br>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="panel-footer">
+                            <div class="row">
+                                <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                                    <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+                                </div>
+                                <div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                                    <!-- <input type="button" value="Download Fee" class="btn-success btn "  ng-click="GenerateFeeRecords()" /> -->
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3  center">
+                                    <input type="submit" value="Upload" ng-click="uploadFile()" class="btn-success btn " ng-disabled="submitDisabled" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="merch_inst" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" ng-hide="modifyForm_data_flag" id="myModalLabel">Merchant Bulk Upload Instructions</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <br>
+                        <div class="alert alert-info">
+				            <h3>Instructions</h3>
+				            <ol type="1">
+                      <li>Sr. No    -	Serial number of records (Mandatory)</li>
+                      <li>Registration No	-	Unique Registration id of merchant.This id will be same as generated merchant id(Mandatory)</li>
+				                <li>Name	-	Name of the Merchant Being Onboarded (Mandatory)</li>
+								<li>Mobile No			-	10 Digit primary mobile number for the merchant. All the communication will be sent to this mobile number.(Mandatory)</li>
+              <!--  <li>License No    -License number  of merchant (Mandatory) </li>
+                <li>License Validity    -License  validity date  of merchant (Mandatory) </li> -->
+								<li>Bank Name			- Valid Name of the bank (Mandatory)	</li>
+								<li>Account No			- Valid bank account number of the merchant. All the payouts will be credited to this account. (Mandatory)</li>
+								<li>IFSC Code			- Valid IFSC code of the bank where the merchant account exists. (Mandatory)</li>
+            <!--    <li>Aadhaar No			- Valid Aadhaar number  of the merchant (Non Mandatory)</li> -->
+
+				            </ol>
+				        </div>
+                    </div>
+                </div>
+                <button style="display: none" data-dismiss="modal"></button>
+            </div>
+        </div>
+    </div>
+</div>

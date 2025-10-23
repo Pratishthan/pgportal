@@ -1,0 +1,575 @@
+
+{
+	"AP": {
+		"TDR": {
+			"label": "CHARGES SETUP",
+			"instn_id": "A514",
+			"hasCharges": false,
+			"hasKeys": true,
+			"keys": [
+				"AA"
+			],
+			"AA": {
+				"label": "BLEND RATE",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"AA"
+				],
+				"options": [
+					{
+						"value": "AA",
+						"desc": "BLEND RATE"
+					}
+				],
+				"Selected": {
+					"value": "AA",
+					"desc": "BLEND RATE"
+				},
+				"AA": {
+					"label": "Default",
+					"hasCharges": true,
+					"charge": [
+						{
+							"code": "TDR-A315",
+							"calc_src": "AA",
+							"ver": "001",
+							"srl_num": "001",
+							"range_start_value": 0,
+							"range_end_value": 999999999,
+							"calc_type": "PERCENTAGE",
+							"pct_value": 0,
+							"min_amt": 0,
+							"max_amt": 0,
+							"fix_value": 0,
+							"fixed_diff_flag": "F",
+							"mod_count": 1,
+							"Selected": {
+								"value": "AA",
+								"desc": "BLEND RATE"
+							},
+							"options": [
+								{
+									"value": "AA",
+									"desc": "BLEND RATE"
+								}
+							],
+							"id": "SYBEW9QB",
+							"$$hashKey": "object:2490"
+						}
+					],
+					"hasKeys": false
+				}
+			},
+			"CC": {
+				"label": "CREDIT CARD",
+				"hasCharges": false,
+				"hasKeys": false,
+				"keys": [
+					"CC"
+				],
+				"CC": {
+					"label": "CC DEFAULT",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"DC": {
+				"label": "DEBIT CARD",
+				"hasCharges": false,
+				"hasKeys": false,
+				"keys": [
+					"DC"
+				],
+				"DC": {
+					"label": "DC DEFAULT",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"NB": {
+				"label": "NET BANKING",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"NB"
+				],
+				"NB": {
+					"label": "NET BANKING",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"EM": {
+				"label": "EMI",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"EM"
+				],
+				"EM": {
+					"label": "EM",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"OW": {
+				"label": "OTHER WALLET",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"OW"
+				],
+				"OW": {
+					"label": "OTHER WALLET",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"UP": {
+				"label": "UPI",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"UP"
+				],
+				"UP": {
+					"label": "UPI",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"VA": {
+				"label": "VIRTUAL ACCOUNT",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"VA"
+				],
+				"VA": {
+					"label": "VIRTUAL ACC.",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"WT": {
+				"label": "FONEPAISA WALLET",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"WT"
+				],
+				"WT": {
+					"label": "FONEPAISA WALLET",
+					"hasCharges": true,
+					"charge": [
+						{
+							"code": "TDR-A315",
+							"calc_src": "WT",
+							"ver": "001",
+							"srl_num": "001",
+							"range_start_value": 0,
+							"range_end_value": 999999999,
+							"calc_type": "PERCENTAGE",
+							"pct_value": 0,
+							"min_amt": 0,
+							"max_amt": 0,
+							"fix_value": 0,
+							"fixed_diff_flag": "F",
+							"mod_count": 1,
+							"Selected": {
+								"value": "WT",
+								"desc": "FONEPAISA WALLET"
+							}
+						}
+					],
+					"hasKeys": false
+				}
+			},
+			"AM": {
+				"label": "DEBIT CARD WITH PIN",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"AM"
+				],
+				"AM": {
+					"label": "DEBIT CARD WITH PIN",
+					"hasCharges": true,
+					"charge": [
+						{
+							"code": "TDR-A315",
+							"calc_src": "AM",
+							"ver": "001",
+							"srl_num": "001",
+							"range_start_value": 0,
+							"range_end_value": 999999999,
+							"calc_type": "PERCENTAGE",
+							"pct_value": 0,
+							"min_amt": 0,
+							"max_amt": 0,
+							"fix_value": 0,
+							"fixed_diff_flag": "F",
+							"mod_count": 1,
+							"Selected": {
+								"value": "AM",
+								"desc": "DEBIT CARD WITH PIN"
+							}
+						}
+					],
+					"hasKeys": false
+				}
+			},
+			"CC-DE": {
+				"label": "CREDIT CARD",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"CC-DE"
+				],
+				"CC-DE": {
+					"label": "CC COMMERCIAL",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"CASH-POS": {
+				"label": "CASH@POS",
+				"hasCharges": true,
+				"hasKeys": false,
+				"keys": [
+					"CASH-POS"
+				],
+				"CASH-POS": {
+					"label": "CASH@POS",
+					"hasCharges": true,
+					"charge": [],
+					"hasKeys": false
+				}
+			},
+			"fund_sources": [
+				{
+					"label": "BLEND RATE",
+					"value": "AA",
+					"parent": "AA",
+					"selected": true,
+					"$$hashKey": "object:2440"
+				},
+				{
+					"label": "CREDIT CARD DEFAULT",
+					"value": "CC",
+					"parent": "CC",
+					"selected": false,
+					"$$hashKey": "object:2441"
+				},
+				{
+					"label": "CREDIT CARD AMEX",
+					"value": "CC-AMEX",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "CREDIT CARD DINERS",
+					"value": "CC-DCLUB",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "CREDIT CARD JCB",
+					"value": "CC-JCB",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "CREDIT CARD DISCOVER",
+					"value": "CC-DISCOVER",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "CREDIT CARD MAESTRO",
+					"value": "CC-MAESTRO",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "CREDIT CARD VISA",
+					"value": "CC-VISA",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "CREDIT CARD MASTER",
+					"value": "CC-MASTER",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "CREDIT CARD INTERNATIONAL",
+					"value": "CI",
+					"parent": "CC",
+					"selected": false
+				},
+				{
+					"label": "DEBIT CARD DEFAULT",
+					"value": "DC",
+					"parent": "DC",
+					"selected": false,
+					"$$hashKey": "object:2442"
+				},
+				{
+					"label": "DEBIT CARD VISA",
+					"value": "DC-VISA",
+					"parent": "DC",
+					"selected": false
+				},
+				{
+					"label": "DEBIT CARD MASTER",
+					"value": "DC-MASTER",
+					"parent": "DC",
+					"selected": false
+				},
+				{
+					"label": "DEBIT CARD RUPAY",
+					"value": "DC-RUPAY",
+					"parent": "DC",
+					"selected": false
+				},
+				{
+					"label": "DEBIT CARD MAESTRO",
+					"value": "DC-MAESTRO",
+					"parent": "DC",
+					"selected": false
+				},
+				{
+					"label": "UPI",
+					"value": "UP",
+					"parent": "UP",
+					"selected": false,
+					"$$hashKey": "object:2443"
+				},
+				{
+					"label": "NET BANKING",
+					"value": "NB",
+					"parent": "NB",
+					"selected": false,
+					"$$hashKey": "object:2444"
+				},
+				{
+					"label": "EMI",
+					"value": "EM",
+					"parent": "EM",
+					"selected": false,
+					"$$hashKey": "object:2445"
+				},
+				{
+					"label": "OTHER WALLET",
+					"value": "OW",
+					"parent": "OW",
+					"selected": false,
+					"$$hashKey": "object:2446"
+				},
+				{
+					"label": "VIRTUAL ACCOUNT",
+					"value": "VA",
+					"parent": "VA",
+					"selected": false,
+					"$$hashKey": "object:2447"
+				},
+				{
+					"label": "NB HDFC",
+					"value": "NB-HDFC",
+					"parent": "NB",
+					"selected": false
+				},
+				{
+					"label": "NB ICICI",
+					"value": "NB-ICICI",
+					"parent": "NB",
+					"selected": false
+				},
+				{
+					"label": "NB CITI",
+					"value": "NB-CITI",
+					"parent": "NB",
+					"selected": false
+				},
+				{
+					"label": "NB SBI",
+					"value": "NB-SBI",
+					"parent": "NB",
+					"selected": false
+				},
+				{
+					"label": "NB AXIS",
+					"value": "NB-AXIS",
+					"parent": "NB",
+					"selected": false
+				},
+				{
+					"label": "CC COMMERCIAL",
+					"value": "CC-DE",
+					"parent": "CC-DE",
+					"selected": false
+				},
+				{
+					"label": "CC PREMIUM",
+					"value": "CC-PR",
+					"parent": "CC-DE",
+					"selected": false
+				},
+				{
+					"label": "CC SUPER PREMIUM",
+					"value": "CC-SP",
+					"parent": "CC-DE",
+					"selected": false
+				},
+				{
+					"label": "CC INTERNATIONAL",
+					"value": "CC-CI",
+					"parent": "CC-DE",
+					"selected": false
+				},
+				{
+					"label": "CC AMEX",
+					"value": "CC-AMEX",
+					"parent": "CC-DE",
+					"selected": false
+				},
+				{
+					"label": "CASH@POS",
+					"value": "CASH-POS",
+					"parent": "CASH-POS",
+					"selected": false
+				}
+			],
+			"applPaySources": [
+				{
+					"label": "Credit Card",
+					"value": "CC",
+					"selected": true,
+					"$$hashKey": "object:2456"
+				},
+				{
+					"label": "Debit Card",
+					"value": "DC",
+					"selected": true,
+					"$$hashKey": "object:2457"
+				},
+				{
+					"label": "Debit Card with Pin",
+					"value": "AM",
+					"selected": true,
+					"$$hashKey": "object:2458"
+				},
+				{
+					"label": "UPI",
+					"value": "UP",
+					"selected": true,
+					"$$hashKey": "object:2459"
+				},
+				{
+					"label": "Net Banking",
+					"value": "NB",
+					"selected": true,
+					"$$hashKey": "object:2460"
+				},
+				{
+					"label": "EMI",
+					"value": "EM",
+					"selected": true,
+					"$$hashKey": "object:2461"
+				},
+				{
+					"label": "Other Wallet",
+					"value": "OW",
+					"selected": true,
+					"$$hashKey": "object:2462"
+				},
+				{
+					"label": "Virtual Account",
+					"value": "VA",
+					"selected": true,
+					"$$hashKey": "object:2463"
+				},
+				{
+					"label": "Credit Card International",
+					"value": "CI",
+					"selected": true,
+					"$$hashKey": "object:2464"
+				}
+			],
+			"conv_fee_policy": {
+				"Options": [
+					{
+						"Name": "Merchant",
+						"ID": "M",
+						"Label": "TDR"
+					},
+					{
+						"Name": "Consumer",
+						"ID": "C",
+						"Label": "CONVENIENCE FEE"
+					}
+				],
+				"SelectedOption": {
+					"Name": "Merchant",
+					"ID": "M",
+					"Label": "TDR"
+				}
+			},
+			"leftPanelVisited": {
+				"AA": {
+					"visited": true
+				},
+				"EM": {
+					"visited": false
+				},
+				"CC": {
+					"visited": false
+				},
+				"DC": {
+					"visited": false
+				},
+				"NB": {
+					"visited": false
+				},
+				"OW": {
+					"visited": false
+				},
+				"UP": {
+					"visited": false
+				},
+				"VA": {
+					"visited": false
+				},
+				"WT": {
+					"visited": false
+				},
+				"CC-DE": {
+					"visited": false
+				},
+				"CASH-POS": {
+					"visited": false
+				}
+			},
+			"apply_conv_fee": false
+		}
+	},
+	"PG": {
+		"TDR": {},
+		"CONVFEE": {}
+	},
+	"POS": {
+		"TDR": {}
+	}
+
+}

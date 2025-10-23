@@ -1,0 +1,150 @@
+[
+	{
+	"Name": "Andaman and nicobar islands",
+	 "code":"AN"
+	},
+	{
+	"Name": "Andhra pradesh",
+	 "code":"AP"
+	},
+	{
+	"Name": "Arunachal pradesh",
+	 "code":"AR"
+	},
+	{
+	"Name": "Assam",
+	 "code":"AS"
+	},
+	{
+	"Name": "Bihar",
+	 "code":"BR"
+	},
+	{
+	"Name": "Chandigarh",
+	 "code":"CH"
+	},
+	{
+	"Name": "Chhattisgarh",
+	 "code":"CT"
+	},
+	{
+	"Name": "Dadra and nagar haveli",
+	 "code":"DN"
+	},
+	{
+	"Name": "Daman and diu",
+	 "code":"DD"
+	},
+	{
+	"Name": "Delhi",
+	 "code":"DL"
+	},
+	{
+	"Name": "Goa",
+	 "code":"GA"
+	},
+	{
+	"Name": "Gujarat",
+	 "code":"GJ"
+	},
+	{
+	"Name": "Haryana",
+	 "code":"HR"
+	},
+	{
+	"Name": "Himachal pradesh",
+	 "code":"HP"
+	},
+	{
+	"Name": "Jammu and kashmir",
+	 "code":"JK"
+	},
+	{
+	"Name": "Jharkhand",
+	 "code":"JH"
+	},
+	{
+	"Name": "Karnataka",
+	 "code":"KA"
+	},
+	{
+	"Name": "Kerala",
+	 "code":"KL"
+	},
+	{
+	"Name": "Lakshadweep",
+	 "code":"LD"
+	},
+	{
+	"Name": "Madhya pradesh",
+	 "code":"MP"
+	},
+	{
+	"Name": "Maharashtra",
+	 "code":"MH"
+	},
+	{
+	"Name": "Manipur",
+	 "code":"MN"
+	},
+	{
+	"Name": "Meghalaya",
+	 "code":"ML"
+	},
+	{
+	"Name": "Mizoram",
+	 "code":"MZ"
+	},
+	{
+	"Name": "Nagaland",
+	 "code":"NL"
+	},
+	{
+	"Name": "Odisha",
+	 "code":"OR"
+	},
+	{
+	"Name": "Puducherry",
+	 "code":"PY"
+	},
+	{
+	"Name": "Punjab",
+	 "code":"PB"
+	},
+	{
+	"Name": "Rajasthan",
+	 "code":"RJ"
+	},
+	{
+	"Name": "Sikkim",
+	 "code":"SK"
+	},
+	{
+	"Name": "Tamil nadu",
+	 "code":"TN"
+	},
+	{
+	"Name": "Telangana",
+	 "code":"TG"
+	},
+	{
+	"Name": "Tripura",
+	 "code":"TR"
+	},
+	{
+	"Name": "Uttar pradesh",
+	 "code":"UP"
+	},
+	{
+	"Name": "Uttarakhand",
+	 "code":"UT"
+	},
+	{
+	"Name": "Uttaranchal",
+	 "code":"UT"
+	},
+	{
+	"Name": "West bengal",
+	 "code":"WB"
+	}
+]

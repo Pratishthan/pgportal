@@ -1,0 +1,25 @@
+angular
+  .module('theme.demos', [
+    'oc.lazyLoad',
+    'theme.demos.chartist_charts',
+    'theme.demos.sparkline_charts',
+    'theme.demos.dashboard',
+    'theme.demos.aTranCtrl',
+    'theme.demos.Payout_tran_hisA',
+    'theme.demos.payout_tranA',
+    'theme.demos.change_pwd',
+    'theme.demos.fsearch',
+    'theme.demos.split_transaction_ctrl',
+    'theme.demos.split_payout_hist_ctrl',
+    'theme.demos.bene_payout_tran_ctrl',
+    'theme.demos.collect_pay_aggr',
+    'theme.demos.FetchStoreCtrl',
+    'theme.demos.usersListing',
+    'theme.demos.resendmerchantCtrl',
+    'theme.demos.merchantInfoController',
+    'theme.demos.SubMerchantSearchCtrl',
+	'theme.demos.merchantSearch',
+	'theme.demos.BulkCollectPay',
+    'theme.demos.brl_listing_Ver',
+	'theme.demos.logout'
+  ]);

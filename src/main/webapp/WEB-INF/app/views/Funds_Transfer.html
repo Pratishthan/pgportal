@@ -1,0 +1,166 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">Funds Transfer</h1>
+</div>
+<div class="container-fluid" ng-controller="FundsTransferController" ng-init="init()">
+    <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+        <div class="panel-body">
+        	<div class="form-group row ">
+                <strong class="col-xs-offset-2 col-sm-offset-5 col-md-offset-4 col-lg-offset-6 col-xs-10 col-sm-6 col-md-4 col-lg-4 control-label text-right">
+					Available Balance :  (&#8377) <span ng-bind-html="walBal">0.00</span>
+				</strong>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Request ID </label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                        <input type="text" ng-disabled="requested" maxlength="32" ng-pattern="/^[a-zA-Z0-9_\-]+$/" ng-model="funds_transfer.request_id" name="request_id" id="request_id" class="form-control" placeholder="Request ID"> 
+                        <span id="searchclear" class="fa fa-times" ng-click="clear('request_id')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Account Name *</label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                        <input type="text" ng-disabled="requested" maxlength="100" ng-model="funds_transfer.acct_name" name="acct_name" id="acct_name" class="form-control" placeholder="Account Name"> 
+                        <span id="searchclear" class="fa fa-times" ng-click="clear('acct_name')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Account Number *</label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                        <input type="text" ng-disabled="requested" maxlength="24" ng-model="funds_transfer.acct_number" name="acct_number" id="acct_number" class="form-control" placeholder="Account Number"> 
+                        <span id="searchclear" class="fa fa-times" ng-click="clear('acct_number')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">IFSC Code *</label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                        <input type="text" ng-disabled="requested" maxlength="11" ng-model="funds_transfer.ifsc_code" name="ifsc_code" id="ifsc_code" class="form-control" placeholder="IFSC Code"> 
+                        <span id="searchclear" class="fa fa-times" ng-click="clear('ifsc_code')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Amount
+					*</label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                        <input type="number" ng-disabled="requested" ng-model="funds_transfer.amount" name="amount" id="amount" class="form-control" placeholder="Amount"> 
+                        <span id="searchclear" class="fa fa-times" ng-click="clear('amount')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Transfer Type
+					*</label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <select id="transfer_type" name="transfer_type" ng-model="funds_transfer.transfer_type">
+						<option value="" disabled>Transfer Type</option>
+						<option value="I">IMPS</option>
+						<option value="N">NEFT</option>
+						<option value="R">RTGS</option>
+					</select>
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class=""></p>
+            </div>
+            <div class="panel-footer">
+                <div class="row">
+                    <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                        <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+                    </div>
+                    <div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                        <!-- <input type="button" value="Download Fee" class="btn-success btn "  ng-click="GenerateFeeRecords()" /> -->
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3  center">
+                        <input type="button" ng-disabled="requested" value="Transfer" class="btn-success btn" ng-click="validateDtls()"/>
+                        <input type="button" id="genOtp" data-toggle="modal" data-target="#detail_modal" class="hidden"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+     <div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" ng-hide="modifyForm_data_flag" id="myModalLabel">Fund transfer Details </h4>
+                </div>
+                <div class="modal-body">
+                	<div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Fund Transfer Details *</label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Request ID :</label>
+                  		<label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="funds_transfer.request_id"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Account Name : </label>
+                  		<label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="funds_transfer.acct_name"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Account Number :</label>
+                  		<label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="funds_transfer.acct_number"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">IFSC Code :</label>
+                  		<label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="funds_transfer.ifsc_code"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Amount :</label>
+                  		<label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="funds_transfer.amount"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Enter OTP to validate*</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i></span> 
+                                	<input class="form-control" maxlength="6" type="text" name="otp" 
+                                		placeholder="OTP" ng-model="funds_transfer.otp" value=""> 
+								<span id="searchclear" class="fa fa-times" ng-click="clear('otp')"></span>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="form-group row">
+                        <div class="col-sm-12 col-md-8 col-lg-10">
+                        	<button type="button" ng-disabled="resendBlocked" ng-click="OTPReq('R')" class="btn-success btn btn-secondary  pull-right">Regenerate</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="M_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="M_errorBox" class="hidden"></p>
+                    </div>
+                    <div class="modal-footer row">
+	                    <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+	                        <button type="button" class="btn btn-secondary" id="close_mdl" data-dismiss="modal">Close</button>
+	                    </div>
+	                    <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+	                    	<button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+	                        <button type="button" ng-click="transfer()" class="btn-success btn btn-secondary ">Submit</button>
+	                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>   
+</div>

@@ -1,0 +1,280 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="InvCollectionCtrl" ng-init="init()">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-editbox" data-widget-controls=""></div>
+                <div class="panel-body">
+                    <form name="bulkUpload" class="form-horizontal row-border" novalidate>
+                   	   <div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+										<strong>Total Payments Collected</strong>
+									</label>
+									<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+										{{cons_amts.total_pymt_amt_for}}
+									</div>
+							</div>
+						</div>
+						<br><br>
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-6 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Split up</strong>
+								</label>
+							</div>
+						</div>
+                   		<div>
+					    	<table class="table table-striped table-bordered table-hover datatables">
+			                    <thead>
+			                        <tr>
+			                            <th>Invoice Id</th>
+			                            <th>Buyer Name</th>
+			                            <th>Instruction Amount</th>
+			                        </tr>
+			                    </thead>
+			                    <tr ng-repeat-start="req in requests">
+			                    	<tr ng-repeat="inv in req.inv_data">
+				                    	<td >{{ inv.inv_id }}</td>
+					                    <td class="center vertical-align-inherit" ng-if="$index==0" rowspan="{{req.inv_data.length}}">{{ req.buyer_name }}</td>			                        
+				                        <td class="center vertical-align-inherit" ng-if="$index==0" rowspan="{{req.inv_data.length}}" ng-bind-html="req.pmt_instr_total_amt_for"></td>
+				                    </tr>				                    
+			                    </tr>
+			                    <tr ng-if="0" ng-repeat-end></tr>
+			                </table>
+					    </div>
+                    	<div class="row" ng-if="showSplitUps">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-left" >
+									<button data-toggle="modal" data-target="#detail_modal" type="button" class="btn-primary btn btn-default text-left"  ng-click="cancelled()">Pymt Breakup</button>
+								</div>
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right" >
+									<button data-toggle="modal" data-target="#cash_modal" type="button" class="btn-primary btn btn-default text-left" ng-click="add_cash()">Add Cash Details</button>
+								</div>
+								
+							</div>
+							<br><br>
+						</div>
+						<div class="row">
+					        <div class="col-lg-4 col-lg-offset-7 col-md-4 col-md-offset-6 col-sm-6 col-sm-offset-4 hidden">
+					            <input type="submit" id="submit" value="Submit" style="margin-left: 2%; margin-right: 2%" class="btn-success btn pull-right" ng-click="updateCollectioinData()" />
+					        </div>
+					    </div>
+					    <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+					        <div ng-show="loading">
+					            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+					        </div>
+					        <p id="errorBox" class="hidden"></p>
+					    </div>
+                    </form>
+                </div>
+            </div>
+		      <div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+		        <div class="modal-dialog" role="document">
+		            <div class="modal-content">
+		                <div class="modal-header">
+		                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+		                    <h4 class="modal-title" id="myModalLabel">Collection Split up</h4>
+		                </div>
+		                <div class="modal-body">
+			                <div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+										<strong>Total Payments Collected</strong>
+									</label>
+									<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+										{{cons_amts.total_pymt_amt_for}}
+									</div>
+								</div>
+							</div>
+							<br>
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+										<strong>Cash </strong>
+									</label>
+									<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+										{{cons_amts.total_cash_amt_for}}
+									</div>
+								</div>
+							</div>
+							<br>
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+										<strong>Cheque </strong>
+									</label>
+									<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+										{{cons_amts.total_cheque_amt_for}}
+									</div>
+								</div>
+							</div>
+							<br>	
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+										<strong>Digital</strong>
+									</label>
+									<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+										{{cons_amts.total_pg_amt_for}}
+									</div>
+								</div>
+							</div>
+							<br>
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+										<strong>Account</strong>
+									</label>
+									<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+										{{cons_amts.total_account_amt_for}}
+									</div>
+								</div>
+							</div>
+							<div class="modal-footer row">
+		                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+		                        </div>
+		                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+		                            <button type="button"  data-dismiss="modal" class="btn-success btn btn-secondary">Close</button>
+		                        </div>
+		                    </div>
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+		    <div class="modal fade centered" id="alertBox" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="z-index:10000">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+		                    <h4 class="modal-title"  id="myModalLabel"></h4>
+		                </div>
+						<div class="modal-body">
+							<div ng-bind-html="alertBoxError"></div>
+						</div>
+						<div class="modal-footer" >
+							<button type="button" class="btn-primary btn btn-default text-left" data-dismiss="modal" ng-click="cancelled()">Cancel</button>
+							<button type="button" class="btn-primary btn btn-default text-right" data-dismiss="modal" ng-click="approved()">OK</button>
+						</div>
+					</div>
+				</div>
+			</div>
+				    
+		    <div class="modal fade" id="cash_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+		        <div class="modal-dialog" role="document">
+		            <div class="modal-content">
+		                <div class="modal-header">
+		                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+		                    <h4 class="modal-title"  id="myModalLabel">Cash Denomination</h4>
+		                </div>
+		                <div class="modal-body">
+					    	<div>
+					    		<div class="row">
+									<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+										<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+											<strong>Cash Collected</strong>
+										</label>
+										<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+											{{cons_amts.total_cash_amt_for}}
+										</div>
+									</div>
+								</div>
+								<br>
+					    		<div class="row">
+					    			<div class="col-xs-6 col-sm-6 col-md-4 col-md-4" ng-repeat="denom in denominatons">
+					    				<div class="col-xs-6 col-sm-6 col-md-6 col-md-6">
+					    					{{denom.denom}}
+					    				</div>
+					    				<div class="col-xs-6 col-sm-6 col-md-6 col-md-6">
+					    					<input class="form-control" onkeyup="numberMobile(event);" onkeypress="return allowNumeric(event)" type="tel" name="denom" placeholder="{{denom.denom}}" ng-model="denom.value" value="" ng-blur ="recalc()" ng-disabled="submitted">
+					    				</div>
+					    				<div class="hidden-md hidden-lg" ng-if="$index%2 == 1">
+						                	<div class="col-xs-12 col-sm-12 "><br></div>
+						              	</div>
+						              	<div class="hidden-xs hidden-sm" ng-if="$index%3 == 2">
+						                	<div class="col-md-12 col-lg-12z"><br></div>
+						              	</div>
+					    			</div>
+					    		</div>
+					    		<br>
+					    		<div class="row">
+									<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+										<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+											<strong>Total</strong>
+										</label>
+										<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 text-right">
+											{{tot_cash_denom_for}}
+										</div>
+									</div>
+								</div>
+								<br>
+					    		<div class="row">
+									<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+										<label class="col-xs-8 col-sm-8 col-md-3 col-lg-3 col-md-offset-3 col-lg-offset-3">
+				                           <strong>Remarks</strong>
+			                           </label>
+			                           <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6" style="text-align:left">
+											<input class="form-control"  type="text" name="denom" ng-disabled="submitted" placeholder="Remarks" ng-model="remarks" value="" >
+										</div>
+									</div>
+								</div>
+					    	</div>
+					    	<br>
+			                <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+				                 <div ng-show="M_loading">
+						            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+						        </div>
+		                        <p id="M_errorBox" class="hidden"></p>
+		                    </div>
+		                    <div class="modal-footer row">
+		                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-left">
+		                        <button type="button" data-dismiss="modal"  class="btn ">Close</button>
+		                        </div>
+		                        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
+		                            <button type="button" ng-click="cashDenomCheck()"  ng-disabled="submitted" class="btn-success btn btn-secondary">Submit</button>
+		                        </div>
+		                    </div>
+	                    </div>
+		            </div>
+		        </div>
+		    </div>
+		    <div class="modal fade" id="cheque_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+		        <div class="modal-dialog" role="document">
+		            <div class="modal-content">
+		                <div class="modal-header">
+		                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+		                    <h4 class="modal-title" id="myModalLabel">Cheques Collected</h4>
+		                </div>
+		                <div class="modal-body">
+					    	<div>
+					    		<div class="row">
+				    				<table class="table table-striped table-bordered table-hover datatables">
+					                    <thead>
+					                        <tr>
+					                            <th>Buyer Name</th>
+					                            <th>Cheque Amount</th>
+					                            <th>Cheque No</th>
+					                        </tr>
+					                    </thead>
+					                    <tr ng-repeat="req in chq_instr_list" >
+						                    <td>{{ req.buyer_name }}</td>
+						                    <td ng-bind-html="req.pmt_instr_orig_amt_for"></td>
+					                        <td>{{ req.addnl_info_for.cheque_no }}</td>
+					                    </tr>
+					                </table>
+				    			</div>
+					    	</div>
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+        </div>
+    </div>
+</div>

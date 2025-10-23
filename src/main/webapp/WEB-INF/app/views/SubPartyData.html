@@ -1,0 +1,85 @@
+<div class="page-heading">
+    <h1 class="col-sm-12">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="SubPartyData" ng-init="init()">
+    <form name="dateForm" novalidate>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class="hidden"></p>
+            </div>
+        </div>
+    </form>
+    <br />
+    <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+        <div class="panel-body panel-no-padding angular-dataTB">
+            <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                <thead>
+                    <tr>
+                        <th class="center">Sl. No</th>
+                        <th class="center">Instn Id</th>
+                        <th class="center">Code</th>
+                        <th class="center">Name</th>
+                        <th ng-hide="p_role=='003'" class="center noExport">Agents Linked</th>
+                    </tr>
+                </thead>
+                <tr ng-repeat="form_elements in subPartiesDataList">
+                    <td class="center">{{ $index+1 }} </td>
+                    <td class="center">{{ form_elements.party_instn_id }} </td>
+                    <td class="center">{{ form_elements.ext_id }} </td>
+                    <td class="center">{{ form_elements.party_name }} </td>
+                    <td ng-hide="p_role=='003'" class="center" data-priotity=""><a ng-click="showAgents($index)" data-toggle="modal" data-target="#agents_detail">View</a></td>
+                </tr>
+            </table>
+        </div>
+        </br>
+        </br>
+    </div>
+    <div class="modal fade" id="agents_detail" tabindex="-1" role="dialog"
+		aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<div class="pull-right ">
+						<button class="btn btn-primary pull-right" data-dismiss="modal"
+							aria-label="Close"><span aria-hidden="true">X</span>
+						</button>
+					</div>
+					<h4 class="modal-title" >Agents List for buyer : {{sub_party_id}}</h4>
+				</div>
+				<div class="modal-body">
+					<div class="row">
+			            <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+			                <div ng-show="M_loading">
+			                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+			                </div>
+			                <p id="M_errorBox" class="hidden"></p>
+			            </div>
+			        </div>
+					<table ng-hide="bank_detail_loading" cellpadding="0" cellspacing="0" border="0" id="bank_detail_table"
+						class="table table-striped table-bordered  dt-responsive width100">
+						<thead class="title_weight">
+							<tr>
+								<th class="center">Agent Id </th>
+								<th class="center">Agent Name </th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr ng-repeat="agent in agentList">
+								<td class="center">{{ agent.fmt_id }} </td>
+                    			<td class="center">{{ agent.first_name }} </td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="modal-footer">
+					<button  class="btn btn-secondary"
+						data-dismiss="modal">Close
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

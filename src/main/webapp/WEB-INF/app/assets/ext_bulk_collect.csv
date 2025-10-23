@@ -1,0 +1,4 @@
+email id,amount,payer name,payer mobile,due date,remarks,agent mobile,consumer reference number, expiry date,Invoice ID,Addnl Dtl1,Addnl Dtl2,Addnl Dtl3
+abc@tor.com,50,Harbhajan yadav,1234567890,dd-mm-yyyy,please pay,1234567890,ref1,dd-mm-yyyy,abc,,,
+dhoni@kuchhbhi.com,12,Dhoni chakraborty,1234567890,dd-mm-yyyy,please pay,1234567890,ref2,dd-mm-yyyy,def34,,,
+kumble@kuchbhi.com,23,Kumble nischal,1234567890,dd-mm-yyyy,please pay,1234567890,ref3,dd-mm-yyyy,inva34,,,

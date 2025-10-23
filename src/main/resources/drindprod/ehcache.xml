@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"	xsi:noNamespaceSchemaLocation="ehcache.xsd" updateCheck="true"
+	monitoring="autodetect" dynamicConfig="true">
+<diskStore path="java.io.tmpdir"/>
+
+<defaultCache
+maxElementsInMemory="1000"
+eternal="false"
+timeToIdleSeconds="120"
+timeToLiveSeconds="120"
+overflowToDisk="true"
+/>
+
+<cache name="ReferenceDetail"
+maxElementsInMemory="500"
+eternal="true"
+timeToIdleSeconds="0"
+timeToLiveSeconds="0"
+overflowToDisk="false"
+/>
+<cache name="HostConfiguration"
+maxElementsInMemory="500"
+eternal="true"
+timeToIdleSeconds="0"
+timeToLiveSeconds="0"
+overflowToDisk="false"
+/>
+<cache name="PropertyFile"
+maxElementsInMemory="500"
+eternal="true"
+timeToIdleSeconds="0"
+timeToLiveSeconds="0"
+overflowToDisk="false"
+/>
+<cache name="PartnerPGInterface"
+maxElementsInMemory="20"
+eternal="true"
+timeToIdleSeconds="0"
+timeToLiveSeconds="0"
+overflowToDisk="false"
+/>
+<cache name="InterfaceRequestTemplate"
+maxElementsInMemory="30"
+eternal="true"
+timeToIdleSeconds="0"
+timeToLiveSeconds="0"
+overflowToDisk="false"
+/>
+<cache name="InstitutionInterface"
+maxElementsInMemory="10"
+eternal="true"
+timeToIdleSeconds="0"
+timeToLiveSeconds="0"
+overflowToDisk="false"
+/>
+
+</ehcache>

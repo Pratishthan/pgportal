@@ -1,0 +1,92 @@
+<div class="page-heading row">
+	<div class=row>
+		<div class="col-sm-6">
+			<h1 class="col-sm-6">Accounts Verify Report</h1>
+		</div>
+		<div class="col-sm-6" ng-if="(p_instnClass=='14')">
+			<p class="pull-right" style="font-size: 14px;"><strong>Balance : (&#8377){{p_instnBalance}}</strong></p>
+		</div>
+	</div>
+</div>
+<div class="container-fluid" ng-controller="AcctVerifyTranCtrl" ng-init="init()">
+	<form novalidate>
+		<div class="row">
+			<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
+				<div><label class="title_weight"> Date range</label></div>
+				<div id="reportrange" style="width: 215px;height: 35px;">
+					<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span
+						id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+				</div>
+				<div ><label class="title_weight">Status</label></div>
+				<div>
+					<select  style="width: 215px;height: 35px;" id="STATUS" name="cars">
+						<option value="" >All </option>
+						<option value="successful">Successful </option>
+						<option value="pending">Pending </option>
+						<option value="failed">Failed </option>
+					</select>
+				</div>
+			</div>
+			<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
+				<div ><label class="title_weight">Batch ID</label></div>
+				<div >
+					<input type="text" ng-model="batch_id" placeholder="Enter batch id" style="width: 215px;height: 35px;" />
+				</div>
+				<div ><label class="title_weight">Request ID</label></div>
+				<div >
+					<input type="text" ng-model="request_id" placeholder="Enter request id" style="width: 215px;height: 35px;" />
+				</div>
+			</div>
+			<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4" >
+				</br></br>
+				<div>
+					<input type="submit" id="submit" value="Submit"  class="btn-success btn" ng-click="submitClicked()" />
+				</div>
+			</div>
+		</div>
+		<div class="row">
+		</div>
+		</br>
+		 <div class="col-sm-6 col-md-12 col-lg-12 has-success center">
+			<div ng-show="loader">
+				<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+			</div>
+			<p id="errorBox" class="hidden"></p>
+		  </div>
+    </form>
+	<div class="row" data-widget-group="group1" id="tabletoolsReversalDiv">
+		<div class="col-md-6 col-md-12 col-lg-12">
+			<div class="panel panel-default" id="panel-tabletools" data-widget='{"draggable":"true"}'>
+				<div class="panel-heading" >
+					<div class="panel-ctrls" data-actions-container="">
+					</div>
+				</div>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body panel-no-padding">
+					<table cellpadding="0" cellspacing="0" border="0"
+						class="table table-striped table-bordered datatables  dt-responsive width100"
+						id="tabletoolsReversal" style="width:100%">
+						<thead class = "thead">
+							<tr>
+								<th>Batch ID</th>
+								<th>Request ID</th>
+								<th>Request Date</th>
+								<th>Payment Reference</th>
+								<th>IFSC Code</th>
+								<th>Account Number</th>
+								<th>Account Name</th>
+								<th>Fee</th>
+								<th>Status</th>
+							</tr>
+						</thead>
+						<tbody class = "tbody">
+						</tbody>
+					</table>
+					<div class="panel-footer">
+					</div>
+				</div>
+				</div>
+			</div>
+		</div>
+	</div>	
+</div>

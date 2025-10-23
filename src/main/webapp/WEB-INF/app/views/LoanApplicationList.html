@@ -1,0 +1,92 @@
+<div class="page-heading">
+    <h1 class="col-sm-6  col-md-3 col-lg-3" id="invList">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="LoanListCtrl" ng-init="init()">
+    <form name="invListForm" novalidate>
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-6" >
+                <label class="col-xs-3 col-sm-4 col-md-4 col-lg-4 custom-label">Loan Request Date</label>
+                <div class="col-xs-9 col-sm-8 col-md-6 col-lg-6">
+                    <div id="reportrange">
+                        <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>
+                        &nbsp; <span id="date_range" ng-model="date_range"></span><b class="caret"></b>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br> <br>
+        <div class="form-group">
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+                    <input type="submit" id="submit" value="Search" class="btn-success btn" ng-click="search()" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class="hidden"></p>
+            </div>
+        </div>
+    </form>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="panel panel-default" id="panel-tabletools1">
+                <div class="panel-body panel-no-padding angular-dataTB">
+                    <table id="tabletoolsAll" datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" dt-instance="dtInstanceCallback" class="table table-striped table-bordered table-hover datatables" width="100%">
+                        <thead>
+                            <tr>
+                            	<th>Loan Appln. No.</th>
+                                <th>Applicant Type</th>
+                                <th>Applicant ID</th>
+                                <th>Applicant Name</th>
+                                <th>Applicant Master</th>
+                                <th>Loan Request Date</th>
+                                <th>Name</th>
+                                <th>Mobile No.</th>
+                                <th>Email</th>
+                                <th>Annual Turnover</th>
+                                <th>Amount</th>
+                                <th>PAN</th>
+                                <th>GSTIN</th>
+                            </tr>
+                        </thead>
+                        <tr ng-repeat="loan in loan_list">
+                            <td>{{ loan.loan_appln_no }}</td>
+                            <td>{{ loan.applicant_type_for }}</td>
+                            <td>{{ loan.applicant_id_for }}</td>
+                            <td>{{ loan.applicant_name_for }}</td>
+                            <td>{{ loan.applicant_master_for }}</td>
+                            <td  ng-bind-html="loan.loan_req_date_for"></td>
+                            <td>{{ loan.name}}</td>
+                            <td>{{ loan.mobile_num}}</td>
+                            <td>{{ loan.email_id}}</td>
+                            <td ng-bind-html="loan.annual_turnover_for"></td>
+                            <td ng-bind-html="loan.amount_for"></td>
+                            <td>{{ loan.pan}}</td>
+                            <td>{{ loan.gstin}}</td>
+                        </tr>
+                        <tfoot class="hidden">
+                            <tr>
+                                <td></td>
+                                <td><span id="tbl_footer"></span></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="panel-footer">
+                    <div>
+                        <div class="pull-right" ng-show="more_exists_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <div class="pull-right" ng-show="more_exists">
+                            <a><span ng-click="search('more')">More>></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

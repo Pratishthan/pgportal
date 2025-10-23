@@ -1,0 +1,138 @@
+<div ng-controller="calCtrl" ng-init="init()">
+	<div class="page-heading row">
+		<div class="col-xs-6 col-sm-6 col-lg-3">
+			<h1>Holiday Calendar</h1>
+		</div>
+		<div class="col-xs-6 col-sm-6 col-lg-4 center">
+			<div ng-show="loading">
+					<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+			</div>
+			<p ng-hide="loading" id="errorBox" class="hidden"></p>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-xs-12 col-md-12 col-sm-12 col-lg-12">
+			<form name="dateForm" novalidate>
+				<div class="row">
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-1 title_weight lebel_margin">Entity</div>
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+					   <div class="input-group">
+						  <select  class="select_width" ng-model="entity_id" ng-change="calander_selected(entity_id,cal_type,year,'F')" width="150%">
+							 <option value="" disabled>Entity</option>
+							 <option  ng-repeat="entity in entity_list" ng-value="entity.id">{{entity.name}}</option>
+						  </select>
+					   </div>
+					</div>
+					<!--REVIEW cal. type  -->
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-2 title_weight lebel_margin" >Calendar type</div>
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+					   <div class="input-group">
+						  <select ng-model="cal_type"  ng-change="calander_selected(entity_id,cal_type,year,'F')">
+							 <option value="" disabled>Calendar Type</option>
+							 <option  ng-repeat="cal in cal_type_list" ng-value="year.id">{{cal.name}}</option>
+						  </select>
+					   </div>
+					</div>
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-1 title_weight lebel_margin">Year</div>
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+					   <div class="input-group">
+						  <select ng-model="year" id="year" ng-change="calander_selected(entity_id,cal_type,year,'F')" >
+							 <option value="" disabled>Please Select Year</option>
+							 <option  ng-repeat="year in year_list" ng-value="year">{{year}}</option>
+						  </select>
+					   </div>
+					</div>
+				</div></br>
+			</form>
+		</div>
+		<div class="col-xs-12">
+			<div class="panel panel-default" id="panel-tabletools"
+					data-widget='{"draggable":"true"}'>
+					<div class="panel-heading hidden">
+						<div class="panel-ctrls" data-actions-container=""></div>
+					</div>
+					<div class="panel-editbox" data-widget-controls=""></div>
+					<div class="panel-body panel-no-padding">	
+						<table 
+							class="table table-striped table-bordered zoom_81"
+							id="tabletoolsAll">
+							<thead class="thead">
+								<tr>
+									<th>Month</th>
+									<th ng-click="toggle_column(1)">Su</th>
+									<th ng-click="toggle_column(2)">Mo</th>
+									<th ng-click="toggle_column(3)">Tu</th>
+									<th ng-click="toggle_column(4)">We</th>
+									<th ng-click="toggle_column(5)">Th</th>
+									<th ng-click="toggle_column(6)">Fr</th>
+									<th ng-click="toggle_column(7)">Sa</th>
+									
+									<th ng-click="toggle_column(8)">Su</th>
+									<th ng-click="toggle_column(9)">Mo</th>
+									<th ng-click="toggle_column(10)">Tu</th>
+									<th ng-click="toggle_column(11)">We</th>
+									<th ng-click="toggle_column(12)">Th</th>
+									<th ng-click="toggle_column(13)">Fr</th>
+									<th ng-click="toggle_column(14)">Sa</th>
+									
+									<th ng-click="toggle_column(15)">Su</th>
+									<th ng-click="toggle_column(16)">Mo</th>
+									<th ng-click="toggle_column(17)">Tu</th>
+									<th ng-click="toggle_column(18)">We</th>
+									<th ng-click="toggle_column(19)">Th</th>
+									<th ng-click="toggle_column(20)">Fr</th>
+									<th ng-click="toggle_column(21)">Sa</th>
+									
+									<th ng-click="toggle_column(22)">Su</th>
+									<th ng-click="toggle_column(23)">Mo</th>
+									<th ng-click="toggle_column(24)">Tu</th>
+									<th ng-click="toggle_column(25)">We</th>
+									<th ng-click="toggle_column(26)">Th</th>
+									<th ng-click="toggle_column(27)">Fr</th>
+									<th ng-click="toggle_column(28)">Sa</th>
+									
+									<th ng-click="toggle_column(29)">Su</th>
+									<th ng-click="toggle_column(30)">Mo</th>
+									<th ng-click="toggle_column(31)">Tu</th>
+									<th ng-click="toggle_column(32)">We</th>
+									<th ng-click="toggle_column(33)">Th</th>
+									<th ng-click="toggle_column(34)">Fr</th>
+									<th ng-click="toggle_column(35)">Sa</th>
+									
+									<th ng-click="toggle_column(36)">Su</th>
+									<th ng-click="toggle_column(37)">Mo</th>
+								</tr>
+							</thead>
+							<tbody class="tbody">
+							</tbody>
+						</table>
+				</div>
+			</div>
+		</div>
+		<div class="col-xs-12">
+			<form name="dateForm" novalidate>
+				<div class="row">
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-1 title_weight notes_head">Notes</div>
+					<div class="col-xs-6 col-sm-6 col-md-2 col-lg-2">
+					   <div class="input-group">
+						<textarea rows="4" cols="50" maxlength="2000" ng-model="remarks" placeholder="Enter notes for above calander">
+						</textarea>
+					   </div>
+					</div>
+					<div class="col-xs-6 col-sm-6 col-md-8 col-lg-8  center">
+						<input type="button" value="Save" class="btn-success btn remarks_input" id="save" ng-click="calander_selected(entity_id,cal_type,year,'I')" />
+					<div class="col-xs-6 col-sm-6 col-md-3 col-lg-3  pull-right box_legend">
+						<div class="row">
+							<span class="col-xs-offset-1 col-xs-1 col-sm-offset-1 col-sm-1 col-md-offset-1 col-md-1 col-lg-offset-1 col-lg-1 holiday">XX</span><span class="col-xs-7 col-sm-7 col-md-7 col-lg-7 title_weight" align=left>Holiday</span>
+						</div>
+						</br>
+						<div class="row">
+							<span class="col-xs-offset-1 col-xs-1 col-sm-offset-1 col-sm-1 col-md-offset-1 col-md-1 col-lg-offset-1 col-lg-1 working_day">XY</span><span class="col-xs-7 col-sm-7 col-md-7 col-lg-7 title_weight" align=left>Working Day</span>
+						</div>
+					 </div>
+					 </div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>

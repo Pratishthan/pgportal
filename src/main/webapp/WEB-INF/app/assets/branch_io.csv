@@ -1,0 +1,9 @@
+credit_transaction_id,transaction_date,branch_event_id,event,event_metadata,branch_identity_id,developer_identity,type,amount,branch_reward_rule_id,frequency,reward_rule_destination
+2.64284E+17,dd-mm-yyyy,2.64284E+17,Evt_Start,"{""ip"":""123.201.128.108"",""referrer_type"":""""}",2.5242E+17,8105447474,CREDIT_CONVERSION,25,2.51983E+17,everytime,REFERRING_USER
+2.64271E+17,dd-mm-yyyy,2.64271E+17,Evt_Start,"{""ip"":""110.227.213.145"",""referrer_type"":""""}",2.53876E+17,7204853405,CREDIT_CONVERSION,25,2.51983E+17,everytime,REFERRING_USER
+2.56094E+17,dd-mm-yyyy,2.56094E+17,Evt_Start,"{""ip"":""103.16.71.14"",""referrer_type"":""Consumer""}",2.56091E+17,7754089932,CREDIT_CONVERSION,5,2.51983E+17,unique,REFERRED_USER
+2.56094E+17,dd-mm-yyyy,2.56094E+17,Evt_Start,"{""ip"":""103.16.71.14"",""referrer_type"":""Consumer""}",2.5242E+17,8105447474,CREDIT_CONVERSION,10,2.51983E+17,everytime,REFERRING_USER
+2.55556E+17,dd-mm-yyyy,2.55556E+17,Evt_Start,"{""ip"":""122.169.85.76"",""referrer_type"":""Consumer""}",2.54107E+17,7754089932,CREDIT_CONVERSION,5,2.51983E+17,unique,REFERRED_USER
+2.55556E+17,dd-mm-yyyy,2.55556E+17,Evt_Start,"{""ip"":""122.169.85.76"",""referrer_type"":""Consumer""}",2.53876E+17,7204853405,CREDIT_CONVERSION,10,2.51983E+17,everytime,REFERRING_USER
+2.54506E+17,dd-mm-yyyy,2.54506E+17,Evt_Start,"{""ip"":""122.172.64.167"",""referrer_type"":""Merchant""}",2.52311E+17,7754089932,CREDIT_CONVERSION,5,2.51983E+17,unique,REFERRED_USER
+2.54506E+17,dd-mm-yyyy,2.54506E+17,Evt_Start,"{""ip"":""122.172.64.167"",""referrer_type"":""Merchant""}",2.5242E+17,8105447474,CREDIT_CONVERSION,10,2.51983E+17,everytime,REFERRING_USER

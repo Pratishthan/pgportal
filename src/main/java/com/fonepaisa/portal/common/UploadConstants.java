@@ -1,0 +1,78 @@
+package com.fonepaisa.portal.common;
+
+public class UploadConstants {
+
+	public static final String FILE_NAME = "__file_name";
+	public static final String UPLOAD_TIME = "__upload_time";
+	public static final String CONTENT_TYPE = "__content_type";
+	public static final String SIZE = "__size";
+	public static final String NAME = "__name";
+	public static final String CONTENT = "__content";
+	public static final String HEADERS = "__headers";
+	public static final String RECORDS = "__records";
+	public static final String RECORD_INDEX = "__idx";
+	public static final String FIELDS = "fields";
+	public static final String TYPE = "type";
+	public static final String STRING = "string";
+	public static final String DATE = "date";
+	public static final String AMOUNT = "amount";
+	public static final String COMPOSITE = "composite";
+	public static final String MAP = "map";
+	public static final String FIELD = "field";
+	public static final String DATEWITHTIME = "datewithtime";
+	public static final String FORMAT = "format";
+	public static final String DEFAULT = "default";
+	public static final String IGNORE_RULES = "ignore_rules";
+	public static final String RULE = "rule";
+	public static final String BLANK = "blank";
+	public static final String EQUAL = "equal";
+	public static final String NOT_EQUAL = "notequal";
+	
+	public static final String POS_PAYMENT_REPLAY = "001";
+	public static final String PAYMENTS_RECON = "002";
+	public static final String SUBSIDY_CREDIT = "003";
+	public static final String FARMER_CREATION = "004";
+	public static final String MERCHANT_CREATION = "005";
+    public static final String BANK_REFERENCE_UPDATE = "006";
+    public static final String ACFM_UPLOAD = "007";
+    public static final String FARMER_SMS_RESEND = "008";
+	public static final String ACCTS_PAYABLE_RECON = "009";
+    public static final String USER_ACTIVATE_OR_DEATCIVATE = "010";
+	public static final String CHARGES_BULK_EDIT="011";
+	public static final String BULK_COLLECT_PAY="012";
+	public static final String VALUE = "value";
+	public static final int IGNORE_RECORD = -1;
+	public static final String FILE_FORMAT = "file_format";
+	public static final String HEADER_KEYS = "headers";
+	public static final String INDEX_MAP = "index_map";
+	public static final String MAKER_NEEDED = "maker_needed";
+	public static final String ISNULL = "isnull";
+	public static final String BULK_COLLECT_PAY_ENTITY_ID="COLLECT_PAY";
+	public static final String UPLOAD_CLIENT = "UPLCNT";
+	public static final String FILEMETA = "filemeta";
+	public static final String MULTISHEETS = "multisheets";
+	public static final String STARTS_AT = "starts_at";
+	public static final String SHEETINFO = "sheetinfo";
+	public static final String CSV_SHEET = "csvsheet";
+	public static final String START_NUM="start";
+	public static final String END_NUM="end";
+	public static final String SHEET_NAME="name";
+	public static final String SHEETS = "sheets";
+	public static final String MAPPER = "mapper";
+	public static final String COMPRESS = "compress";
+	public static final String MASSAGE = "massage";
+	public static final String REGEX = "regex";
+	public static final String REGEX_OPERATION = "regex_operation";
+	public static final String REPLACEMENT = "replacement";
+	public static final String JSON = "json";
+	public static final String RULES = "rules";
+	public static final String PATTERN = "pattern";
+	public static final String ID = "id";
+	public static final String EXTRACT = "extract";
+	public static final String INDEX = "index";
+	public static final String URL = "url";
+	public static final String PARAMS = "params";
+	public static final String MATCH_REGEX = "M";
+	public static final String REPLACE_REGEX = "R";
+	
+}

@@ -1,0 +1,53 @@
+{
+  "fields": {
+	"payer_name": {
+		"field": "payer_name",
+		"type": "string"
+	},
+	"payer_mobile": {
+		"field": "payer_mobile",
+		"type": "string"
+	},
+	"email_id": {
+		"field": "email_id",
+		"type": "string"
+	},
+	"amount": {
+		"field": "amount",
+		"type": "amount"
+	},
+	"remarks": {
+		"field": "remarks",
+		"type": "string"
+	},
+	"agent_mobile": {
+		"field": "agent_mobile",
+		"type": "string"
+	},
+	"consumer_reference": {
+		"field": "consumer_reference_number",
+		"type": "string"
+	},
+	"expiry_date": {
+		"field": "expiry_date",
+		"format": "dd-MM-yyyy",
+		"type": "date"
+	},
+	"invoice_id": {
+		"field": "invoice_id",
+		"type": "string"
+	},
+	"addnl_dtl1": {
+		"field": "addnl_dtl1",
+		"type": "string"
+	},
+	"addnl_dtl2": {
+		"field": "addnl_dtl2",
+		"type": "string"
+	},
+	"addnl_dtl3": {
+		"field": "addnl_dtl3",
+		"type": "string"
+	}
+  }
+}

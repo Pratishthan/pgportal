@@ -1,0 +1,132 @@
+<div class="page-heading row">
+	<h1 class="col-sm-6">Reversal Management</h1>
+</div>
+<div class="container-fluid" ng-controller="ReversalMerCtrl" ng-init="init()">
+	<form name="dateForm" novalidate>
+		<div class="row">
+			<div class="col-xs-3 col-sm-3 col-md-2 col-lg-2 title_weight" style="margin-left:5px;margin-top:5px"> Date range</div>
+			<div id="reportrange" class="col-xs-8 col-sm-8 col-md-3 col-lg-3" style="width: 215px;">
+				<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span
+					id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+			 </div>
+		</div> </br>
+		<div class="row">
+			 <div class="col-xs-3 col-sm-3 col-md-2 col-lg-2 title_weight" style="margin-left:5px;margin-top:8px" >Status</div>
+			<div class="col-xs-8 col-sm-8 col-md-3 col-lg-3" style="margin-left:-12px;">
+				<select  style="width: 215px;" id="STATUS" name="cars">
+					<option value="Z" >All </option>
+					<option value="A">Approved </option>
+					<option value="D">Deleted </option>
+					<option value="F">Failed </option>
+					<option value="I">Open </option>
+					<option value="H">On Hold</option>
+					<option value="O">pending FP approval</option>
+					<option value="R">Reversed </option>
+				</select>
+			</div>
+			<div class="col-xs-8 col-sm-8 col-md-3 col-lg-2 pull-center">
+				<input type="submit" id="submit" value="Submit" style="margin-left: 2%;margin-right: 2%" class="btn-success btn pull-right" ng-click="submitClicked()" />
+			</div>
+		</div>
+		</br>
+		 <div class="col-sm-6 col-md-12 col-lg-12 has-success center">
+			<div ng-show="loader">
+				<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+			</div>
+			<p id="errorBox" class="hidden"></p>
+		  </div>
+    </form>
+	<div class="row" data-widget-group="group1" id="tabletoolsReversalDiv">
+		<div class="col-md-6 col-md-12 col-lg-12">
+			<div class="panel panel-default" id="panel-tabletools" data-widget='{"draggable":"true"}'>
+				<div class="panel-heading" >
+					<div class="panel-ctrls" data-actions-container="">
+					</div>
+				</div>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body panel-no-padding">
+					<table cellpadding="0" cellspacing="0" border="0"
+						class="table table-striped table-bordered datatables  dt-responsive width100"
+						id="tabletoolsReversal" style="width:100%">
+						<thead class = "thead">
+							<tr>
+								<th>Rev. Pay. Ref.</th>
+								<th>Orig. Pay. Ref.</th>
+								<th>Inv. ID</th>
+								<th>Status</th>
+								<th>Inv. Amt(&#8377)</th>
+								<th>Rev. Amt(&#8377)</th>
+								<th>Rev. Date</th>
+								<th>Initiated By</th>
+								<th>Select</th>
+								<th class="noExport">Aditional Detail</th>
+							</tr>
+						</thead>
+						<tbody class = "tbody">
+						</tbody>
+					</table>
+					<div class="panel-footer">
+						<!-- Button trigger modal -->
+						<!-- 
+						<div class="col-sm-2 col-md-2 col-lg-2">
+						<button type="button" class="btn btn-primary pull-left" data-toggle="modal" ng-click="setAction('I')" data-target="#myModal">
+						Retry
+						</button>
+						</div>
+						 -->
+						<div class="col-sm-2 col-md-2 col-lg-2">
+						<button type="button" class="btn btn-primary pull-left" data-toggle="modal" ng-click="setAction('D')" data-target="#myModal">
+						Delete
+						</button>
+						</div>
+					</div>
+				</div>
+				<!-- Modal -->
+				<div class="modal fade" id="myModal" tabindex="-1" role="dialog"
+					aria-labelledby="myModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<button type="button" class="close" data-dismiss="modal"
+									aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+							<h4 class="modal-title" id="myModalLabel">Reverse Payments status</h4>
+						</div>
+						<div class="modal-body">
+							<table cellpadding="0" cellspacing="0" border="0"
+								class="table table-striped table-bordered">
+								<thead style="font-weight:500">
+									<tr>
+										<th>Rev. Pay. Ref.</th>
+										<th>Orig. pay. ref.</th>
+										<th>Invoice Amount</th>
+										<th>Status</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr class="odd gradeX" ng-repeat="approve_data in c_data">
+										<td>{{approve_data.rev_pay_ref}}</td>
+										<td>{{approve_data.orig_pay_ref}}</td>
+										<td align="right">{{changeCurrencyFormat(approve_data.invoice_amt)}}</td>
+										<td>
+											<i class="fa fa-circle-o-notch fa-spin fa-2x" ng-show="approve_data.flag"></i>
+												<span ng-hide="approve_data.flag">{{approve_data.status}}</span>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary"
+								data-dismiss="modal">Close</button>
+						</div>
+						</div>
+					</div>
+				</div>
+				<!--  -->
+				</div>
+			</div>
+		</div>
+	</div>	
+</div>

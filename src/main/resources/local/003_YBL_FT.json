@@ -1,0 +1,104 @@
+{
+	"ignore_rules": [
+		{
+			"field": "urn",
+			"rule": "blank"
+		},
+		{
+			"field": "bank_resp_num",
+			"rule": "blank"
+		}
+	],
+	"fields": {
+		"urn": {
+			"field": "URN",
+			"type": "string"
+		},
+		"bank_resp_num": {
+			"field": "UNIQUE RESPONSE NUMBER",
+			"type": "string"
+		},
+		"bank_ref": {
+			"field": "BANKREFERENCENUMBER",
+			"type": "string"
+		},
+		"acc_no": {
+			"field": "BENEFICIARYACCOUNTNO",
+			"type": "string"
+		},
+		"acc_ifsc": {
+			"field": "BENEFICIARYIFSC",
+			"type": "string"
+		},
+		"acc_name": {
+			"field": "BENEFICIARYNAME",
+			"type": "string"
+		},
+		"acc_name_in_bank": {
+			"field": "BENE BANK ACCOUNT NAME",
+			"type": "string"
+		},		
+		"cr_dr": {
+			"field": "DRCR FLAG",
+			"type": "map",
+			"map": {
+				"CREDIT": "C",
+				"DEBIT": "D"
+			}
+		},
+		"bank_remarks": {
+			"field": "NARRATION",
+			"type": "string"
+		},		
+		"order":{
+			"field": "ORD",
+			"type": "string"
+		},
+		"status": {
+			"field": "PAYMENT STATUS",
+			"type": "map",
+			"map": {
+				"COMPLETED": "C",
+				"SENT_TO_BENEFICIARY": "P",
+				"FAILED": "F"
+			}
+		},
+		"mode": {
+			"field": "PAYMENT TYPE",
+			"type": "map",
+			"map": {
+				"IMPS": "I",
+				"NEFT": "N"
+			}
+		},
+		"bank_return_remarks": {
+			"field": "RETURN REASON",
+			"type": "string"
+		},	
+		"remarks": {
+			"field": "RMTR TO BENE NOTE",
+			"type": "string"
+		},	
+		"transaction_date_str": {
+			"field": "TXN DATE",
+			"format": "dd/MM/yyyy kk:mm:ss a",
+			"type": "datewithtime"
+		},
+		"transaction_amt": {
+			"field": "AMOUNT",
+			"type": "amount"
+		},
+		"failure_reason":{
+			"field": "REASON OF FAILURE",
+			"type": "string"
+		},
+		"addnl_info1": {
+			"type": "composite",
+			"fields": [
+				"ROWNUM",
+				"RUNNING BALANCE",
+				"COD ACCT NO"
+			]
+		}
+	}
+}

@@ -1,0 +1,78 @@
+<div class="page-heading">
+	<h1 class="col-sm-6">Multiple Fee Requests</h1>
+</div>
+<div class="container-fluid" ng-controller="schoolDataSetupController"
+	ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls" data-actions-container=""
+						data-action-collapse='{"target": ".panel-body"}'></div>
+				</div>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body">
+					<form action="{{ projectName + '/download/school_fees_list' }}"
+						method="post" target="payout_iframe" id="school_bulk_feesDW"
+						class="form-horizontal">
+						<div class="col-sm-offset-3 form-group">
+							<div class="form-group">
+								<label class="col-sm-4 control-label pull-left">Standard
+									</label>
+								<div class="col-sm-10">
+								   <div ng-repeat="std in all_standards">
+								     <div class="col-sm-2">
+								       <input type="checkbox" id="{{std}}">
+								       </select>
+								     </div>
+								   </div>
+<!-- 									<select id="School_Standard" name="School_Standard"
+										class="form-control" ng-model="School_Standard" required>
+										<option value="">Standard</option>
+										<option ng-repeat="std in all_standards" value="{{std.std}}">{{std.std_desc}}</option>
+									</select>
+ -->								</div>
+								<div class="col-sm-2">
+									<select id="School_Section" name="School_Section"
+										class="form-control" ng-model="School_Section">
+										<option value="">Section</option>
+										<option ng-repeat="section in all_sections"
+											value="{{section}}">{{section}}</option>
+									</select>
+								</div>
+							</div>
+							<div class="form-group">
+								<label class="col-sm-4 control-label">Fee Type *</label>
+								<div class="col-sm-8 col-md-6">
+									<select id="fee_req" name="remarks" class="form-control"
+										ng-model="fee_req" required>
+										<option value="">Select Fee type</option>
+										<option ng-repeat="Fee_type in all_Fee_types"
+											value="{{Fee_type}}">{{Fee_type}}</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+								<div ng-show="loading">
+									<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+								</div>
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8 ">
+									<input type="button" value="Clear"
+										class="btn-default btn pull-left" ng-click="reloadCtrlr()" />
+									<input type="submit" value="Download"
+										class="btn-success btn pull-right" />
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

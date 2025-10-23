@@ -1,0 +1,184 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Update Fee Templates List</h1>
+</div>
+<div class="container-fluid" ng-controller="UpdateFeeTempsController as showCase" ng-init="init()">
+    <div class="row">
+        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead>
+                        <tr>
+                            <th>Serial No</th>
+                            <th>Fee Type</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Add
+                                <button type="submit" data-toggle="modal" data-target="#detail_modal" ng-click="add_new()" class="btn btn-success">
+											<i class="fa fa-plus"></i>
+										</button>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tr ng-repeat="fee_list in all_Fee_temps">
+                        <td>{{ fee_list.index }}</td>
+                        <td>{{ fee_list.fee }}</td>
+                        <td>{{ fee_list.fee_desc }}</td>
+                        <td>{{ fee_list.fee_amt }}</td>
+                        <td>
+                            <button type="button" ng-click="modifyForm_data($index)" ng-disabled="new_form_created" data-toggle="modal" data-target="#detail_modal" style="background-color: #e0e0e0; border-color: #e0e0e0" class="btn">
+										<i class="fa fa-edit"></i>
+									</button>
+                            <button type="button" ng-click="removeForm_data($index)" class="btn">
+										<i class="fa fa-trash-o"></i>
+									</button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="row hidden">
+                <div class="col-lg-8 col-lg-offset-1 col-md-8 col-md-offset-1 col-sm-10">
+                    <span style="font-weight: 600">Deleting or Updating any
+								Fee type which has active invoices will render them
+								unsearchable. Pls check before you do the same.</span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-lg-offset-7 col-md-4 col-md-offset-6 col-sm-6 col-sm-offset-4">
+                <input type="submit" id="submit" value="Save Changes" style="margin-left: 2%; margin-right: 2%" class="btn-success btn pull-right" ng-click="updateParams()" />
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+            <div ng-show="loading">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="errorBox" class="fa hidden"></p>
+        </div>
+        <br> <br>
+    </div>
+
+    <div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" ng-hide="modifyForm_data_flag" id="myModalLabel">Add New Fee Templates</h4>
+                    <h4 class="modal-title" ng-show="modifyForm_data_flag" id="myModalLabel">Modify Fee Templates</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row hidden">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Serial
+							No *</label>
+                        <div class="col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="ser_no" placeholder="Serial No" ng-disabled="modifyForm_data_flag" ng-model="Form_Datatobeadded.index" value=""> <span id="searchclear" class="fa fa-times" ng-click="clear('index')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Fee
+							Template Name *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" maxlength="5" type="text" name="Fee Template" placeholder="Fee Template" ng-model="Form_Datatobeadded.fee" value=""> <span id="searchclear" class="fa fa-times" ng-click="clear('fee')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Fee
+							Template Description *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" maxlength="50" type="text" placeholder="Fee Template Description" ng-model="Form_Datatobeadded.fee_desc" value=""> <span id="searchclear" class="fa fa-times" ng-click="clear('fee_desc')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Late Fee Applicable ?*</label>
+                        <div class="col-sm-8 col-md-6 col-lg-4">
+                            <div class="input-group">
+                                <input type="checkbox" ng-model="Form_Datatobeadded.late_Fee_appl" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row" ng-show="Form_Datatobeadded.late_Fee_appl">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Max No of days late Fee can be applied *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                <input class="form-control" maxlength="50" type="text" name="fieldName" placeholder="Max No of days late Fee can be applied" ng-model="Form_Datatobeadded.late_Fee_Outer_Limit" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('late_Fee_Outer_Limit')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-grpoup row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Add
+							Fee Types </label>
+                    </div><br><br>
+                    <div>
+                        <div ng-repeat="fee_temps in Form_Datatobeadded.fee_temps">
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-md-6 col-lg-6 control-label">Fee
+									Type {{$index +1}} *</label>
+                                <div class="col-sm-8 col-md-6  col-lg-6">
+                                    <div class="input-group">
+                                        <select class="form-control" ng-model="fee_temps.fee" ng-change="feeTypeChanged($index)">
+											<option value="">Select Fee type</option>
+											<option ng-selected="Fee_type.fee == fee_temps.fee"
+												ng-repeat="Fee_type in all_Fee_types"
+												value="{{Fee_type.fee}}">{{Fee_type.fee_desc}}</option>
+										</select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-sm-4 col-md-6 col-lg-6 control-label">Fee
+									Amount {{$index +1}} *</label>
+                                <div class="col-sm-6 col-md-5  col-lg-5">
+                                    <div class="input-group">
+                                        <span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> <input class="form-control" maxlength="50" type="number" name="fieldName" placeholder="Fee Amount {{$index +1}}" ng-model="fee_temps.fee_amt" value="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2 col-md-1 col-lg-1">
+                                    <button type="button" ng-click="removeTemp($index)" class="btn btn-danger" style="margin-top: 0px">
+										<i class="fa fa-trash-o"> </i>
+									</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-sm-2 col-md-1 col-lg-1 col-sm-offset-4 col-md-offset-6 col-lg-offset-6 ">
+                                <button type="submit" data-toggle="modal" ng-click="addNewTemp()" class="btn btn-success">
+									<i class="fa fa-plus">Add Fee Type</i>
+								</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12 has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="M_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="M_errorBox" class="fa hidden"></p>
+                    </div>
+                    <div class="modal-footer row">
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="addForm_Data_modal()" ng-hide="modifyForm_data_flag" class="btn-success btn btn-secondary ">Save</button>
+                            <button type="button" ng-click="modifyForm_Data_modal()" ng-show="modifyForm_data_flag" class="btn-success btn btn-secondary ">UPDATE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

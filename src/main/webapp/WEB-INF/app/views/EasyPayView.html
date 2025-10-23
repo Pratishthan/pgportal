@@ -1,0 +1,461 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">EasyPay Services</h1>
+</div>
+<div class="container-fluid" ng-controller="EasyPayViewController as showCase" ng-init="init()">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-heading">
+                    <h3 class="center" ng-hide="Form_modify">Existing Forms</h3>
+                    <h3 class="center" ng-show="Form_modify">Form Detail</h3>
+                </div>
+                <div class="panel-body">
+                    <div id="view_form" ng-hide="Form_modify">
+                        <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="loading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="errorBox" class="hidden"></p>
+                        </div>
+                        <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered hover">
+                            <thead>
+                                <tr>
+                                    <th>Form ID</th>
+                                    <th>Form Description</th>
+                                    <th>Edit</th>
+                                </tr>
+                            </thead>
+                            <tr ng-repeat="form_elements in View_Forms">
+                                <td>{{ form_elements.form_id }} </td>
+                                <td>{{ form_elements.description }} </td>
+                                <td ng-click="modify(form_elements.form_id)"><a>Edit</a></td>
+                            </tr>
+                        </table>
+                        <br><br>
+                        <div class="row">
+                            <div class="col-xs-12 center">
+                                <input type="button" value="New Form" class="btn btn-success" ng-click="newForm()" ng-hide="Form_modify" />
+                            </div>
+                        </div>
+                        <div class="col-sm-12 has-success" style="text-align: center; margin: 1em;display:none" ng-show="M_URL_show">
+                            <span id="Mdeatiled_urlD" class="success-found" style="font-weight: bold;font-size: medium;">"Please Copy the following Lines of code into your html Page to enable Easy Pay"</span><br>
+                            <div>
+                                <span id="Mdeatiled_url1"></span><br>
+                                <span id="Mdeatiled_url2"></span><br>
+                                <span id="Mdeatiled_url3"></span><br><br><br>
+                                <span id="Mdeatiled_url4">*{form_id}* replace this with form ID </span><br>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="update_form" ng-show="Form_modify">
+                        <div class="row">
+                            <i class="fa fa-arrow-circle-left fa-2x fa-pull-left" ng-click="view_forms()" aria-hidden="true"></i>
+                        </div>
+                        <div class="form-horizontal">
+                            <div class="form-group row " ng-show="Update_flag">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Form Number</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+										<i class="fa fa-link"></i>
+									</span>
+                                        <input type="text" ng-maxlength="25" ng-model="Form_ID" name="Form_ID" class="form-control" placeholder="Enter The Form ID" ng-readonly=true>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row ">
+                                <h5 class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Payment Details :</h5>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Form desc *</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+										<i class="fa fa-pencil"></i>
+									</span>
+                                        <input type="text" name="Form_desc" ng-disabled="new_form_created" ng-model="Form_desc" class="form-control" placeholder="Enter The Form desc/header">
+                                        <span id="searchclear" class="fa fa-times" ng-click="clear('Form_desc')"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Success URL Redirection *</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+										<i class="fa fa-pencil"></i>
+									</span>
+                                        <input type="text" name="S_URL" ng-disabled="new_form_created" ng-model="S_URL" class="form-control" placeholder="Enter The Success URL where consumer is to be redirected">
+                                        <span id="searchclear" class="fa fa-times" ng-click="clear('S_URL')"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Failure URL Redirection *</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+										<i class="fa fa-pencil"></i>
+									</span>
+                                        <input type="text" name="F_URL" ng-disabled="new_form_created" ng-model="F_URL" class="form-control" placeholder="Enter the Failure URL where consumer is to be redirected">
+                                        <span id="searchclear" class="fa fa-times" ng-click="clear('F_URL')"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Merchant Name *</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+										<i class="fa fa-pencil"></i>
+									</span>
+                                        <input type="text" name="M_name" ng-disabled="new_form_created" ng-model="M_name" class="form-control" placeholder="Enter the Merchant name which has to be displayed">
+                                        <span id="searchclear" class="fa fa-times" ng-click="clear('M_name')"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label pull-left">Is Amount Editable ?</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <input type="checkbox" ng-disabled="new_form_created" ng-model="Amount_editable_flag">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Default Amount</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+										<i class="fa fa-inr"></i>
+									</span>
+                                        <input type="number" name="Invoice_amount" ng-disabled="new_form_created" ng-model="Invoice_amount" class="form-control" placeholder="Enter The Default Amount">
+                                        <span id="searchclear" class="fa fa-times" ng-click="clear('Invoice_amount')"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Email address if special notifications required</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <span class="input-group-addon">
+										<i class="fa fa-inr"></i>
+										</span>
+                                        <input type="text" ng-model="merchant_email" maxlength="256" name="emailId" class="form-control" placeholder="Email Id">
+                                        <span id="searchclear" class="fa fa-times" ng-click="clear('merchant_email')"></span>
+                                    </div>
+                                </div>
+                            </div>
+							<div class="form-group row" >
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label pull-left">Data Preview Before payment ?</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <input type="checkbox" ng-disabled="new_form_created" ng-model="data_preview_flag">
+                                    </div>
+                                </div>
+                            </div>
+							<div class="form-group row"  ng-show="data_preview_flag">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label pull-left">Terms Conditions available?</label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <input type="checkbox" ng-disabled="new_form_created" ng-model="terms_cond_flag">
+                                    </div>
+                                </div>
+                            </div>
+							 <div class="form-group row" ng-show="terms_cond_flag && data_preview_flag">
+                                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label pull-left">Add /Edit Terms Conditions </label>
+                                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                                    <div class="input-group">
+                                        <button type="button" ng-click="addOrEditTermsAndCond()" data-toggle="modal" ng-disabled="new_form_created" data-target="#t_and_c_modal"  class="btn"><i class="fa fa-edit"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+							
+                            <div class="row">
+                                <div class="col-xs-12 left title_weight" style="font-size: 1.2em;">Customer Details:</div>
+                            </div>
+                            </br>
+                            <div>
+                                <form class="form-inline">
+                                    <table datatable="ng" dt-options="dtOptions_1" dt-column-defs="dtColumnDefs_1" class="table table-striped table-bordered hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Field Name</th>
+                                                <th>Field Mand</th>
+                                                <th>Min Len</th>
+                                                <th>Max Len</th>
+                                                <th>type</th>
+                                                <th>Data type</th>
+                                                <th>Default value</th>
+                                                <th>Hint Text</th>
+                                                <th>Desc</th>
+                                                <th>editable</th>
+                                                <th>Add <button type="submit" data-toggle="modal" ng-disabled="new_form_created" data-target="#detail_modal" ng-click="add_new()" class="btn btn-success"><i class="fa fa-plus"></i></button></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr ng-repeat="aYouData in Form_Data">
+                                                <td>{{ aYouData.ID }} </td>
+                                                <td>{{ aYouData.fieldName }} </td>
+                                                <td>{{ aYouData.fieldMandatory_c }} </td>
+                                                <td>{{ aYouData.minLen }} </td>
+                                                <td>{{ aYouData.maxLen }} </td>
+                                                <td>{{ aYouData.type }} </td>
+                                                <td>{{ aYouData.IP_TYPE }} </td>
+                                                <td>{{ aYouData.value }} </td>
+                                                <td>{{ aYouData.placeholder }} </td>
+                                                <td>{{ aYouData.desc }} </td>
+                                                <td>{{ aYouData.editable_c }} </td>
+                                                <td>
+                                                    <button type="button" ng-click="modifyForm_data($index)" ng-disabled="new_form_created" data-toggle="modal" data-target="#detail_modal" style="background-color:#e0e0e0;border-color:#e0e0e0" class="btn"><i class="fa fa-edit"></i></button>
+                                                    <button type="button" ng-click="removeForm_data($index)" ng-disabled="new_form_created" class="btn btn-danger"><i class="fa fa-trash-o"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </form>
+                            </div>
+                        </div>
+                        <br><br>
+                        <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="loading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="errorBox1" class="hidden"></p>
+                            <p id="final_URL" class="hidden">
+                                <span id="deatiled_urlD" class="success-found" style="font-weight: bold;font-size: medium;"></span><br>
+                                <span id="deatiled_url1"></span><br>
+                                <span id="deatiled_url2"></span><br>
+                                <span id="deatiled_url3"></span><br><br><br>
+								<span id="deatiled_url4">Note: In case of dynamic amount please pass the amount by appending the amount in following format '?amt=11.50' at the end of URL in href</span><br>
+                            </p>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6 pull-right">
+                                <input type="button" value="Cancel" class="btn pull-left" ng-click="view_forms()" ng-show="Form_modify" style="margin-left: 40px;" />
+                            </div>
+                            <div class="col-xs-6 pull-left" ng-show="Update_flag">
+                                <input type="submit" value="Update Form" ng-click="update()" class="btn-success btn pull-right" />
+                            </div>
+                            <div class="col-xs-6 pull-left" ng-hide="Update_flag">
+                                <input type="submit" value="Create Form" ng-click="create()" ng-disabled="new_form_created" class="btn-success btn pull-right" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <!-- container-fluid -->
+        </div>
+    </div>
+    <div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+                    <h4 class="modal-title" ng-hide="modifyForm_data_flag" id="myModalLabel">Add New Customer Detail Field</h4>
+                    <h4 class="modal-title" ng-show="modifyForm_data_flag" id="myModalLabel">Modify Customer Detail Field</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">ID *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+                                <input class="form-control" type="text" name="id" placeholder="id" ng-model="Form_Datatobeadded.ID" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('id')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">field Name *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+                                <input class="form-control" type="text" name="fieldName" placeholder="fieldName" ng-model="Form_Datatobeadded.fieldName" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('fieldName')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Is the field Mandatory?</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <input type="checkbox" ng-model="Form_Datatobeadded.fieldMandatory_c">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Select Type of Field *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <select class="form-control" id="type" ng-model="Form_Datatobeadded.type">
+									<option value="">Select Type</option>
+									<option value="input_box">input_box</option>
+								</select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Select Type Of Input box *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <select class="form-control" id="IP_TYPE" ng-model="Form_Datatobeadded.IP_TYPE" ng-change="IPTypehasChanged()">
+											<option value="">Select Input Type</option>
+											<option value="text">Text</option>
+											<option value="number">Number</option>
+											<option value="tel">Tel</option>
+											<option value="email">email</option>
+											<option value="dropdown">dropdown</option>
+								</select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-hide="selectOption">Default value</label>
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-show="selectOption">DropDownValues</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+                                <input class="form-control" id="modal_value" name="value" placeholder="value" ng-model="Form_Datatobeadded.value" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('value')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row" ng-show="selectOption">
+                        <div class="col-sm-8 col-md-6 col-lg-6 col-sm-offset-4 col-md-offset-6 col-lg-offset-6">
+                            <span> Note: Please Enter comma seperated values which needs to be shown in dropdown </span>
+                        </div>
+                    </div>
+                    <div class="form-group row" >
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Hint Text For a Input box *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+                                <input type="text" class="form-control" name="placeholder" placeholder="placeholder" ng-model="Form_Datatobeadded.placeholder" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('placeholder')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Description For the Input Box</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+                                <input type="text" class="form-control" name="desc" placeholder="desc" ng-model="Form_Datatobeadded.desc" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('desc')"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group row" ng-hide="selectOption">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Is the input Box editable?</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <input type="checkbox" ng-model="Form_Datatobeadded.editable_c">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row" ng-hide="selectOption">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Minimum Length</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+
+                            <div class="input-group">
+                                <span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+                                <input type="number" onkeypress="return allowNumeric(event)" class="form-control" name="minLen" placeholder="minLen" ng-model="Form_Datatobeadded.minLen" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('minLen')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row" ng-hide="selectOption">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Maximum Length</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+                                <input type="number" onkeypress="return allowNumeric(event)" class="form-control" name="maxLen" placeholder="maxLen" ng-model="Form_Datatobeadded.maxLen" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('maxLen')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="M_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="M_errorBox" class="hidden"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary pull-left" data-dismiss="modal">Close</button>
+                        <button type="button" ng-click="addForm_Data_modal()" ng-hide="modifyForm_data_flag" class="btn-success btn btn-secondary pull-right">ADD</button>
+                        <button type="button" ng-click="modifyForm_Data_modal()" ng-show="modifyForm_data_flag" class="btn-success btn btn-secondary pull-right">UPDATE</button>
+                        <button style="display:none" id="data_model_close" data-dismiss="modal"></button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+	
+	
+	
+	<div class="modal fade" id="t_and_c_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" ng-hide="modifyForm_data_flag" id="myModalLabel">Add/Edit Terms And Conditions</h4>
+                </div>
+                <div class="modal-body">
+					 <div class="form-group row" ng-hide="selectOption">
+                        <label class="col-sm-4 col-md-4 col-lg-4 control-label">Does this Contain HTML content?</label>
+                        <div class="col-sm-8 col-md-8  col-lg-8">
+                            <div class="input-group">
+                                <input type="checkbox" ng-model="html_content_flag_temp">
+                            </div>
+                        </div>
+                   </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-4 col-lg-4  control-label">Terms And Conditions *</label>
+                        <div class="col-sm-8 col-md-8 col-lg-8">
+                            <div class="input-group">
+								<textarea class="form-control" style="resize:none" rows="13" cols="50" ng-model="t_and_c_data_temp" value=""></textarea>
+                            </div>
+                        </div>
+                    </div>
+				</div>
+				<div class="modal-footer">
+					<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-left">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+					</div>
+					<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 text-right">
+						<button type="button" ng-click="update_t_and_c()" class="btn-success btn btn-secondary "  data-dismiss="modal">Save</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>	
+	
+</div>

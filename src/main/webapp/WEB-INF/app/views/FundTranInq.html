@@ -1,0 +1,260 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Funds Transfer Enquiry</h1>
+</div>
+<div class="container-fluid" ng-controller="FundTranInqController" ng-init="init()">
+    <div class="row">
+        <div>
+            <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2 " style="margin-top:8px ">Transaction Status</div>
+            <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+                <select id="status" name="status" class="col-xs-12 col-sm-12 col-md-12 col-lg-11" ng-model="status">
+                    <option value="">All</option>
+                    <option value="FPF">Insufficient Wallet Balance</option>
+                    <option value="P">Pending With Bank</option>
+                    <option value="G" ng-show="fpoper_tab">Pending With FP</option>
+                    <option value="S">Transferred Successfully</option>
+                    <option value="R">Reversed Transactions</option>
+                    <option value="F">Failed Transactions</option>
+                </select>
+            </div>
+        </div>
+       <div class="hidden-md hidden-lg">
+               <div class="col-xs-12 col-sm-12 "><br></div>
+            </div>
+        <div>
+            <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2  " style="margin-top:5px">Client Reference</div>
+            <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+                <input class="col-xs-12 col-sm-12 col-md-12 col-lg-11" type="text" placeholder="Enter client reference" style="padding-top: 4px;padding-bottom: 4px;" ng-model="request_id">
+            </div>
+        </div>
+    </div>
+   </br>
+    <div class="row">
+        <div>
+            <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2 " style="margin-top:5px">Date Range</div>
+            <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+                <div id="reportrange" class="col-xs-12 col-sm-12 col-md-12 col-lg-11">
+                    <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+                </div>
+            </div>
+        </div>
+        <div class="hidden-md hidden-lg">
+               <div class="col-xs-12 col-sm-12 "><br></div>
+            </div>
+        <div>
+            <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2 " style="margin-top:5px" ng-show="fpoper_tab">Merchant Name/ID</div>
+            <div ng-show="fpoper_tab" class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+                <input class="col-xs-12 col-sm-12 col-md-12 col-lg-11" type="text" id="auto" placeholder="Enter merchant name/id" style="padding-top: 4px;padding-bottom: 4px;" ng-model="merchant_name" ng-keyup="SearchMerchant()">
+            </div>
+        </div>
+    </div>
+  </br>
+    <div class="row">
+        <div>
+            <div ng-show="fpoper_tab" class="col-xs-12 col-sm-4 col-md-12 col-lg-2 " style="margin-top:5px">Bank UTR</div>
+            <div ng-show="fpoper_tab" class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+                <input class="col-xs-12 col-sm-12 col-md-12 col-lg-11" type="text" placeholder="Enter bank UTR " style="padding-top: 4px;padding-bottom: 4px;" ng-model="bank_reference" />
+            </div>
+        </div>
+        <div class="hidden-md hidden-lg">
+               <div class="col-xs-12 col-sm-12 "><br></div>
+            </div>
+        <div>
+            <div ng-show="fpoper_tab" class="col-xs-12 col-sm-4 col-md-12 col-lg-2  " style="margin-top:5px">FP URN</div>
+            <div ng-show="fpoper_tab" class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+                <input class="col-xs-12 col-sm-12 col-md-12 col-lg-11" type="text" placeholder="Enter URN " style="padding-top: 4px;padding-bottom: 4px;" ng-model="urn" />
+            </div>
+        </div>
+    </div>
+    </br>
+    <br>
+    <div class="row">
+        <div class="center">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+                <input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="clearForm()" ng-disabled="loading" />
+
+                <input type="submit" id="submit" value="Search" ng-disabled="loading" class="btn-success btn primary-button" ng-click="fetchRecs()" />
+
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+            <div ng-show="loading">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="errorBox" class="hidden"></p>
+        </div>
+    </div>
+    </br>
+    <div class="form-group row" ng-show="transfer_amount">
+        <strong class="col-lg-offset-9 col-xs-12 col-sm-12 col-md-12 col-lg-3  control-label text-right">
+            Total Amount Transfer : &#8377 <span ng-bind-html="total_transfer">0.00</span>
+        </strong>
+
+    </div>
+    <div class="row">
+        <div class="panel panel-default" id="panel-tabletools1">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" dt-instance="dtInstanceCallback" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Request Date</th>
+                            <th ng-show="fpoper_tab">Merchant Id</th>
+                            <th>Client Reference</th>
+                            <th ng-show="fpoper_tab">FP URN</th>
+                            <th>Bank UTR</th>
+                            <th>Status</th>
+                            <th>Acc Name</th>
+                            <th>Acc Number</th>
+                            <th>IFSC</th>
+                            <th>Transfer Type</th>
+                            <th>Tran Amt(&#8377)</th>
+                            <th>Fees(&#8377)</th>
+                            <th>Failure Reason</th>
+                            <th>Remarks</th>
+                            <th data-priority="1" class="center" ng-show="reverse_tab">Reverse<input type="checkbox" ng-model="settings.selectAll"></th>
+                        </tr>
+                    </thead>
+                    <tr ng-repeat="form_elements in tran_list">
+                        <td>{{ $index+1 }} </td>
+                        <td ng-bind-html=form_elements.invoice_date_for> </td>
+                        <td ng-show="fpoper_tab">{{ form_elements.instn_id }} </td>
+                        <td>{{ form_elements.reference }} </td>
+                        <td ng-show="fpoper_tab">{{ form_elements.bank_urn }}</td>
+                        <td>{{ form_elements.bank_ref }} </td>
+                        <td>{{ form_elements.status_desc }}<span ng-show="fpoper_tab">
+                                <span ng-show="form_elements.retry">
+                                    <a ng-click="retryCashout($index)"><i class='fa fa fa-undo'></i></a>
+                                </span>
+                                <span ng-show="form_elements.check_status">
+                                    <a ng-click="checkStatus($index)"><i class='fa fa fa-refresh'></i></a>
+                                </span></span></td>
+                        <td>{{ form_elements.acct_name }} </td>
+                        <td>{{ form_elements.acct_number }} </td>
+                        <td>{{ form_elements.ifsc_code }} </td>
+                        <td>{{ form_elements.tran_type }} </td>
+                        <td ng-bind-html=form_elements.transfer_amount_for></td>
+                        <td ng-bind-html=form_elements.fees_for></td>
+                        <td>{{ form_elements.failure_reason }}</td>
+                        <td>{{form_elements.remarks}}</td>
+                        <td class="center" ng-show="reverse_tab">
+                            <input type="checkbox" ng-show="form_elements.reverse" ng-model="form_elements.result" ng-change="checkForCommonUrn(form_elements.result,$index)">
+                        </td>
+                    </tr>
+                </table>
+                <div class="panel-footer">
+                    <div>
+                        <div class="pull-right" ng-show="more_exists_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+
+                        <div class="pull-right" ng-show="more_exists">
+                            <a><span ng-click="fetchRecs(true)">More>></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <div class="row">
+        <div class="col-lg-offset-8 col-lg-4 ">
+
+            <input type="submit" value="Reverse" ng-hide="hide_button" ng-disabled="reverse_flg" class="btn-success btn" style="width:12em;margin-right:17px" ng-click="displayModalWindow()" data-toggle="modal" data-target="#detail_modal1" />
+
+            <input type="submit" value="Reverse with Charges" ng-hide="hide_button" ng-disabled="reverse_with_chrg" class="btn-success btn" style="width:12em;margin-left:17px" ng-click="displayModalWindow('Y')" data-toggle="modal" data-target="#detail_modal1" />
+
+        </div>
+    </div>
+    <div class="modal fade" id="detail_modal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <h4 class="modal-title" id="myModalLabel" ng-hide="reverse_flg">Reverse Cashout</h4>
+                    <h4 class="modal-title" id="myModalLabel" ng-show="reverse_flg">Reverse Cashout With Charges</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+                            <div class="panel-body panel-no-padding angular-dataTB">
+                                <table datatable="ng" dt-options="dtOptions1" dt-column-defs="dtColumnDefs1" class="table table-striped table-bordered table-hover datatables" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th ng-show="fpoper_tab">Merchant Id</th>
+                                            <th>Client Reference</th>
+                                            <th ng-show="fpoper_tab">FP URN</th>
+                                            <th>Bank UTR</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tr ng-repeat="form_elements in arr_listx">
+                                        <td>{{ $index+1 }} </td>
+                                        <td ng-show="fpoper_tab">{{ form_elements.instn_id }} </td>
+                                        <td>{{ form_elements.reference }} </td>
+                                        <td ng-show="fpoper_tab">{{ form_elements.utr_number }}</td>
+                                        <td>{{ form_elements.bank_ref }} </td>
+
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="M_loading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="M_errorBox" class="hidden"></p>
+                        </div>
+                    </div>
+                    <div class="modal-footer row">
+
+                        <div class="row" ng-hide="hide_error_table">
+                            <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+                                <div class="panel-body panel-no-padding angular-dataTB">
+                                    <table datatable="ng" dt-options="dtOptions2" dt-column-defs="dtColumnDefs2" class="table table-striped table-bordered table-hover datatables" width="100%">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No</th>
+                                                <th>FP URN</th>
+                                                <th>Error Message</th>
+                                            </tr>
+                                        </thead>
+                                        <tr ng-repeat="error_detail in err_list">
+                                            <td>{{ $index+1}}</td>
+                                            <td>{{ error_detail.urn}}</td>
+                                            <td>{{ error_detail.resp_msg }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                            <button type="button" class="btn btn-secondary" ng-click="closeModal()" data-dismiss="modal">Close</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right" ng-hide="reverse_flg">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="reverse_fn()" ng-disabled="disable_flag" class="btn-success btn btn-secondary ">Reverse</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right" ng-show="reverse_flg">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="reverse_fn('Y')" ng-disabled="disable_flag" class="btn-success btn btn-secondary ">Reverse with charges </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </br></br></br>
+</div>

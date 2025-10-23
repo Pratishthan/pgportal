@@ -1,0 +1,176 @@
+<div class="page-heading row">
+   <h1 class="col-xs-6 col-sm-6 col-md-3 col-lg-3 ">Create Invoice</h1>
+</div>
+<div class="container-fluid" ng-controller="createInvoiceController" ng-init="init()">
+	<div class="modal fade" id="alertBox" role="dialog">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content">
+				<div class="modal-body">
+					<p>{{alertBoxError}}</p>
+				</div>
+				<div class="modal-footer" style="padding: 6px">
+					<button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="modal fade" id="confirmBox" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+					<center>
+					<table border="0" width="80%" cellpadding="10">
+						<tr>
+							<td colspan="3">
+								<h3 style="color:#0090c6;text-align:center">Thank You</h3>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="3" class="succ_msg" style="color:#f48220;text-align:center">
+								<strong>Invoice Created Successfully</strong>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="3">&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td width="40%"><b>Buyer Name</b></td>
+							<td width="30%"><b>Invoice ID</b></td>
+							<td width="30%" style="text-align:right"><b>Invoice Amount  (&#8377)</b></td>
+						</tr>
+						<tr>
+							<td colspan="3">&nbsp;
+							</td>
+						</tr>
+						<tr>
+							<td>{{inv_success_data.party_name}}</td>
+							<td>{{inv_success_data.inv_id}}</td>
+							<td class="pull-right">{{inv_success_data.inv_amt}}</td>
+						</tr>
+						<tr>
+							<td colspan="3">&nbsp;
+							</td>
+						</tr>
+					</table> 
+					</center>
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="L_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p class="M_errorBox" class="hidden"></p>
+                    </div>
+                    <div class="modal-footer row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+                            <button type="button" id="data_model_close" data-dismiss="modal" class="btn-success btn btn-secondary ">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls">
+						<div style="height:3em">
+						</div>
+					</div>
+				</div>
+				<div class="panel-body">
+				<fieldset ng-disabled="isSaving">
+					<form role="form" ng-model="createInvForm" id="createInvForm" name="createInvForm" class="form-horizontal" ng-submit="submit(createInvForm.$valid)" novalidate>
+						<div class="form-group">
+						 <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+							<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4">Buyer Name *</label>
+							<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+							 	<input class="form-control" type="search" ng-change="handlePartyOnChange()" value="" id="party_id"  ng-model="party_id" placeholder="Buyer Name *" >
+							</div>
+						  </div>
+					      <div class="hidden-md hidden-lg">
+			                <div class="col-xs-12 col-sm-12 "><br></div>
+			              </div>
+						  <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+							<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4">Invoice ID *</label>
+							<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+								<input type="search" name="inv_id" class="form-control" placeholder="Enter invoice ID" ng-required="required" ng-model="inv_id" id="" name="inv_id" maxlength="40" ng-maxlength="40" ng-pattern="/^[a-zA-Z0-9][a-zA-Z0-9/-]*$/">
+							</div>
+						  </div>
+						</div>
+						
+						<div class="form-group">
+						  <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+							<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4">Invoice Date *</label>
+							<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+								<input type="text" id="inv_date" name="inv_date" ng-model="inv_date" class="form-control" ng-required="required" ng-change="handlePymtDueDateOnChange()"/>
+							</div>
+						  </div>
+						   <div class="hidden-md hidden-lg">
+			                <div class="col-xs-12 col-sm-12 "><br></div>
+			              </div>
+						  <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+							<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4">Invoice Amount *</label>
+							<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+								<input type="search" class="form-control" placeholder="Enter total invoice amount" ng-required="required" ng-model="inv_amt" id="inv_amt" name="inv_amt" maxlength="21" ng-maxlength="21" ng-pattern="/^[0-9]+(\.[0-9][0-9])?$/">
+							</div>
+						  </div>
+						</div>
+						
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+								<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4">Payment Due (days) *</label>
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+									<input type="search" id="inv_party_due_date_offset" name="inv_party_due_date_offset" class="form-control" placeholder="Enter no. of days" ng-model="inv_party_due_date_offset" ng-blur="handlePymtDueDateOnChange()" ng-required="required" maxlength="3" ng-maxlength="3" ng-pattern="/^[1-9][0-9]{0,2}$/">
+								</div>
+							</div>
+							<div class="hidden-md hidden-lg">
+			                	<div class="col-xs-12 col-sm-12 "><br></div>
+			              	</div>
+							<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+								<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4">Due Date</label>
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+									<input type="text" id="due_date" name="due_date" ng-model="due_date" class="form-control" readonly disabled />
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+								<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4">Remarks</label>
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+									<input type="search" class="form-control" id="inv_remarks" name="inv_remarks" placeholder="Enter additional information" ng-model="inv_remarks" maxlength="100" ng-maxlength="100" ng-pattern="/^[a-zA-Z0-9 ]+$/">
+								</div>
+							</div>
+						</div>
+						
+						<div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+							<div ng-show="loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+							<p id="errorBox" class="hidden"></p>
+						</div>
+						
+						<div class="form-group">
+				        	<div class="row">
+				                <div class="center">
+				            		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+				                		<input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="reloadCtrlr()" ng-disabled="loading"/>
+										
+				                		<input type="submit" id="submit" value="Create" ng-disabled="loading" class="btn-success btn primary-button" ng-click="createInvoice()"/>
+				            		</div>
+				        		</div>
+				            </div>
+						</div>
+					</form>
+				</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> <!-- container-fluid -->
+</div>
+

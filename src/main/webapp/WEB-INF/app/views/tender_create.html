@@ -1,0 +1,245 @@
+<div class="page-heading">
+    <h1 class="col-md-3">Add Single Tender</h1>
+</div>
+<div class="container-fluid" ng-controller="TenderCreateCtrl" ng-init="init()">
+   <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+         <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <div class="panel-body">
+               <fieldset ng-disabled="isSaving">
+                  <form role="form" ng-model="tender"  name="tender" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+                     <div class="form-group">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender ID*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-pencil"></i>
+                              </span>
+							  <input type="text" name="tender_id" ng-model="tender.id" ng-maxlength="16" ng-pattern="/^[a-zA-Z0-9  \. \, \\ \- \_ ]+$/" class="form-control" placeholder="Enter Tender ID" required>
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('tender_id')"></span>
+                           </div>
+						   	<div class="col-sm-4 col-sm-offset-4 has-error">
+								<p ng-show="tender.tender_id.$dirty && tender.tender_id.$invalid" class="help-block">Invalid Tender ID.</p>
+							</div>
+                        </div>
+                     </div>
+                     <div class="form-group">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Name*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-pencil"></i>
+                              </span>
+                              <input type="text" name="tender_name" ng-maxlength="25" ng-pattern="/^[a-zA-Z0-9 \s \. \, \! \- ]+$/" ng-model="tender.name"  class="form-control" placeholder="Enter Tender Name"  required>
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('tender_name')"></span>
+                           </div>
+						   	<div class="col-sm-4 col-sm-offset-4 has-error">
+								<p ng-show="(tender.tender_name.$dirty && tender.tender_name.$invalid )" class="help-block">Invalid Tender Name.</p>
+							</div>
+                        </div>
+                     </div>
+					 <div class="form-group">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Description*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-pencil"></i>
+                              </span>
+                              <textarea rows="4" name="tender_description" ng-maxlength="256" ng-model="pay_req.description" ng-pattern="/^[a-zA-Z0-9 \s \. \, \! \- ]+$/" class="form-control" placeholder="Enter Tender Description"  required/>
+                            
+                           </div>
+						   <div class="col-sm-4 col-sm-offset-4 has-error">
+								<p ng-show="(tender.tender_description.$dirty && tender.tender_description.$invalid)" class="help-block">Invalid Tender Description.</p>
+							</div>
+                        </div>
+                     </div>
+                     <div class="form-group" >
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Start Date*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-calendar"></i>
+                              </span>
+                              <input name="start_date" id="start_date" class="col-xs-6 col-sm-4" style="height: 37px;">
+							  <div class="col-xs-offset-2 input-group bootstrap-timepicker timepicker pull-right" >
+									<span class="input-group-addon" id="time_clicked1" style="height: 37px;"><i class="fa fa-clock-o"></i></span>
+									<input id="timepicker1" type="text" class="form-control input-small" style="height: 37px;">
+							  </div>
+                           </div>
+						   	<div class="col-sm-offset-6 col-sm-offset-4 has-error">
+								<p ng-show="tender.start_date_invalid" class="help-block">Invalid tender start date.</p>
+							</div>
+                        </div>
+                     </div>
+					 <div class="form-group" >
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender End Date*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-calendar"></i>
+                              </span>
+                              <input  name="end_date" id="end_date" class="col-xs-6 col-sm-4" style="height: 37px;"/>
+							  <div class="col-xs-offset-2 input-group bootstrap-timepicker timepicker pull-right" >
+									<span class="input-group-addon" id="time_clicked2" style="height: 37px;"><i class="fa fa-clock-o"></i></span>
+									<input id="timepicker2" type="text" class="form-control input-small" style="height: 37px;">
+							  </div>
+                           </div>
+						   	<div class="col-sm-offset-6 col-sm-offset-4 has-error">
+								<p ng-show="tender.end_date_valid" class="help-block">Invalid tender end date.</p>
+							</div>
+                        </div>
+                     </div>
+					<button id="FEE" class="hidden" data-toggle="modal" data-target="#FEEMODEL"></button>
+					<div class="form-group row">
+						<h5 class="col-xs-6 col-sm-4 col-md-4 col-lg-$ control-label">Add Fees</h5>
+						<button type="submit" data-toggle="modal" data-target="#FEEMODEL" ng-click="add_new_fee()" class="btn btn-success" style="margin-top: 11px;">
+							<i class="fa fa-plus"></i>
+						</button>
+					</div>
+					 <div class="form-group" ng-show="show_fee_table">
+						<label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Fees</label>
+						<div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+							<table cellpadding="0" cellspacing="0" border="0"
+									class="table table-striped table-bordered datatables dt-responsive width100"
+									id="tabletoolsAll" >
+									<!-- -->
+								<thead class="thead">
+									<tr>
+										<th>Fee Name</th>
+										<th>Default Amount(&#8377)</th>
+										<th>Fee Type</th>
+									</tr>
+								</thead>
+								<tbody class="tbody" >
+									<tr ng-repeat="indiv_fee in fee_list">
+										<td>{{indiv_fee.name}}</td>
+										<td class="pull-right">{{changeCurrencyFormat(indiv_fee.amount)}}</td>
+										<td>{{getDescription(indiv_fee.type)}}</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					 <div class="form-group" ng-show="submitted">
+							<div class="col-sm-12" style="text-align:center;margin:1em;">
+								<div  ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+								<p class="col-sm-offset-4 col-sm-8 col-md-6" id="errorBox1"></p>
+							</div>
+					  </div>
+					  <div class="form-group">
+                        <div class="row">
+                           <div class="col-xs-7 col-sm-7 col-md-7 col-lg-7 center" ng-show="new_tender">
+                              <input type="submit" value="Create" class="btn btn-success pull-right" ng-click="create_template()"/>
+                           </div>
+						   <div class="col-xs-7 col-sm-7 col-md-7 col-lg-7 center" ng-hide="new_tender">
+                              <input type="submit" value="Create New" class="btn btn-success pull-right" ng-click="reloadCtrlr()"/>
+                           </div>
+						 </div>
+					  </div>
+                  </form>
+               </fieldset>
+            </div>
+         </div>
+      </div>
+   </div>
+   <!-- Modal -->
+	<div class="modal fade" id="FEEMODEL" tabindex="-1" role="dialog"
+		aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Add Fee
+						<button align=right type="button" class="btn btn-primary pull-right" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+						</button>
+					</h4>
+				</div>
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-sm-offset-1 col-xs-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 control-label">Select Fee Type</label>
+								<div class="col-xs-9">
+									<div class="input-group">
+										<select class="form-control" ng-model="fee_type" id="fee_type" ng-options="x.name for x in source_of_funds" style="margin-top: 0px;width: 330px;">
+											<option value="" disabled>Please Select Fee type</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-offset-1 col-xs-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 control-label">Fee Name*</label>
+								<div class="col-xs-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> <input type="text" ng-pattern="/^[a-zA-Z0-9 \s \. \, \! \- ]+$/" 
+											ng-model="fee_name" class="form-control"
+											placeholder="Enter Fee Name" required="required" ></input>
+											<span id="searchclear" class="fa fa-times"
+											ng-click="clear('C')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-offset-1 col-xs-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 control-label">Amount</label>
+								<div class="col-xs-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-inr"></i>
+										</span> <input type="number" id="amount_field" ng-pattern="/^\d+(\.)?(\d)?(\d)?$/" 
+											ng-model="fee_amount" class="form-control"
+											placeholder="Amount" required="required"></input>
+											<span id="searchclear" class="fa fa-times"
+											ng-click="clear('C')"></span>
+									</div>
+								</div>
+								<div class="col-xs-offset-4 has-error">
+									<p ng-show="((fee_amount < 0))"
+										class="help-block">Negative amount not allowed.</p>
+									<p class="help-block" ng-show="(fee_amount == undefined)">Please enter amount with 2 decimal places</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-offset-1 col-xs-9">
+							<div class="form-group row">
+								<p class="col-sm-offset-3 col-xs-9" id="errorBox2"></p>
+							</div>
+						</div>
+					</div>
+					<!--
+					<div class="row">
+						<div class="col-sm-offset-1 col-xs-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 control-label">Refundable</label>
+								<div class="col-xs-9">
+									<div class="input-group">
+										<input type="checkbox" ng-model="fee_refundable"></input>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					-->
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-success pull-left" style="margin-left: 100px;" ng-click="crete_this_fee()">
+					Create Fee</button>
+					<button type="button" class="btn btn-success" data-dismiss="modal" style="margin-right: 100px;">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Modal -->
+</div>

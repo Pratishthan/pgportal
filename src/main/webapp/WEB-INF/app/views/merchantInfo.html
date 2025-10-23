@@ -1,0 +1,862 @@
+<div class="page-heading" ng-controller="resendmerchantCtrl" ng-init="init()">
+	<div class="row">
+		<div class="col-xs-4">
+			<a ng-href="{{hist}}" ng-show="hist_aval"> <i class="fa fa-arrow-circle-left fa-2x fa-pull-left" style="margin-top: 4px" aria-hidden="true"></i></a><h1 >Merchant Details</h1>
+		</div>
+		<div class="col-xs-4 resend_merchant_detail center" style="margin-top: 9px;">
+			<div ng-show="loading">
+				<i class="fa fa-circle-o-notch fa-spin fa-2x center"></i>
+			</div>
+			<p  id="errorBox" class="hidden center"></p>
+		</div>
+		<div class="col-xs-4 resend_merchant_detail">
+			<p class="btn-group" style="display:block" ng-show="true">
+				<button class="btn pull-right" style="background: currentColor" ng-click="send_merchant_detail()">
+					<span style="color:cornsilk">Resend Merchant Detail</span>
+				</button>
+			</p>
+		</div>
+	</div>
+</div>
+<div class="panel panel-no-padding">
+        <div class="panel-heading" style="padding:0;">
+            <ul class="nav nav-tabs pull-left">
+            <li class="dropdown pull-left tabdrop hide"><a class="dropdown-toggle" data-toggle="dropdown" href="#">
+            <i class="fa fa-angle-down"></i> </a><ul class="dropdown-menu"></ul></li>
+                <li class=" pull-left active"><a data-toggle="tab" data-target="#merchInfo" aria-expanded="true">Head Office</a></li>
+                <li class="pull-left "><a data-toggle="tab" data-target="#storeInfo" aria-expanded="false">Stores</a></li>
+                <li class="pull-left "><a data-toggle="tab" data-target="#userInfo" aria-expanded="false">Users</a></li>
+            </ul>
+        </div>
+    <div class="panel-body">
+<div class="tab-content">
+<div id="merchInfo" class="tab-pane container-fluid active " ng-controller="merchantInfoController"
+	>
+
+    <div class="row" ng-show="loading"  style="margin-top:20px;z-index:9999999;">
+    <div class="col-sm-12 has-success"
+                style="text-align: center; margin: 1em">
+    <div>
+    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+    </div>
+                <p id="errorBox" class="hidden"></p>
+    </div>
+    </div>
+    <div class="row" ng-hide="loading">
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>Merchant Details</h3>
+            </div>
+
+            <div class="panel-body">
+
+                    <div class="col-xs-12">
+                        <div class="col-md-6">
+                        <div class="row" ng-hide = "merch.merchName == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Merchant name</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-8">
+                            {{merch.merchName}}
+                        </div>
+                        </div>
+
+
+                        <div class="row" ng-hide = "merch.address1 == null && merch.address2 == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Address</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-8">
+                            {{merch.address1}} {{merch.address2}}
+                        </div>
+                        </div>
+                        <div class="row" ng-hide = "merch.phone == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Contact Number</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-8">
+                            {{merch.phone || notSet}}
+                        </div>
+                        </div>
+                        <div class="row" ng-hide = "merch.email == null">
+							<div class="col-xs-6 col-sm-6 col-md-4">
+								<B>Contact Email</B>
+							</div>
+							<div class="col-xs-6 col-sm-6 col-md-8">
+								{{merch.email || notSet}}
+							</div>
+                        </div>
+                        <div class="row" ng-hide = "merch.referredBy == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Referred By</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-8">
+                            {{merch.referredBy || notSet}}
+                        </div>
+                        </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+                        <div class="row" ng-hide = "merch.legalEntityId == null">
+
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Legal Enity</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-8">
+                            {{merch.legalEntityId}}
+                        </div>
+                        </div>
+                        <div class="row" ng-hide = "merch.legalEntityName == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Legal Entity Name</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-8">
+                            {{merch.legalEntityName}}
+                        </div>
+                        </div>
+
+
+                    </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" ng-hide="loading">
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>KYC Info</h3>
+            </div>
+
+            <div class="panel-body">
+                    <div class="col-xs-12">
+                    	<div class="row"  ng-hide = "kyc.tin == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>TIN</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{kyc.tin || notSet}}
+                        </div>
+                        </div>
+                        <div class="row"   ng-hide = "kyc.pan == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>PAN</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{kyc.pan || notSet}}
+                        </div>
+                        </div>
+                        <div class="row"  ng-hide = "kyc.companyRegisNo == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Company Reg No</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{kyc.companyRegisNo || notSet}}
+                        </div>
+                        </div>
+                        <div class="row"   ng-hide = "kyc.salesTaxNo == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Sales Tax No.</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{kyc.salesTaxNo || notSet}}
+                        </div>
+                        </div>
+                        <div class="row"   ng-hide = "kyc.vatNo == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>VAT No</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{kyc.vatNo || notSet}}
+                        </div>
+                        </div>
+
+                    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row" ng-hide="loading">
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>Bank Details</h3>
+            </div>
+
+            <div class="panel-body">
+                    <div class="col-xs-12">
+                        <div class="row"  ng-hide = "bank.name == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Bank Name</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{bank.name || notSet}}
+                        </div>
+                        </div>
+                        <div class="row"  ng-hide = "bank.account == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Account Number</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{bank.account || notSet}}
+                        </div>
+                        </div>
+                        <div class="row"  ng-hide = "bank.ifsc == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Bank IFSC code</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            {{bank.ifsc || notSet}}
+                        </div>
+                        </div>
+
+                    </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row" ng-hide="loading">
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>Settlement and Charges</h3>
+            </div>
+
+            <div class="panel-body">
+
+                    <div class="col-xs-12">
+
+
+
+                    	<div class="row"  ng-hide = "settlement.frequency == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Frequency of Settlement</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                           {{FREQ[settlement.frequency] || settlement.frequency || notSet }}
+                        </div>
+                        </div>
+                    	<div class="row"  ng-hide = "settlement.offset == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Offset</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                           {{settlement.offset || notSet }}
+                        </div>
+
+                       </div>
+                    	<div class="row"  ng-hide = "settlement.dow == null">
+                        <div class="col-xs-6 col-sm-6 col-md-4">
+                            <B>Day of week</B>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                           {{DOW[settlement.dow] || notSet}}
+                        </div>
+                        </div>
+                    </div>
+
+                <div class="col-xs-12" style="margin-top : 2.2em;" ng-hide = "charges2P">
+                    <div class="panel">
+                        <div class="panel-heading"><B>Charges for TDR</B></div>
+                        <div class="panel-body panel-no-padding angular-dataTB">
+                            <div class="row" ng-show="loading"  style="margin-top:20px">
+                                <div class="col-sm-12 has-success"
+                                            style="text-align: center; margin: 1em">
+                                            <div >
+                                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                            </div>
+                                            <p id="errorBox" class="hidden"></p>
+                                </div>
+                            </div>
+                            <div class="table-responsive" style="margin-top : 1.2em;" ng-show="chargesFetched2">
+                                <table class="table table-striped table-bordered table-hover datatables">
+                                    <thead >
+                                        <tr style="margin-top : 0.8em;">
+                                            <th ng-show="column_00">Instrument</th>
+                                            <th ng-show="column_11">Range Start (&#8377)</th>
+                                            <th ng-show="column_22">Range End (&#8377)</th>
+                                            <th ng-show="column_33">Rate Type</th>
+                                            <th ng-show="column_44">Percentage Rate</th>
+                                            <th ng-show="column_55">Fixed Charge (&#8377)</th>
+                                            <th ng-show="column_66">Min. Amount (&#8377)</th>
+                                            <th ng-show="column_77">Max. Amount (&#8377)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="odd gradeX" ng-repeat="charge in charges2" ng-hide="charge.calc_src == 'AA'">
+
+                                            <td align=right ng-show="column_00">{{ SOF[charge.calc_src] || charge.calc_src || notAvailable}}</td>
+                                            <td align=right ng-show="column_11">{{charge.range_start_value || notAvailable}}</td>
+                                            <td align=right ng-show="column_22">{{charge.range_end_value || notAvailable}}</td>
+                                            <td align=right ng-show="column_33">{{RT[charge.calc_type] || charge.calc_type || notAvailable}}</td>
+                                            <td align=right ng-show="column_44">{{toPercent(charge.pct_val) || notAvailable}}</td>
+                                            <td align=right ng-show="column_55">{{charge.fix_val || notAvailable}}</td>
+                                            <td align=right ng-show="column_66">{{charge.min_amt || notAvailable}}</td>
+                                            <td align=right ng-show="column_77">{{charge.max_amt || notAvailable}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div style="text-align:center;font-size:1em;color:red" ng-show="noData2">
+                                Charges Not Available For This Merchant
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+                <div class="col-xs-12" style="margin-top : 2.2em;" ng-hide="chargesP">
+                    <div class="panel">
+                        <div class="panel-heading"><B>Charges for Convenience Fees</B></div>
+                        <div class="panel-body panel-no-padding angular-dataTB">
+                            <div class="row" ng-show="loading"  style="margin-top:20px">
+                                <div class="col-sm-12 has-success"
+                                            style="text-align: center; margin: 1em">
+                                            <div >
+                                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                            </div>
+                                            <p id="errorBox" class="hidden"></p>
+                                </div>
+                            </div>
+                            <div class="table-responsive" style="margin-top : 1.2em;" ng-show="chargesFetched">
+                                <table class="table table-striped table-bordered table-hover datatables">
+                                    <thead >
+                                        <tr style="margin-top : 0.8em;">
+                                            <th ng-show="column_0">Instrument</th>
+                                            <th ng-show="column_1">Range Start (&#8377)</th>
+                                            <th ng-show="column_2">Range End (&#8377)</th>
+                                            <th ng-show="column_3">Rate Type</th>
+                                            <th ng-show="column_4">Percentage Rate</th>
+                                            <th ng-show="column_5">Fixed Charge (&#8377)</th>
+                                            <th ng-show="column_6">Min. Amount (&#8377)</th>
+                                            <th ng-show="column_7">Max. Amount (&#8377)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="odd gradeX" ng-repeat="charge in charges" ng-hide="charge.calc_src == 'AA'">
+
+                                            <td align=right ng-show="column_0">{{ SOF[charge.calc_src] || charge.calc_src || notAvailable}}</td>
+                                            <td align=right ng-show="column_1">{{charge.range_start_value || notAvailable}}</td>
+                                            <td align=right ng-show="column_2">{{charge.range_end_value || notAvailable}}</td>
+                                            <td align=right ng-show="column_3">{{RT[charge.calc_type] || charge.calc_type || notAvailable}}</td>
+                                            <td align=right ng-show="column_4">{{toPercent(charge.pct_val) || notAvailable}}</td>
+                                            <td align=right ng-show="column_5">{{charge.fix_val || notAvailable}}</td>
+                                            <td align=right ng-show="column_6">{{charge.min_amt || notAvailable}}</td>
+                                            <td align=right ng-show="column_7">{{charge.max_amt || notAvailable}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div style="text-align:center;font-size:1em;color:red" ng-show="noData">
+                                Charges Not Available For This Merchant
+                            </div>
+
+                        </div>
+                    </div>
+
+<!-- AP -->
+<!--
+<div class="col-xs-12" style="margin-top : 2.2em;" ng-hide="charges_AP_div">
+		<div class="panel">
+				<div class="panel-heading"><B>Charges for Account Payable</B></div>
+				<div class="panel-body panel-no-padding angular-dataTB">
+						<div class="row" ng-show="loading"  style="margin-top:20px">
+								<div class="col-sm-12 has-success"
+														style="text-align: center; margin: 1em">
+														<div >
+																<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+														</div>
+														<p id="errorBox" class="hidden"></p>
+								</div>
+						</div>
+						<div class="table-responsive" style="margin-top : 1.2em;" ng-show="chargesFetched_AP">
+								<table class="table table-striped table-bordered table-hover datatables">
+										<thead >
+												<tr style="margin-top : 0.8em;">
+														<th ng-show="column_AP_0">Instrument</th>
+														<th ng-show="column_AP_1">Range Start (&#8377)</th>
+														<th ng-show="column_AP_2">Range End (&#8377)</th>
+														<th ng-show="column_AP_3">Rate Type</th>
+														<th ng-show="column_AP_4">Percentage Rate</th>
+														<th ng-show="column_AP_5">Fixed Charge (&#8377)</th>
+														<th ng-show="column_AP_6">Min. Amount (&#8377)</th>
+														<th ng-show="column_AP_7">Max. Amount (&#8377)</th>
+												</tr>
+										</thead>
+										<tbody>
+												<tr class="odd gradeX" ng-repeat="charge in charges_AP" >
+
+														<td align=right ng-show="column_AP_0">{{ SOF[charge.calc_src] || charge.calc_src || notAvailable}}</td>
+														<td align=right ng-show="column_AP_1">{{charge.range_start_value || notAvailable}}</td>
+														<td align=right ng-show="column_AP_2">{{charge.range_end_value || notAvailable}}</td>
+														<td align=right ng-show="column_AP_3">{{RT[charge.calc_type] || charge.calc_type || notAvailable}}</td>
+														<td align=right ng-show="column_AP_4">{{toPercent(charge.pct_val) || notAvailable}}</td>
+														<td align=right ng-show="column_AP_5">{{charge.fix_val || notAvailable}}</td>
+														<td align=right ng-show="column_AP_6">{{charge.min_amt || notAvailable}}</td>
+														<td align=right ng-show="column_AP_7">{{charge.max_amt || notAvailable}}</td>
+												</tr>
+										</tbody>
+								</table>
+						</div>
+						<div style="text-align:center;font-size:1em;color:red" ng-show="noData_AP">
+								Charges Not Available For This Merchant
+						</div>
+
+				</div>
+		</div>
+ -->
+<!-- AP end -->
+<!-- POS start -->
+<!--
+<div class="col-xs-12" style="margin-top : 2.2em;" ng-hide="charges_POS_div">
+		<div class="panel">
+				<div class="panel-heading"><B>Charges for POS</B></div>
+				<div class="panel-body panel-no-padding angular-dataTB">
+						<div class="row" ng-show="loading"  style="margin-top:20px">
+								<div class="col-sm-12 has-success"
+														style="text-align: center; margin: 1em">
+														<div >
+																<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+														</div>
+														<p id="errorBox" class="hidden"></p>
+								</div>
+						</div>
+						<div class="table-responsive" style="margin-top : 1.2em;" ng-show="chargesFetched_POS">
+								<table class="table table-striped table-bordered table-hover datatables">
+										<thead >
+												<tr style="margin-top : 0.8em;">
+														<th ng-show="column_POS_0">Instrument</th>
+														<th ng-show="column_POS_1">Range Start (&#8377)</th>
+														<th ng-show="column_POS_2">Range End (&#8377)</th>
+														<th ng-show="column_POS_3">Rate Type</th>
+														<th ng-show="column_POS_4">Percentage Rate</th>
+														<th ng-show="column_POS_5">Fixed Charge (&#8377)</th>
+														<th ng-show="column_POS_6">Min. Amount (&#8377)</th>
+														<th ng-show="column_POS_7">Max. Amount (&#8377)</th>
+												</tr>
+										</thead>
+										<tbody>
+												<tr class="odd gradeX" ng-repeat="charge in charges_POS" ng-hide="charge.calc_src == 'AA'">
+
+														<td align=right ng-show="column_POS_0">{{ SOF[charge.calc_src] || charge.calc_src || notAvailable}}</td>
+														<td align=right ng-show="column_POS_1">{{charge.range_start_value || notAvailable}}</td>
+														<td align=right ng-show="column_POS_2">{{charge.range_end_value || notAvailable}}</td>
+														<td align=right ng-show="column_POS_3">{{RT[charge.calc_type] || charge.calc_type || notAvailable}}</td>
+														<td align=right ng-show="column_POS_4">{{toPercent(charge.pct_val) || notAvailable}}</td>
+														<td align=right ng-show="column_POS_5">{{charge.fix_val || notAvailable}}</td>
+														<td align=right ng-show="column_POS_6">{{charge.min_amt || notAvailable}}</td>
+														<td align=right ng-show="column_POS_7">{{charge.max_amt || notAvailable}}</td>
+												</tr>
+										</tbody>
+								</table>
+						</div>
+						<div style="text-align:center;font-size:1em;color:red" ng-show="noData_POS">
+								Charges Not Available For This Merchant
+						</div>
+
+				</div>
+		</div>
+
+ -->
+<!-- POS end -->
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+<!--2nd Segment Start -->
+
+<div id="storeInfo" class="tab-pane container-fluid" ng-controller="FetchStoreCtrl">
+    <div class="row">
+                    <div class="panel">
+						<div class= "panel-heading">
+							<div class="col-xs-9">
+								<h3>Store List</h3>
+							</div>
+							<div class="col-xs-3 " align=right ng-if="p_instnClass!= '01' && p_instnClass!= '04'">
+								<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#STORE_ADD_MODEL" ng-click="fetch_store(null)" >Add Store</button>
+							</div>
+						</div>
+                        <div class="panel-body panel-no-padding angular-dataTB">
+                            <div class="row" ng-show="loading"  style="margin-top:20px">
+                                <div class="col-sm-12 has-success"
+                                            style="text-align: center; margin: 1em">
+                                            <div >
+                                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                            </div>
+                                            <p id="errorBox" class="hidden"></p>
+                                </div>
+                            </div>
+                            <div class="table-responsive" style="margin-top : 1.2em;width:100%;" ng-hide="loading">
+                                <table class="table table-striped table-bordered table-hover datatables" style="width:100%;"  datatable="ng" dt-options="dtOptions"dt-column-defs="dtColumnDefs" >
+                                    <thead >
+                                        <tr style="margin-top : 0.8em;">
+                                            <th ng-show="column_0">Store Id</th>
+                                            <th ng-show="column_1">Store Name</th>
+                                            <th ng-show="column_2">Store location </th>
+                                            <th ng-show="column_3">Store Address</th>
+                                            <th ng-show="column_4">Short code</th>
+                                            <th ng-show="column_5">City</th>
+                                            <th ng-show="column_6">Contact Number</th>
+											<th ng-show="column_7">QR Code</th>
+											<th  ng-show="column_8" ng-if="p_instnClass!= '01' && p_instnClass!= '04'" >Modify</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="odd gradeX" ng-repeat="store in stores">
+                                            <td align=right ng-show="column_0">{{store.storeId || notAvailable}}</td>
+                                            <td align=right ng-show="column_1">{{store.storeName || notAvailable}}</td>
+                                            <td align=right ng-show="column_2">{{store.storeLocation || notAvailable}}</td>
+                                            <td align=right ng-show="column_3">{{store.storeAddress || notAvailable}}</td>
+                                            <td align=right ng-show="column_4">{{store.short_code || notAvailable}}</td>
+                                            <td align=right ng-show="column_5">{{store.storeCity || notAvailable}}</td>
+                                            <td align=right ng-show="column_6">{{store.storePhone || notAvailable}}</td>
+											<td align=right ng-show="column_7" ><a ng-click="printQr(store.storeId)">Print</a></td>
+											<td  align=right ng-show="column_7" ng-if="p_instnClass!= '01' && p_instnClass!= '04'"><a type="text" data-toggle="modal" data-target="#STORE_ADD_MODEL" ng-click="fetch_store(store.storeId)" >Modify</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div style="text-align:center;font-size:1em;color:red" ng-show="noData">
+                                There are no stores resgistered with you.
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+		<!-- Modal -->
+	<div class="modal fade" id="STORE_ADD_MODEL" tabindex="-1" role="dialog"
+		aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title"><span id="store_heading">Register</span> Store
+						<button align=right type="button" class="btn btn-primary pull-right" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+						</button>
+					</h4>
+				</div>
+				<div class="modal-body">
+				<form   name="Store" class="form-horizontal" ng-submit="submit(store.$valid)" novalidate>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Store ID*</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" id="store_id" ng-pattern="/^[a-zA-Z0-9]{1,32}$/" maxlength="32"
+											ng-model="store.store_id" name="store.store_id" class="form-control"
+											placeholder="Enter Store ID" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_id')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Store Name*</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9\- \s]{1,100}$/" maxlength="100"
+											ng-model="store.store_name" name="store_name" class="form-control"
+											placeholder="Enter Store Name" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_name')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Store Address</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9 \# \s \. \, \! \- \_ \&]{0,200}$/"
+											ng-model="store.store_addr_line1" name="store_addr_line1" class="form-control"
+											placeholder="Enter Store Address" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_addr_line1')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Store Area*</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9 \# \s \. \, \! \- \_ \&]{1,200}$/" maxlength="200"
+											ng-model="store.store_addr_line2" name="store_addr_line2" class="form-control"
+											placeholder="Enter Store Area" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_addr_line2')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Phone No.</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="tel" ng-pattern="/^[7-9][0-9]+$/"  maxlength="10"
+											ng-model="store.store_phone" name="store_phone" class="form-control"
+											placeholder="Enter Store Phone"  >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_phone')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Mobile No.*</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="tel" ng-pattern="/^[7-9][0-9]+$/"  maxlength="10"
+											ng-model="store.store_mobile" name="store_mobile" class="form-control"
+											placeholder="Enter Store Mobile No." required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_mobile')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Email ID</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="tel" ng-pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i"  maxlength="128"
+											ng-model="store.store_email" name="store_email" class="form-control"
+											placeholder="Enter Store Email ID"  >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_email')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">City*</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span>
+										<input type="text" id="auto" ng-pattern="/^[a-zA-Z0-9 \# \s \. \, \! \- \_ \&]{1,200}$/" ng-model="store.store_city" name="store_city" class="form-control" placeholder="Enter City Name" style="z-index:2147483647" >
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_city')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">State*</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span>
+										<select  class="form-control" ng-model="store.state_code" style="margin-top: 0px;">
+											<option value=""  >Please Select State</option>
+											<option  ng-repeat="stat in state_list" value="{{stat.code}}">{{stat.name}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Country*</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span>
+										<select  class="form-control" ng-model="store.country_code" style="margin-top: 0px;">
+											<option value="" disabled >Please Select Country</option>
+											<option  ng-repeat="country in country_list" value="{{country.code}}">{{country.name}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div  class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Pin Code</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="number" ng-pattern="/^[0-9][0-9][0-9][0-9][0-9][0-9]$/" maxlength="6"
+											ng-model="store.store_pin" name="store_pin" class="form-control"
+											placeholder="Enter Store Pin Code"  >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('store_pin')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 center">
+						<div ng-show="loadingC">
+							<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+						</div>
+						<p  id="infoBoxC" ></p>
+					</div>
+				</div>
+				</form>
+				<div class="modal-footer">
+					<div class="row">
+						<div class="col-xs-offset-2 col-xs-3">
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+						</div>
+						<div class="col-xs-offset-1 col-xs-6 center" ng-show="add">
+							<button type="button" class="btn btn-success" ng-disabled="req_proc" ng-click="perform_operation()">
+							Add </button>
+						</div>
+						<div ng-hide="add" class="col-xs-offset-1 col-xs-6 center">
+							<button type="button" class="btn btn-success center" ng-disabled="req_proc"  ng-click="perform_operation()">Modify </button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!--3rd Segment Start -->
+<div id="userInfo" class="tab-pane container-fluid" ng-controller="usersListingController as showCase" ng-init="init()">
+		<div class="row" ng-show="loading"  style="margin-top:20px;z-index:9999999;">
+                                <div class="col-sm-12 has-success"
+                                            style="text-align: center; margin: 1em">
+                                <div>
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                </div>
+                                            <p id="errorBox" class="hidden"></p>
+                                </div>
+                                </div>
+    <!--
+    <div class="row">
+        <div class="panel">
+            <div class="panel-heading">
+                <h3>Users</h3>
+            </div>
+
+            <div class="panel-body">
+                <div class="row">
+                    <span class="add-user-tab"
+                    ng-repeat="usr in users" style="padding:4px;text-align:center;" >
+                        {{usr}}
+                    </span>
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>-->
+	<div class="row">
+        <a href = "#/UserCreationView" id="add_user">
+        <div class="btn btn-info pull-right" style="margin-right:12px;margin-bottom:5px;">
+            Add Users
+        </div>
+        </a>
+		<div class="col-sm-12">
+
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading ">
+					<span class="pull-left bold-text fpoper_tab">List of users</span>
+					<div class="panel-ctrls fpoper_tab" data-actions-container=""></div>
+				</div>
+
+				<div class="panel panel-default" id="panel-tabletools1">
+					<div class="panel-body panel-no-padding angular-dataTBpage">
+
+						<table datatable="ng" dt-options="dtOptions_1"
+							dt-column-defs="dtColumnDefs_1" class="row-border hover" style="width:100%;" >
+							<thead>
+								<tr>
+									<th  ng-show="fpoper_tab">Merchant ID</th>
+									<th>User ID</th>
+									<th ng-show="fpoper_tab">No of invalid Attempts</th>
+									<th>Role</th>
+									<th>Name</th>
+									<th>Status</th>
+								</tr>
+							</thead>
+							<tbody ng-hide="loading">
+								<tr ng-repeat="user_detail in Form_Data" ng-hide="(user_detail.fmt_user_id == 'ADMIN' && user_detail.role == '004') || ( user_detail.fmt_user_id == 'INSTALL' && user_detail.role == '002')" >
+									<td  ng-show="fpoper_tab">{{ user_detail.user_instn_Id}}</td>
+									<td>{{ user_detail.fmt_user_id}}</td>
+									<td  ng-show="fpoper_tab">{{ user_detail.no_of_invalid_attempts}}</td>
+									<td>{{ roleMap[user_detail.role] || user_detail.role}}</td>
+									<td>{{ user_detail.user_first_name}}</td>
+									<td>{{ user_detail.status}}</td>
+								</tr>
+
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+    </div>
+</div>
+</div>

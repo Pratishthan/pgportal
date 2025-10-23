@@ -1,0 +1,87 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Merchants View</h1>
+</div>
+<div class="container-fluid" ng-controller="merchantListingController" ng-init="init()">
+    <div class="row">
+        <div class="form-group">
+
+            <div class="row">
+                    <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1 title_weight">Date Range</div>
+
+                    <div id="reportrange" class="col-xs-7 col-sm-6 col-md-3 col-lg-3">
+
+										<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span id="date_range" ng-model="date_range"></span><b class="caret"></b>
+									</div>
+                  <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1 title_weight text-right">Status</div>
+                  <div class="col-xs-5 col-sm-4 col-md-1 col-lg-1">
+                   <select ng-model="status"  style="margin-top:0px">
+                       <option ng-repeat="option in merStatus.Options" value="{{option.ID}}">{{option.Name}}</option>
+                   </select>
+                 </div>
+						<div class="col-xs-2 col-sm-2 col-md-2 col-lg-1">
+						<input  type="radio" ng-model="v_d_rd"  value="view" checked=true></input>
+						<span class="title_weight">View</span>
+					</div>
+					<div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+						<input  type="radio"  ng-model ="v_d_rd" value="download" name="criteria" ></input>
+						<span class="title_weight">Download</span>
+					</div>
+                    <div class="col-xs-3 col-sm-3 col-md-2 col-lg-1" >
+                        <input type="submit" id="submit" value="Submit" class="btn-success btn center merch_payout" ng-click="fetchUsers('D')" />
+                    </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+        <div ng-show="loading">
+            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+        </div>
+        <p id="errorBox" class="hidden"></p>
+    </div>
+    <br><br>
+    <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+        <div class="panel-body panel-no-padding angular-dataTB">
+            <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                <thead>
+                    <tr>
+                        <th>Sl. No</th>
+                        <th>Registration No.</th>
+                    <!--    <th>Merchant ID</th> -->
+                        <th>Merchant Name</th>
+                        <th>Mobile No</th>
+                        <th>Bank Name</th>
+                        <th>IFSC Code</th>
+                        <!--<th>Status</th> -->
+                        <th>Account No</th>
+                        <th>Status</th>
+                        <th>Created On</th>
+                        <!--<th>Balance</th>-->
+                    </tr>
+                </thead>
+                <tr ng-repeat="form_elements in tran_list">
+                    <td>{{ $index+1 }} </td>
+                    <td>{{ form_elements.registration_no }} </td>
+                  <!--  <td>{{ form_elements.merchant_id }} </td> -->
+                    <td>{{ form_elements.merchant_name }} </td>
+                    <!--<td>{{ form_elements.email_id }} </td>-->
+                    <td>{{ form_elements.mobile_no }} </td>
+                    <td>{{ form_elements.bank_name }} </td>
+                    <td>{{ form_elements.ifsc_code }} </td>
+                    <td>{{ form_elements.account_no }} </td>
+                    <td>{{ form_elements.status }} </td>
+                    <td>{{ form_elements.created_at }} </td>
+                    <!--<td>{{ form_elements.balance }} </td>-->
+                </tr>
+            </table>
+        </div>
+    </div>
+    <br><br>
+      <form action="{{ projectName + '/merchants/download/list?format=csv' }}" method="post" target="payout_iframe" id="dataDownload" class="form-horizontal">
+      <!--  <input type="hidden" name="req_instn_id" value="BAGRI">
+        <input type="hidden" name="roles" value="014"> -->
+        <input type="hidden" name="from_date" value="{{from_date}}">
+        <input type="hidden" name="end_date" value="{{end_date}}">
+        <input type="hidden" name="merStatus" value="{{merchantStatus}}">
+    </form>
+</div>

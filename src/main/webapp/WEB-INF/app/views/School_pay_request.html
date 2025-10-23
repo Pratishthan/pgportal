@@ -1,0 +1,154 @@
+<div class="page-heading">
+    <h1 class="col-sm-3">Request Fee</h1>
+</div>
+<div class="container-fluid" ng-controller="SchoolCollectPayController" ng-init="init()">
+    <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+        <div class="panel-body">
+            <fieldset ng-disabled="isSaving">
+                <form role="form" ng-model="payForm" name="payForm" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Admission Number</label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                <input type="text" ng-maxlength="25" ng-pattern="/^[a-zA-Z0-9]+$/" ng-model="pay_req.adm_no" name="Admission_no" id="Adm_no" class="form-control" placeholder="Enter Admission Number" ng-blur="fetchStudentData()">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('Adm_no')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Student Name</label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                                <input type="text" ng-maxlength="64" ng-pattern="/^[a-zA-Z0-9 ]+$/" ng-model="pay_req.std_name" name="std_name" id="std_name" class="form-control" placeholder="Enter Student Name">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('std_name')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Fee Invoice Number</label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa fa-pencil"></i></span>
+                                <input type="text" ng-maxlength="25" ng-pattern="/^[a-zA-Z0-9]+$/" ng-model="pay_req.reference" name="reference" class="form-control" placeholder="Enter Fee Invoice Number">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('reference')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Guardian Mobile Number</label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa  fa-phone"></i></span>
+                                <input type="number" ng-model="pay_req.Gnum" ng-pattern="/^\d{10}$/" name="mobNum" id="g_mobNum" class="form-control" placeholder="Guardian Mobile">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('mobNum')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Guardian Email Id</label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"><i class="fa  fa-envelope"></i></span>
+                                <input type="tel" ng-model="pay_req.Gemail" maxlength="128" ng-pattern="/^(([a-zA-Z0-9\._%\+\-]+@[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,},?)+)$/" name="emailId" id="g_emailId" class="form-control" placeholder="Guardian Email Id">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('emailId')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Fee Type *</label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <select id="fee_req" name="remarks" class="form-control" ng-model="fee_req" ng-change="feeTypeChanged()" required>
+									<option value="">Select Fee type</option>
+									<option ng-repeat="Fee_type in all_Fee_types" value="{{Fee_type.fee}}">{{Fee_type.fee_desc}}</option>
+							</select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="angular-dataTB col-xs-offset-1 col-sm-offset-2 col-md-offset-3 col-lg-offset-4 col-xs-10 col-sm-8 col-md-6 col-lg-6 ">
+                            <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                                <thead>
+                                    <tr>
+                                        <th>Serial No</th>
+                                        <th>Fee Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tr ng-repeat="temp_fee in temp_fees">
+                                    <td>{{ $index+1 }}</td>
+                                    <td>{{ temp_fee.fee_desc }}</td>
+                                    <td><input type="number" ng-model="temp_fee.fee_amt"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div><br><br>
+                    <div class="row">
+                        <div class="form-group">
+                            <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Expiry Date *</label>
+                            <div id="reportrange" id="datePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                                <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                                <input type="text" id="due_date" name="due_date" style="border: none" ng-model="due_date" readonly/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" ng-show="late_Fee_Appl">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Late Fee Applicable Upto *</label>
+                        <div id="reportrange"  id="overDueDatePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                            <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                            <input type="text" id="over_due_date" name="over_due_date" style="border: none" ng-model="over_due_date" readonly/>
+                        </div>
+                    </div><br><br>
+                    <div class="center">
+                        <div ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+                        <div class="row">
+                            <p class=" col-xs-10 col-sm-offset-4 col-sm-8 col-md-offset-4 col-md-6 col-lg-offset-4 col-lg-6 col fa hidden" id="errorBox"></p>
+                        </div>
+                        <div class="row center">
+                            <div ng-show="loading1"><i class="fa fa-circle-o-notch fa-spin"></i></div>
+                            <p>
+                                <h3 ng-bind-html="enquireStatus"></h3>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                            <input id="invoiceEnable" type="button" value="New Invoice" class="btn" ng-click="reloadCtrlr()" />
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                            <input type='button' class='btn btn-success' value='Pay Now' ng-hide="paymentRequested" ng-disabled="payable" ng-click="payNow()" />
+                            <a href='#/payment_iframe' id="openIframe" style="display:none"></a>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                            <input type="submit" value="Collect" class="btn-success btn " ng-hide="paymentRequested" ng-disabled="submitDisabled" />
+                            <input id="checkStatus" type="button" value="Check Status" class="btn-success btn" ng-show="paymentRequested" ng-click="enquiryPayment()" />
+                        </div>
+                    </div>
+                </form>
+            </fieldset>
+        </div>
+    </div>
+    <button id="modalBtn" type="button" class="hidden btn btn-primary pull-left" data-toggle="modal" data-target="#myModal" ng-show="tranType == 'I'"></button>
+    <!-- Modal -->
+    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+                    <h4 class="modal-title" id="myModalLabel">Confirm</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="center">
+                        <span>Email ID and mobile number both are empty.<br>Do you want to continue?</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="pull-left btn btn-secondary" data-dismiss="modal">No</button>
+                    <button type="button" class="btn-success pull-right btn btn-secondary" data-dismiss="modal" ng-click="continueRequest()">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

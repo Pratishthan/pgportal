@@ -1,0 +1,61 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Merchant Users</h1>
+</div>
+<div class="container-fluid" ng-controller="usersListingController as showCase" ng-init="init()">
+    <div class="row">
+        <form name="dateForm" novalidate>
+            <div class="panel-body" ng-show="fpoper_tab">
+                <div class="form-group" ng-show="fpoper_tab">
+                    <label class="col-sm-2 control-label pull-left bold-text">Merchant
+								Id</label>
+                    <div class="col-sm-3 center">
+                        <div class="input-group">
+                            <span class="input-group-addon"> <i class="fa fa-user"></i>
+									</span> <input type="text" id="auto" name="MerchantId" ng-model="merchant_id" class="form-control" placeholder="enter merchant id" ng-keyup="SearchMerchant()">
+                        </div>
+                    </div>
+                    <div class="col-sm-3 center">
+                        <input type="submit" value="Submit" style="margin-right: 10%, margin-left: 10%;" class="btn-success btn" ng-click="submitID()" />
+                    </div>
+                </div>
+                <br> <br> <br>
+                <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                    <div ng-show="loading">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                    </div>
+                    <p id="errorBox" class="hidden"></p>
+                </div>
+            </div>
+        </form>
+   <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+        <div class="panel-body panel-no-padding angular-dataTB">
+            <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead>
+                        <tr>
+                            <th ng-show="fpoper_tab">Merchant Reg. No.</th>
+                            <th>User ID</th>
+                            <th ng-show="fpoper_tab">No of invalid Attempts</th>
+                            <th>Role</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Mobile No.</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="user_detail in Form_Data">
+                            <td ng-show="fpoper_tab">{{ user_detail.user_instn_Id}}</td>
+                            <td>{{ user_detail.fmt_user_id}}</td>
+                            <td ng-show="fpoper_tab">{{ user_detail.no_of_invalid_attempts}}</td>
+                            <td>{{ roleMap[user_detail.udf_role] || user_detail.role}}</td>
+                            <td>{{ user_detail.user_first_name}}</td>
+                            <td>{{ user_detail.status}}</td>
+                            <td>{{ user_detail.mobile_num}}</td>
+                            <td>{{ user_detail.email}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

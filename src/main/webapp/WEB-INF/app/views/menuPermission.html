@@ -1,0 +1,124 @@
+<div class="page-heading">
+	<h1 class="col-sm-4">Menu Permission</h1>
+</div>
+<div class="container-fluid" ng-controller="menuPermissionController" ng-init="init()">
+	<div class="dropdown dropdown-scroll" ng-app="theme.demos.menuPermission">
+		<div class="row">
+			<div class="col-md-1">
+				<button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown">Select User
+				</button>
+				<ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+					<li role="presentation">
+						<div class="input-group input-group-sm search-control"> <span class="input-group-addon">
+								<span class="glyphicon glyphicon-search"></span>
+							</span>
+							<input type="text" class="form-control" placeholder="Search Users" ng-model="query"></input>
+						</div>
+					</li>
+					<li role="presentation" ng-repeat='item in items | filter:query'> <a href="" ng-click="setUser(item)"> {{item}} </a>
+					</li>
+				</ul>
+			</div>
+			<div class="col-md-2">
+				<h4 class="MenuUser"> {{userPassed}}</h4>
+			</div>
+			<div class="col-md-1" id="showPanel" style="display:none">
+				<button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown">Select Panel
+				</button>
+				<ul class="dropdown-menu" role="menu" aria-labelledby="dropdownMenu1">
+					<li role="presentation">
+						<div class="input-group input-group-sm search-control"> <span class="input-group-addon">
+								<span class="glyphicon glyphicon-search"></span>
+							</span>
+							<input type="text" class="form-control" placeholder="Search Panel" ng-model="query1"></input>
+						</div>
+					</li>
+					<li role="presentation" ng-repeat='item in panelName | filter:query1'> <a href="" ng-click="showMenu(userPassed,item)"> {{item}} </a>
+					</li>
+				</ul>
+			</div>
+			<div class="col-md-2" id="showPanel1" style="display:none">
+				<h4 class="MenuUser"> {{panelSelected}}</h4>
+			</div>
+		</div>
+	</div>
+	<div id="showMenus" style="display:none">
+		<div class="multiDemo row">
+			<div class="row">
+				<div class="col-md-1"></div>
+				<div class="col-sm-4" style="width:28%">
+					<div class="panel panel-info" style="visibility:visible">
+						<div class="panel-heading" id="pn">
+							<h4 class="panel-title" id="menuPanel">Menu Available</h4>
+						</div>
+						<div class="panel-body" id="menuList">
+
+							<ul dnd-list dnd-drop="onDrop(models[0], item, index)">
+								<li ng-repeat="item in models[0].avail" dnd-draggable="getSelectedItemsIncluding(models[0], item)" 
+										dnd-dragstart="onDragstart(models[0], event)" dnd-moved="onMoved(models[0])" 
+										dnd-dragend="models[0].dragging = false" dnd-selected="item.selected = !item.selected" 
+										ng-class="{'selected': item.selected}" ng-hide="models[0].dragging && item.selected" 
+										ng-switch on="item.menuName">
+									<div ng-switch-when="All">All Transactions</div>
+									<div ng-switch-when="Expired">Expired Transactions</div>
+									<div ng-switch-when="Failed">Failed Transactions</div>
+									<div ng-switch-when="Pending">Pending Transactions</div>
+									<div ng-switch-when="Reversed">Reversed Transactions</div>
+									<div ng-switch-when="Successful">Successful Transactions</div>
+									<div ng-switch-when="Unclaimed">Unclaimed Transactions</div>
+									<div ng-switch-when="Others">Others Transactions</div>
+									<div ng-switch-default>{{item.menuName}}</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="col-sm-1" style="margin-top:200px;width:3%;padding-left:3px; ">
+					<img src="images/reverse.png" style="width:30px;height:40px;">
+				</div>
+				<div class="col-sm-4" style="width:28%">
+					<div class="panel panel-info" style="visibility:visible">
+						<div class="panel-heading" id="pn">
+							<h4 class="panel-title" id="menuPanel">Menu Enabled</h4>
+						</div>
+						<div class="panel-body" id="menuList">
+							<ul dnd-list dnd-drop="onDrop(models[1], item, index)">
+								<li ng-repeat="item in models[1].enable" dnd-draggable="getSelectedItemsIncluding(models[1], item)" 
+										dnd-dragstart="onDragstart(models[1], event)" dnd-moved="onMoved(models[1])" 
+										dnd-dragend="models[1].dragging = false" dnd-selected="item.selected = !item.selected" 
+										ng-class="{'selected': item.selected}" ng-hide="models[1].dragging && item.selected" 
+										ng-switch on="item.menuName">
+									<div ng-switch-when="All">All Transactions</div>
+									<div ng-switch-when="Expired">Expired Transactions</div>
+									<div ng-switch-when="Failed">Failed Transactions</div>
+									<div ng-switch-when="Pending">Pending Transactions</div>
+									<div ng-switch-when="Reversed">Reversed Transactions</div>
+									<div ng-switch-when="Successful">Successful Transactions</div>
+									<div ng-switch-when="Unclaimed">Unclaimed Transactions</div>
+									<div ng-switch-when="Others">Others Transactions</div>
+									<div ng-switch-default>{{item.menuName}}</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div view-source="multi"></div>
+		</div>
+		<div class="col-sm-8">
+			<input type="submit" value="Save" class="btn-success btn pull-right" ng-click='updateMenuDb()'>
+		</div>
+	</div>
+	<div class="modal fade" id="alertBox" role="dialog">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content">
+				<div class="modal-body">
+					<p>{{alertBoxError}}</p>
+				</div>
+				<div class="modal-footer" style="padding: 6px">
+					<button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

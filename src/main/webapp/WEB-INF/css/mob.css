@@ -1,0 +1,39 @@
+img,canvas			{max-width:100%;}
+body				{font-family:'Roboto Condensed', sans-serif}
+.title  			{text-align:center;font-size:1.2em}
+.title_1			{color:#0092C8;}
+.title_2			{color:#fe6600;}
+.succ_box 			{border:0.1em solid #fe6600;margin:0 auto;width:75%;margin-top:3%}
+.succ_data			{margin:0 auto;}
+.fail_data			{margin:0 auto;height:15em;}
+.qrcode_succ_data 	{display:inline-block;width:100%;padding-top:3%}
+.qr_succ			{width:40%;margin:0 auto}
+.pay_code_text		{text-align:center;color:#fe6600;}
+.succ_data_border   {border-top:0.1px solid #fe6600;display:inline-block;margin:1%;width:98%}
+.success_data 		{padding:5% 0% 0% 5%;display:inline-block;}
+.s_d_header			{color:#0092C8;}
+.s_d_data			{color:black}
+.success_ind_data	{margin-bottom:3%}
+.success_ind_data_b {margin-bottom:3%}
+.failure_reason		{margin:0 auto;width:75%;padding-top:8%;text-align:center;}
+.FR_text			{text-align:center}
+.retry_option		{margin-top:12%;font-size:1.3em;text-align:center}
+.succ_msg			{margin-top:1%;margin-bottom:2%;width:61%;margin:0 auto}
+.succ_msg_text		{text-align:center}
+.logo_data			{margin:0 auto;margin-bottom:0.1%;margin-top:10%;}
+.logo_img			{margin:0 auto;width:30%;}
+.logo-text			{text-align:center;color:black; }
+.pay_using_text		{position :absolute;background-color:white;text-align:center;left:24%;margin-top:7%}
+.merch_logos		{border:0.1em solid #0092C8;margin:0 auto;width:75%;margin-top:10%;padding-left:1%}
+.merch_logos_top	{margin-top:3%;padding-bottom:0.5em;margin-right:1%;}
+.merch_logos_bottom	{margin-bottom:3%;padding-top:0.5em;border-top:0.1px solid #fe6600;margin-right:1%;}
+.merch_logo_left	{margin:0 auto;width:21%;display:inline-block;padding:1%}
+.merch_logo			{margin:0 auto;width:21%;border-left:0.1px solid #fe6600;display:inline-block;padding:1% 1% 1% 2%}
+.merch_logo_right	{margin:0 auto;width:21%;border-left:0.1px solid #fe6600;display:inline-block;padding:1% 1% 1% 2%}
+.blank_empty		{font-size:0;}
+.blank_empty span	{font-size:16px}  
+.PUT_1 				{color:#0092C8;}
+.PUT_2 				{color:#fe6600;}
+.many_more_text		{position :absolute;background-color:white;text-align:center;left:29%;}
+.footer_msg			{margin-top:7% ;text-align:center;font-size:1.1em}
+#redirection_tab    {display:none;text-align:center;margin-top:3% ;}

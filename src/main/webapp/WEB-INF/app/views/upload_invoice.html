@@ -1,0 +1,63 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6">Bulk Upload Invoice</h1>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="alert alert-info">
+                <h3>Instructions</h3>
+				<ol type="1">
+					<li>You can <a href="assets/bulk_invoice.xlsx" target="_blank" download>click here</a> to download the sample file</li>
+					<li>The fields available are:
+                        <ol type="a">
+                            <li><strong>Buyer ID:</strong> ID of the buyer for whom the invoice is being created</li>
+							<li><strong>Invoice ID:</strong> ID of the invoice</li>
+							<li><strong>Invoice Date:</strong> Date on which the invoice is created</li>
+							<li><strong>Due Date:</strong> Date by which the invoice should be paid</li>
+							<li><strong>Total Invoice Amount:</strong> Total amount of the invoice</li>
+							<li><strong>Remarks:</strong> Additional information</li>
+                        </ol>
+                    </li>
+                    <li>After selecting the file, please click 'Submit' to upload the invoices.</li>
+                </ol>
+            </div>
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-editbox" data-widget-controls=""></div>
+                <div class="panel-body">
+                    <form name="bulkUpload" class="form-horizontal row-border" novalidate>
+                        <div class="form-group row ">
+                            <div class="col-xs-10 col-sm-8 col-md-6 col-lg-4">
+                                <span>Please Select File</span>
+                                <label class="btn btn-primary" for="my-file-selector"> 
+										<input id="my-file-selector" type="file" style="display: none;"
+											onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+										Browse File</label>
+                                <span class='label label-info' id="upload-file-info"></span>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+                                <div ng-show="loading">
+                                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                </div>
+                                <!--<p id="errorBox" class=""></p>-->
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <div class="row">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <a href="#"><input type="button" value="Cancel" class="btn-default btn pull-left" /></a>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <input type="button" value="Submit" ng-click="" class="btn-success btn pull-right"/>
+                                    <input type="button" id="warn" data-toggle="modal" data-target="#warnModal" class="btn-success btn hidden" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

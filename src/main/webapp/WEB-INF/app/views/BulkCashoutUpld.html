@@ -1,0 +1,76 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Bulk Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="BulkCashoutUploadCtrl as showCase" ng-init="init()">
+    <div class="row">
+        <div class="alert alert-info">
+           <h3>Instructions</h3>
+            <ol type="1">
+                <li>You can download sample file <a href="assets/Funds_transfer.xlsx" target="_blank" download>here</a></li>
+                <li>The fields available are
+                    <ol type="a">
+                        <li>Request Id: a unique id for this request. Accepts only alpha-numeric and max 32 characters (Mandatory)</li>
+                        <li>Acct Number: account number of the beneficiary. Accepts only alpha-numeric and max 24 characters (Conditional Mandatory)</li>
+                        <li>Acct Name: account name of beneficiary. Accepts alpha-numeric space ,'&' and max 24 characters (Conditional Mandatory)</li>
+                        <li>IFSC Code: ifsc code of beneficiary bank. Accepts alpha-numeric and should be 11 characters (Conditional Mandatory)</li>
+                        <li>Bene id: Beneficiary ID created with fonePaisa (Conditional Mandatory)</li>
+                        <li>Amount: Amount to be transfered . Accepts only positive numbers upto 2 decimals (Mandatory)</li>
+                        <li>Transfer Type: Mode of transfer can be either I for IMPS or N for NEFT or R for RTGS (Not Mandatory.By default will be IMPS)</li>
+                        <li>Mobile No: Mobile No of beneficiary to send notification. Should be 10 digit.(Not Mandatory)</li>
+                        <li>Email: Email id to be transfered to send notification. Maximum 512 characters.Can contain multiple separated by comma(',')(Not Mandatory)</li>
+                        <li>Remarks: Any information related to the payment/transfer. Maximum 200 characters.(Not Mandatory)</li>
+                        <li>Addnl Info 1: Any information related to the payment/transfer.(Not Mandatory)</li>
+                        <li>Addnl Info 2: Any information related to the payment/transfer.(Not Mandatory)</li>
+                        <li>Addnl Info 3: Any information related to the payment/transfer.(Not Mandatory)</li>
+                    </ol>
+                </li>
+          	</ol>
+        </div>
+    </div>
+    <form name="bulkUpload" novalidate>
+        <div class="row">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-body">
+                	<div class="form-group row ">
+			                <strong class="col-xs-offset-6 col-sm-offset-7 col-md-offset-8 col-lg-offset-9 col-xs-6 col-sm-6 col-md-4 col-lg-3  control-label">
+								Available Balance :  (&#8377) <span ng-bind-html="walBal">0.00</span>
+							</strong>
+			         </div>
+                    <div class="form-group row">
+                         <label class="col-xs-4 col-sm-4 col-md-2 col-lg-2 control-label">Please Select a File</label>
+                         <div class="col-xs-6 col-sm-8 col-md-6 col-lg-6"> 
+                          <label class="btn btn-primary " for="my-file-selector" ><input id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching" onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+                              Browse File
+                          </label> <span class='label label-info' id="upload-file-info"></span>
+                         </div>
+                         <br>
+                         <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                             <div ng-show="B_loading">
+                                 <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                             </div>
+                             <p id="B_errorBox" class="hidden"></p>
+                         </div>
+                         <br><br>
+                    </div>
+                </div>
+                <div>
+                    <div class="panel-footer">
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                                <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+                            </div>
+                            <div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                                <!-- <input type="button" value="Download Fee" class="btn-success btn "  ng-click="GenerateFeeRecords()" /> -->
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3  center">
+                                <input type="submit" value="Upload" ng-click="uploadFile()" class="btn-success btn " ng-disabled="submitDisabled" />
+                            </div>
+                        </div>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

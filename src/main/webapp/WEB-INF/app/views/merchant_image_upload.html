@@ -1,0 +1,64 @@
+<div class="page-heading">
+   <h1 class="col-sm-6">Merchant Image Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="MerImgUploadController" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="alert alert-info">
+				<h3>Instructions</h3>
+				<ol type="1">
+					<li>The file should satisfy the following rules :
+						<ol type="a">
+							<li>The size should be more than 1KB and less than 500KB</li>
+							<li>The file should be an image with a .png extension</li>
+						</ol>
+					</li>
+					<li>Once uploaded, it may take some time for your image to be get displayed.
+					Please wait for some time patiently.</li>
+				</ol>
+			</div>
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body">
+					<form name="bulkUpload" class="form-horizontal row-border"
+						novalidate>
+						<div class="col-sm-offset-3 form-group">
+							<span>Please Select Merchant Image</span> <label
+								class="btn btn-primary" for="my-file-selector"> <input
+								id="my-file-selector" type="file" style="display: none;"
+								onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+								Browse File
+							</label> <span class='label label-info' id="upload-file-info"></span> <input
+								type="hidden" ng-mode="merchId" /> <input type="hidden"
+								ng-mode="instnId" /> <input type="hidden" ng-mode="eventId" />
+							<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+								<div ng-show="loading">
+									<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+								</div>
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-offset-3 col-sm-2 center">
+									<a href="#/index"><input type="button" value="Cancel"
+										class="btn-default btn" />
+									</a> 
+								</div>
+								<div class="col-sm-offset-1 col-sm-2 center">
+									<input type="submit"
+										value="Submit" ng-click="uploadFile()"
+										class="btn-success btn"
+										ng-disabled="submitDisabled" 
+									/>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> 

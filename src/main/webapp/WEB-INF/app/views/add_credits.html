@@ -1,0 +1,85 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">Add Credits</h1>
+</div>
+<div class="container-fluid" ng-controller="addCreditsController" ng-init="init()">
+<div  class="row">
+		 <div class="alert alert-info">
+                <h3>Instructions</h3>
+                <ol type="1">
+                <li>To add money to your fonePaisa balance to enable transfers, pls remit the money to the following bank account
+					Beneficiary name : fonePaisa Payments Solutions<br>
+					IFSC code : YESB0CMSNOC<br>
+					Account no : 12345600xxxx. (XXXX is the numeric part of your merchant id. Example: If your merchant id is A530, your account no is 12345600530)<br>
+                </li>
+				<li class="hidden"> To add money to your fonePaisa balance to transfer, pls remit the money to the following bank account<br>
+						Beneficiary name : fonePaisa Payments Solutions<br>
+						Account no : 002281300003993<br>
+						IFSC code : YESB0000022<br>
+						Bank name  : Yes Bank<br>
+						Account type : Current Account<br>
+				</li>
+				<li class="hidden"> Once done, pls enter the UTR no in the bank ref no*, amount and transfer date in the below form. </li>
+				<li class="hidden"> Pls allow the fonePaisa operations team 1-1.30 hours to validate and approve/reject the transfer request.</li> 
+				<li class="hidden"> For any questions, pls get in touch with us at care@fonepaisa.com with your merchant ID in subject or give us a missed call on 9221225555 </li> 
+                </ol>
+            </div>
+
+    <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+        <div class="panel-body">
+        	<div class="form-group row ">
+                <strong class="col-xs-offset-4 col-sm-offset-5 col-md-offset-4 col-lg-offset-6 col-xs-8 col-sm-6 col-md-4 col-lg-4 control-label text-right">
+					Available Balance :  (&#8377) <span ng-bind-html="walBal">0.00</span>
+				</strong>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Bank Ref
+					No *</label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                        <input type="text" ng-maxlength="64" ng-model="add_credits.utr_no" name="utr_no" id="utr_no" class="form-control" placeholder="Bank Ref. No"> 
+                        <span id="searchclear" class="fa fa-times" ng-click="clear('utr_no')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Amount
+					*</label>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                        <input type="number" ng-model="add_credits.amt" name="amt" id="amt" class="form-control" placeholder="Amount"> 
+                        <span id="searchclear" class="fa fa-times" ng-click="clear('amt')"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row ">
+                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Transfer
+					Date *</label>
+                <div id="reportrange" id="datePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left: 1em; border: 1px solid #ccc;">
+                    <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <input type="text" id="pay_date" name="pay_date" style="border: none" ng-model="add_credits.pay_date" required readonly />
+                </div>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class=""></p>
+            </div>
+            <div class="panel-footer">
+                <div class="row">
+                    <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                        <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+                    </div>
+                    <div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                        <!-- <input type="button" value="Download Fee" class="btn-success btn "  ng-click="GenerateFeeRecords()" /> -->
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3  center">
+                        <input type="button" value="Add Credits" class="btn-success btn" ng-disabled="added" ng-click="add_credits_fun()" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	</div>
+</div>

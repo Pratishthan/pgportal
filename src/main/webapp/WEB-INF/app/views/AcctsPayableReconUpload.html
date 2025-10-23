@@ -1,0 +1,68 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6">Payout Details Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="AcctsPayableRecon" ng-init="init()">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="alert alert-info">
+                <h3>Instructions</h3>
+                <ol type="1">
+                    <li>Required fields
+                        <ol type="a">
+                            <li><strong>YBL:</strong> AMOUNT,BANKREFERENCENUMBER,BENEFICIARYACCOUNTNO,BENEFICIARYCONTACT,BENEFICIARYIFSC,BENEFICIARYNAME,BENE BANK ACCOUNT NAME,CHEQUE NO,COD ACCT NO	DAT POST,DRCR FLAG,NARRATION,ORD,PAYMENT STATUS,PAYMENT TYPE,REASON OF FAILURE,RETURN REASON,RMTR TO BENE NOTE,ROWNUM,RUNNING BALANCE,TXN DATE,UNIQUE RESPONSE NUMBER,URN,VALUE DATE</li>
+                        </ol>
+                    </li>
+                    <li>Once select file, please click submit to upload the transactions into database.</li>
+                </ol>
+            </div>
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-editbox" data-widget-controls=""></div>
+                <div class="panel-body">
+                    <form name="bulkUpload" class="form-horizontal row-border" novalidate>
+                        <div class="form-group row ">
+                            <div class="col-xs-6 col-sm-6 col-md-4 col-lg-2">
+                                <label class="control-label" style="margin-top:7px">Select Bank</label>
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-4 col-lg-2">
+                                <select id="event_id" name="event_id" ng-model="event_id" >
+									<option value="" disabled>Select EPG</option>
+									<option value="YBL_FT">YBL</option>
+								</select>
+                            </div>
+                        </div>
+                        <div class="form-group row ">
+                            <div class="col-xs-12 col-sm-12 col-md-10 col-lg-8">
+                                <span>Please Select File</span>
+                                <label class="btn btn-primary" for="my-file-selector"> 
+										<input id="my-file-selector" type="file" style="display: none;"
+											onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+										Browse File</label>
+                                <span class='label label-info' id="upload-file-info"></span>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+                                <div ng-show="loading">
+                                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                </div>
+                                <p id="errorBox" class=""></p>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <div class="row">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <a href="#"><input type="button" value="Cancel" class="btn-default btn pull-left" /></a>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <input type="button" value="Submit" ng-click="uploadFile()" class="btn-success btn pull-right" ng-disabled="submitDisabled" />
+                                    <input type="button" id="warn" data-toggle="modal" data-target="#warnModal" class="btn-success btn hidden" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

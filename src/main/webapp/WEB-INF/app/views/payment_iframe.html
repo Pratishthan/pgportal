@@ -1,0 +1,17 @@
+
+<div class="container-fluid" ng-controller="PaymentIframeController" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="pull-left">
+				<a class="btn btn-danger" href="#/pay_request" title="Abort and close session">
+  				<i class="fa fa-times"></i> Abort</a>
+			</div>
+			<div class="pull-right">
+				<a class="btn btn-success" href="#/pay_request" title="Payment done">
+  				<i class="fa fa-check"></i> Done</a>
+			</div>
+			<iframe  class="col-sm-12 col-md-12" id="pay_iframe" src="" style="border:none" height="800"></iframe>
+		</div>
+	</div>
+
+</div> <!-- container-fluid -->

@@ -1,0 +1,72 @@
+<div class="page-heading">
+   <h1 class="col-sm-6">Add Multiple Tender</h1>
+</div>
+<div class="container-fluid" ng-controller="BulkCreateTenderCtrl" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+		  <div class="alert alert-info ">
+			<h3>Instructions</h3>
+				<ol type="1">
+					<li>You can download sample file <a href="assets/bulkAddTender.xlsx" target="_blank" download>here</a></li>
+					<li>The fields available are
+						<ol type="a">
+						<li>TENDER_ID- Unique ID of the tender. Mandatory Field</li>
+						<li>NAME- Name of the tender. Mandatory</li>
+						<li>DESCRIPTION- Tender description. Mandatory</li>
+						<li>START_DATE- Start date of the tender(DD-MM-YYYY)</li>
+						<li>START_TIME- Start time of the tender. 24 hrs format(HH:MM:SS)</li>
+						<li>END_DATE- End date of the tender(DD-MM-YYYY)</li>
+						<li>END_TIME- End time of the tender. 24 hrs format(HH:MM:SS)</li>
+						<li>TYPE1- Type of fee that has to be collected. Choose from A- Application Fee, E-EMD fee, O-Other fee and S-Security deposit</li>
+						<li>NAME1- Fee name.</li>
+						<li>AMOUNT1- Amount. To leave it user entered, pls enter 0</li>
+						<li>TYPE2- Type of fee that has to be collected. Choose from A- Application Fee, E-EMD fee, O-Other fee and S-Security deposit</li>
+						<li>NAME2- Fee name.</li>
+						<li>AMOUNT2- Amount. To leave it user entered, pls enter 0</li>
+						</ol>
+					</li>
+				</ol>
+			</div>
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body">
+					<form name="bulkUpload" class="form-horizontal row-border"
+						novalidate>
+						<div class="col-sm-offset-3 form-group">
+							<span>Please Select XLS File</span> <label
+								class="btn btn-primary" for="my-file-selector"> <input
+								id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching"
+								onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+								Browse File
+							</label> <span class='label label-info' id="upload-file-info"></span> <input
+								type="hidden" ng-mode="merchId" /> <input type="hidden"
+								ng-mode="instnId" /> <input type="hidden" ng-mode="eventId" />
+							<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+								<div ng-show="loading">
+									<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+								</div>
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8 ">
+									<a href="#/index"><input type="button" value="Cancel"
+										class="btn-default btn pull-left" />
+									</a> 
+									<input type="submit"
+										value="Submit" ng-click="uploadFile()"
+										class="btn-success btn pull-right"
+										ng-disabled="submitDisabled" 
+									/>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> 

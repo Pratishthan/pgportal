@@ -1,0 +1,97 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6">EPG Transaction Details Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="EpgTranBulkupldCtrl" ng-init="init()">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="alert alert-info">
+                <h3>Instructions</h3>
+                <ol type="1">
+                    <li>Required fields
+                        <ol type="a">
+                            <li><strong>Razorpay:</strong>transaction_entity, entity_id, amount, currency,	fee (exclusive tax), tax, debit, credit, payment_method, card_type,	issuer_name, entity_created_at,	payment_captured_at, payment_notes,	refund_notes, entity_description, order_id,	order_receipt, order_notes,	dispute_id,	dispute_created_at,	dispute_reason,	settlement_id,	settled_at,	settlement_utr
+                            </li>
+                            <li><strong>PayU:</strong> Request ID, Date, PayU ID, Customer Name, Amount, Amount(INR), Requested Action, Status, Bank Name, Transaction ID, Net Amount, Payment Processing Fee, Service Tax, Issuing Bank, Payment Source</li>
+                            <li><strong>CC Avenue:</strong>CCAvenue Ref#, order type, Order No,	Order Datetime,	Ship Date Time,	order_type,	Payment Mode, Card Type, Card Name,	Currency, Gross Amount,	Discount, Order Amount,	Fee Perc Value,	Fee Flat, Tax, TDS,	Bill Name,	Bill Address, Bill City, Bill State, Bill Zip,	Bill Country, Bill Tel,	Bill Email,	ship Name,	Ship Address, Ship City, Ship State, Ship Zip,	Ship Country, Ship Tel,	Instructions, Fraud Status,	Website URL, Order Bank Response, Order Status,	Sub Acc Id,	Order Bin Country,	Order Stlmt Date, Card Enrolled, Merchant Param1, Merchant Param2,	Merchant Param3, Merchant Param4, Merchant Param5,	Device Type, Customer IP, order_bank_ref_no, order_bank_arn_no,	order_split_payout,	emi_issuing_bank, tenure_duration,	emi_discount_type,	emi discount value,	order capt amt
+                            </li>
+                            <li><strong>Kotak:</strong>MERCHANT_ID, TERMINAL_ID, CARD_NO, ORDER_ID, RRN, NETWORK, MSG_TYPE, CARD_CATEGORY, CARD_PROGRAM, MCC, TXN_TYPE, CURRENCY_CODE, ENTRY_TIME, PG_ID, ORDER_INFO, BATCH_NO,	RESPONSE_CODE,	APP_CODE, FINAL_AMOUNT,	MDR, GST, NET AMT
+                             </li>
+                            <li><strong>Fpupi:</strong>Transaction Type,UPI Merchant ID, Legal Name, Merchant Name,	MCC, NPCI, Response Code, Payee A/c No., Payee IFSC Code, Payee Virtual Addr, Trans Ref No., UPI Transaction Id, Trans Type, Pay Type,	CR / DR	Fee Type, Transaction Amount, MSF Amount, MSF, Tax Amount,	Net Payable Amount,	Transaction Req Date, Transaction Remarks,	Order No.,	Customer Ref No., Currency,	ReqTrn Amt,	Expiry Value, Payment Ref No, Payer PSP Name, Payer A/C Name, Payer A/C No,	Payer A/C Type,	Payer IFSC Code, Payer Virtual Addr, Device Type, App, Device OS, Device Mobile No,	Device Location, Ip Address, Trn Status Desc, Current Trn Status, Settlement Status, Settlement Date, Settlement Amount, Merchant Payout  batchid,	Merchant Revenue batchid	
+                            </li>
+                            <li><strong>AXIS:</strong><ul style="list-style-type:disc">
+                            <li><strong>Visa/Master Sale/Refund:</strong>SETTLEMENT DATE, MENAME, MSG TYPE, CARD NO,	CARD_TYPE, LOFO, MERCHANT_TYPE,	CARD CATEGORY, MER_COMM	TXN, AMOUNT, DCC AMOUNT, COMMISSION, AGG_COMM_AMT,	GST, AGG_GST, PAYMENT, TXN DATE, MCC, MCC DESCRIPTION, RRN NO, APPR CODE, ACCOUNT NO, CURR CODE, ECI, MID, SOL ID, NETWORK,	ZONE, TRANSACTION CATEGORY,	MERCHANT TRANS REF,	ORDER ID, ORDER INFO, CURR_EXP,	ARN
+                            </li> 
+                            <li><strong>Maestro Sale/Refund:</strong>SETTLEMENT DATE, MENAME, MSG TYPE,  CARD NO, CARD_TYPE,	LOFO, CARD CATEGORY, MER_COMM, TXN DATE, TXN AMOUNT, COMMISSION, GST,  PAYMENT,	MCC, ACCOUNT NO, RRN NO, APPR CODE,	CURR CODE,	MCC, DESCRIPTION, ECI,	MID, SOL ID, NETWORK, ZONE,	MERCHANT TRANS REF,	ORDER ID, ORDER INFO, ARN
+                            </li>
+                            </ul>
+                            </li>
+                        </ol>
+                    </li>
+                    <li>Once select file, please click submit to upload the transactions into database.</li>
+                </ol>
+            </div>
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-editbox" data-widget-controls=""></div>
+                <div class="panel-body">
+                    <form name="bulkUpload" class="form-horizontal row-border" novalidate>
+                        <div class="form-group row ">
+                            <div class="col-xs-6 col-sm-6 col-md-4 col-lg-2">
+                                <label class="control-label" style="margin-top:7px">Select EPG</label>
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-4 col-lg-2">
+                         
+								 <select id="event_id" name="event_id" ng-model="event_id" ng-change="getTranDate()" style="width: 80%">
+								 <option value="" selected ng-disabled="disable">Select EPG ID</option>
+                                <option ng-model="default_epgid" ng-repeat="id in epg_id_list" value="{{id}}">{{id}}</option>
+                            </select>
+                            </div>
+                          
+                       <div class="col-xs-6 col-sm-6 col-md-4 col-lg-2">
+                                <input id="row_align" type="text" class="form-control" name="LastTran" style="text-align: center" placeholder="Last Transaction Upload Date" value="{{tran_date}}" disabled></input>
+                            </div>
+                        </div>
+                         <div class="form-group row">
+                         <div class="col-xs-6 col-sm-6 col-md-4 col-lg-2" >
+                        <label class="control-label" style="margin-top:7px">Settlement Date*</label>
+                        </div>
+                        <div id="reportrange"  id="datePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                            <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                            <input type="text" id="settlementDate" name="settlementDate" style="border: none" ng-disabled="required" ng-model="settlementDate" required readonly/>
+                        </div>
+                    </div>
+                        <div class="form-group row ">
+                            <div class="col-xs-10 col-sm-8 col-md-6 col-lg-4">
+                                <span>Please Select File</span>
+                                <label class="btn btn-primary" for="my-file-selector"> 
+										<input id="my-file-selector" type="file" style="display: none;"
+											onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+										Browse File</label>
+                                <span class='label label-info' id="upload-file-info"></span>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+                                <div ng-show="loading">
+                                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                </div>
+                                <p id="errorBox" class=""></p>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <div class="row">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <a href="#"><input type="button" value="Cancel" class="btn-default btn pull-left" /></a>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <input type="button" value="Submit" ng-click="fileCheck()" class="btn-success btn pull-right" ng-disabled="submitDisabled" />
+                                    <input type="button" id="warn" data-toggle="modal" data-target="#warnModal" class="btn-success btn hidden" />
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

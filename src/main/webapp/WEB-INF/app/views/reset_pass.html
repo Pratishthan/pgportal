@@ -1,0 +1,62 @@
+<div class="page-heading">
+   <h1 class="col-sm-3">Reset Password</h1>
+</div>
+<div class="container-fluid" ng-controller="ActivateUserController" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+				</div>
+				<div class="panel-body">
+					<form role="form" name="payForm" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+						<div class="form-group">
+							<label class="col-sm-4 control-label">Institution</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-pencil"></i>
+									</span>
+									<input type="text" id="auto" ng-maxlength="35" ng-pattern="/^[a-zA-Z0-9 ]+$/" ng-model="instn_id" class="form-control" placeholder="Institution Id" ng-keyup="SearchMerchant()" required/>
+								</div>
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.reference.$invalid && payForm.reference.$dirty" class="help-block">Invalid Institution Id</p>
+							</div>
+						</div>
+						<div class="form-group">
+							<div ng-repeat="number in mobiles">
+								<label class="col-sm-4 control-label">User IDs</label>
+								<div class="col-sm-8 col-md-6">
+									<div class="input-group">
+										<span class="input-group-addon">
+											<i class="fa fa-user"></i>
+										</span>
+										<input type="tel" maxlength="150" ng-model="number.num" class="form-control" placeholder="User IDs" required />
+									</div>
+								</div>
+							</div>
+							<!--div class="col-sm-2">
+								<input type="button" value="+Add More" class="btn btn-success" ng-click="addMobile()"/>
+							</div-->
+							<div class="col-sm-12 has-success" style="text-align:center;margin-top:1em">
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8 col-sm-offset-4">
+									<button class="btn pull-left" type="reset" ng-click="reloadCtrlr()">Clear Form</button>
+									<div class="col-sm-8">
+										<input type="submit" value="Reset Password" class="btn-success btn pull-right" ng-disabled="payForm.$invalid"/>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> <!-- container-fluid -->

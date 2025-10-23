@@ -1,0 +1,248 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6  col-md-3 col-lg-3" id="menuName">Pay Pending Invoices</h1>
+</div>
+<div class="container-fluid" ng-controller="invoicePaymentCtrl" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="">
+						<div style="margin:3px" class="title_weight center">Payment Details
+						</div>
+					</div>
+				</div>
+				<div class="panel-body custom-panel-body">
+					<fieldset>
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-7 col-sm-6 col-md-6 col-lg-2 col-lg-offset-4">Account Balance (&#8377)</label>
+								<div class="col-xs-5 col-sm-6 col-md-6 col-lg-1" style="text-align:right">
+									<span ng-bind-html="fmtWalBal">0.00</span>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-7 col-sm-6 col-md-6 col-lg-2 col-lg-offset-4">Amount to be paid (&#8377)</label>
+								<div class="col-xs-5 col-sm-6 col-md-6 col-lg-1" style="text-align:right">
+									<span ng-bind-html="fmtTotalAmt">0.00</span>
+								</div>
+							</div>
+						</div>
+						<div class="form-group" ng-show="showPymtInstrFlg">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-7 col-sm-6 col-md-6 col-lg-2 col-lg-offset-4">Balance Amount (&#8377)</label>
+								<div class="col-xs-5 col-sm-6 col-md-6 col-lg-1" style="text-align:right">
+									<span ng-bind-html="balAmtFmt">0.00</span>
+								</div>
+							</div>
+						</div>
+						<br>
+						<div class="form-group" ng-hide="showPymtInstrFlg">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-7 col-sm-6 col-md-6 col-lg-2 col-lg-offset-4">Agent</label>					
+								<div class="col-xs-5 col-sm-6 col-md-6 col-lg-2" style="text-align:right">
+									<input class="form-control" value="" id="walletAgentName" name="walletAgentName" ng-model="walletAgentName" placeholder="Agent">
+								</div>
+							</div>
+						</div>
+						<br><br>
+					</fieldset>
+					<div class="row">
+					<div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+							<div ng-show="loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+							<p id="errorBox" class="hidden"></p>
+							<div class="hidden">
+								<a id="invPaySuccessLink" href="javascript:void()"></a>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row" ng-show="showPymtInstrFlg">
+		<div class="col-sm-12">
+			<div class="panel">
+				<div class="panel-heading">
+					<div class="">
+						<div style="margin:3px" class="title_weight center">Payment via other modes
+						</div>
+					</div>
+				</div>
+				<div class="panel-body" style="padding-left: 5px; padding-right: 5px;">
+					<form role="form" ng-model="frmPymtOtherModes" id="frmPymtOtherModes" name="frmPymtOtherModes" class="form-horizontal" ng-submit="submit(frmPymtOtherModes.$valid)" novalidate>
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6 col-lg-offset-3">
+							<div class="accordion-group" id="accordionOtherPymtModes">
+								<div class="panel accordion-item" ng-hide="hidePgPymtModeFlg">
+									<a id="pgPymt_anchor" class="accordion-title" data-toggle="collapse" data-parent="#accordionOtherPymtModes"
+										href="#pgPymt" aria-expanded="true">
+										<h2>
+											UPI & Paytm
+										</h2>
+									</a>
+									<div id="pgPymt" class="collapse in" aria-expanded="true" style="">
+										<div class="accordion-body custom-accordion-body">
+											<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Amount *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="21"
+														id="pgAmt" name="pgAmt" placeholder="Amount *" ng-model="pgAmt" value=""
+														maxlength="21" ng-maxlength="21" ng-pattern="/^[0-9]+(\.[0-9][0-9])?$/">
+												</div>
+											</div>
+											<br><br>
+											<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Agent
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" value="" id="pgAgentName" name="pgAgentName" ng-model="pgAgentName" placeholder="Agent">
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="panel accordion-item">
+									<a id="cashPymt_anchor" class="accordion-title" data-toggle="collapse" data-parent="#accordionOtherPymtModes" href="#cashPymt" aria-expanded="true">
+										<h2>
+											Cash
+										</h2>
+									</a>
+									<div id="cashPymt" class="collapse {{ hidePgPymtModeFlg ? 'in' : ''}}" aria-expanded="false">
+										<div class="accordion-body custom-accordion-body">
+											<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Amount *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="21"
+														id="cashAmt" name="cashAmt" placeholder="Amount *" ng-model="cashAmt" value=""
+														maxlength="21" ng-maxlength="21" ng-pattern="/^[0-9]+(\.[0-9][0-9])?$/">
+												</div>
+												<br><br>
+
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Agent *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" value="" id="cashAgentName" name="cashAgentName" ng-model="cashAgentName" placeholder="Agent">
+												</div>
+												<br><br>
+
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Remarks
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="32" id="cashRemarks"
+														name="cashRemarks" placeholder="Remarks" ng-model="cashRemarks" value="">
+												</div>
+												<br>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="panel accordion-item">
+									<a id="chequePymt_anchor" class="accordion-title" data-toggle="collapse" data-parent="#accordionOtherPymtModes"
+										href="#chequePymt" aria-expanded="true">
+										<h2>
+											Cheque
+										</h2>
+									</a>
+									<div id="chequePymt" class="collapse" aria-expanded="false">
+										<div class="accordion-body custom-accordion-body">
+											<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Amount *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="21"
+													id="chequeAmt" name="chequeAmt" placeholder="Amount" ng-model="chequeAmt"
+													value="" maxlength="21" ng-maxlength="21" ng-pattern="/^[0-9]+(\.[0-9][0-9])?$/">
+												</div>
+												<br><br>
+
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Cheque No *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="6"
+													id="chequeNo" name="chequeNo" placeholder="Cheque Number" ng-model="chequeNo" value=""
+													ng-minlength="6" ng-maxlength="6" ng-pattern="/^[0-9]+$/" ng-disabled="pymtMode === 'S'">
+												</div>
+												<br><br>
+
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Bank Name *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="30"
+													id="bankName" name="bankName" placeholder="Bank Name" ng-model="bankName" value=""
+													ng-minlength="3" ng-maxlength="24" ng-pattern="/^[a-zA-Z ]+$/" ng-disabled="pymtMode === 'S'">
+												</div>
+												<br><br>
+
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Bank IFSC *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="15"
+													id="bankIFSC" name="bankIFSC" placeholder="Bank IFSC" ng-model="bankIFSC" value="" ng-pattern="/^[A-Za-z]{4}[a-zA-Z0-9]{7}$/" ng-minlength="11" ng-maxlength="11" ng-disabled="pymtMode === 'S'">
+												</div>
+												<br><br>
+
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Agent *
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" value="" id="chequeAgentName" name="chequeAgentName" ng-model="chequeAgentName" placeholder="Agent">
+												</div>
+												<br><br>
+
+												<label class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-lg-offset-2 custom-label">
+													Remarks
+												</label>
+												<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+													<input class="form-control" type="text" maxlength="32" id="chequeRemarks"
+														name="chequeRemarks" placeholder="Remarks" ng-model="chequeRemarks" value="">
+												</div>
+												<br><br>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+									<p id="errorBoxPymtOtherModes" class="hidden"></p>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="form-group row">
+		<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+			<input type="button" id="btnCancel" 
+				value="Cancel" class="btn btn-secondary pull-right" ng-click="cancelInstr()" ng-disabled="disableCancelBtn"/>
+		</div>
+		<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+			<input type="button" id="btnPayFromAc" ng-show="payFromAcFlg" ng-disabled="disablePayFromAcBtn"
+				value="Pay from Account" class="btn-success btn" ng-click="payFromAcct()" />
+		</div>
+		<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+			<input type="button" id="btnCreatePymtInstr" ng-show="creatPymtInstrFlg" ng-disabled="disableCreatePymtInstrBtn"
+				value="Pay" class="btn-success btn" ng-click="handleExtPymt()" />
+		</div>
+	</div>
+	<br>
+	<br>
+</div>

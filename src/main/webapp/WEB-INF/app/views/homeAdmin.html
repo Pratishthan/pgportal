@@ -1,0 +1,44 @@
+<div class="page-heading" style="margin:0 -12px 8px">
+	<h1 class="col-sm-6">Welcome to Admin Page</h1>
+</div>
+<div class="container-fluid">
+	<div class="tab-content" ng-controller="homeAdminController">
+        <div data-widget-group="group-dynamictile">
+            	<div class="row">
+
+				<div ng-repeat="item in dash">
+					<a href="{{item.menu_url}}">
+					<div class=" col-xs-12 col-sm-6 col-md-6 col-lg-6" >
+                        <div class="amazo-tile tile-success" style="visibility:visible">
+							<div class="tile-heading">
+							
+                    
+									<div class="pull-left">
+				            
+										<div class="{{item.iconClasses}} fa-2x"></div>
+                            </div>
+							
+                        
+				            
+									<div class="pull-right">{{item.menu_name}}</div>
+                            </div>
+							
+						</div>
+                    </div>
+                    </a>
+                    
+				            
+                            </div>
+							
+						</div>
+
+
+                  	
+                    
+                    
+                    	</div>
+
+					
+                </div>
+        </div>
+    

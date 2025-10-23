@@ -1,0 +1,122 @@
+{
+  "|A480|TDR|CC INTERNATIONAL|2018-02-21 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|CC COMMERCIAL|2018-02-21 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|CC SUPER PREMIUM|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|DEBIT CARD MAESTRO|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|CASH@POS|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|EMI|2018-02-21 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|CC PREMIUM|2018-02-21 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|CC INTERNATIONAL|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|CC COMMERCIAL|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|CASH@POS|2018-02-21 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD MAESTRO|2018-02-21 00:00:00|2099-12-20 00:00:00|0|2000|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD MASTER|2018-02-21 00:00:00|2099-12-20 00:00:00|0|2000|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|DEBIT CARD RUPAY|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD DEFAULT|2018-02-21 00:00:00|2099-12-20 00:00:00|0|2000|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|DEBIT CARD VISA|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A466|TDR|BLEND RATE|2017-12-29 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD RUPAY|2018-02-21 00:00:00|2099-12-20 00:00:00|0|2000|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|CC PREMIUM|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|EMI|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD RUPAY|2018-02-21 00:00:00|2099-12-20 00:00:00|2000|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD VISA|2018-02-21 00:00:00|2099-12-20 00:00:00|2000|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|CREDIT CARD AMEX|2018-02-21 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD VISA|2018-02-21 00:00:00|2099-12-20 00:00:00|0|2000|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD DEFAULT|2018-02-21 00:00:00|2099-12-20 00:00:00|2000|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|DEBIT CARD DEFAULT|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|CREDIT CARD AMEX|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|CC SUPER PREMIUM|2018-02-21 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A481|TDR|DEBIT CARD MASTER|2018-01-03 00:00:00|2099-12-20 00:00:00|0|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD MASTER|2018-02-21 00:00:00|2099-12-20 00:00:00|2000|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  },
+  "|A480|TDR|DEBIT CARD MAESTRO|2018-02-21 00:00:00|2099-12-20 00:00:00|2000|999999999|": {
+    "resp_code": "7000",
+    "resp_msg": "Request was successful"
+  }
+}

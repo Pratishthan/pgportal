@@ -1,0 +1,16 @@
+{
+  "fields": {
+    "fp_utr_num": {
+      "field": "fp_utr_num",
+      "type": "string"
+    },
+    "bank_utr_num": {
+      "field": "bank_utr_num",
+      "type": "string"
+    },
+    "tran_amt": {
+      "field": "tran_amt",
+      "type": "amount"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+<div class="page-heading row">
+   <h1 class="col-sm-3 col-md-3 col-lg-3">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="MerchantPayoutHandler" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-6 col-md-12 col-lg-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+				</div>
+				<div class="panel-body">
+					<form role="form" name="payForm" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+						<div class="form-group">
+							<label class="col-sm-2 col-md-3 col-lg-4 control-label pull-left">Payout Date Range</label>
+							<div id="reportrange" class="pull-left">
+								<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+							    <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-6 col-md-4 col-lg-4 control-label">Inclusion List</label>
+							<div class="col-sm-8 col-md-6 col-lg-6">
+								<div class="input-group">							
+									<span class="input-group-addon">
+										<i class="fa  fa-user"></i>
+									</span>
+								    <input type="text" ng-model="merchInclusion" class="form-control" placeholder="Comma Separated Merchant Ids" />
+								</div>
+								 
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 col-md-3 col-md-offset-4 col-lg-3 col-lg-offset-4 has-error">
+								<p ng-show="payForm.merchId.$invalid && payForm.merchId.$dirty" class="help-block">Not a valid entry</p>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-6 col-md-4 col-lg-4 control-label">Exclusion List</label>
+							<div class="col-sm-8 col-md-6 col-lg-6 ">
+								<div class="input-group">							
+									<span class="input-group-addon">
+										<i class="fa  fa-user"></i>
+									</span>
+								    <input type="text" ng-model="merchExclusion" class="form-control" placeholder="Comma Separated Merchant Ids" />
+								</div>
+								 
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.merchId.$invalid && payForm.merchId.$dirty" class="help-block">Invalid Merchant ID</p>
+							</div>
+						</div>
+						</br>
+						<div class="form-group">
+							<div class="col-sm-3 col-sm-offset-4 col-md-3 col-md-offset-4 col-lg-3 col-lg-offset-4 has-success center">
+								<div  ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8 col-sm-offset-4 col-md-8 col-md-offset-4 col-lg-8 col-lg-offset-4">
+								    <div class="row">
+								        <div class="col-sm-6 col-md-3 col-lg-3">
+									       <input class="btn" value="Reset" type="reset" ng-click="reloadCtrlr()">
+									    </div>
+									    <div class="col-sm-6 col-md-3 col-lg-3">
+										   <input type="submit" value="Intiate Payout" class="btn-success btn" ng-disabled="payForm.$invalid"/>
+										</div>
+                                        <div class="col-sm-3 col-sm-offset-1 col-md-3 col-md-offset-1 col-lg-3 col-lg-offset-1 hidden">
+                                           <input type="button" value="Send Notification" class="btn-success btn" ng-click='sendMerchantPayoutNotif()'/>
+                                        </div>
+									</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> <!-- container-fluid -->

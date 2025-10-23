@@ -1,0 +1,76 @@
+.tdWithBackColor {
+	background-color: #E6EDF9;
+	border: solid 1px #80A7E0;
+}
+
+.ErrorMessage {
+	color: #FF0000;
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.SuccessMessage {
+	color: #168C08;
+	font-family: Verdana;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.customBox{
+	border-style: outset;
+	width: 900px;
+}
+
+.Button1 {
+	color: White;
+	font-family: Verdana;
+	font-size: 12px;
+	background-color: #80A7E0;
+}
+
+.Button2 {
+	color: White;
+	font-family: Verdana;
+	font-size: 10px;
+	background-color: #80A7E0;
+}
+
+.Button3 {
+	color: White;
+	font-family: Verdana;
+	font-size: 15px;
+	background-color: #80A7E0;
+	width: 100%;
+}
+
+#footer1 {
+	text-align: center;
+	background-color: #80A7E0;
+	color: #ffffff;
+	font-size: 0.8em;
+	padding-top: 0.3%;
+	padding-bottom: 0.3%;
+	font-family: Verdana;
+	position: none;
+}
+
+#fbody {
+	position: absolute;
+	top: 30%;
+	width: 81.7%;
+	overflow-x: hidden;
+	overflow-y: auto;
+	height: 400px;
+	border: 1px solid #80A7E0;
+	background-color: #E6EDF9;
+}
+
+#fmenu {
+	position: absolute;
+	top: 30%;
+	width: 16%;
+	overflow-x: hidden;
+	overflow-y: auto;
+	height: 400px;
+}

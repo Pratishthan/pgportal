@@ -1,0 +1,29 @@
+<div class="page-heading">
+	<h1 class="col-sm-6">In Progress Merchants</h1>
+</div>
+<div class="container-fluid" ng-controller="quick_inProgressController" ng-init="init()">
+	<table class="rwd-table">
+		<tr>
+			<th>Merchant Id</th>
+			<th>Form Type</th>
+			<th>Merchant Name</th>
+			<th>Last Edited At</th>
+			<th>Status</th>
+			<th>Action</th>
+			<th>Operation</th>
+		</tr>
+		<tr ng-repeat="data in merchant_form_ids" ng-hide=" (data.type != 'insert')|| (data.form_type == 'Charges' )|| (data.action =='swapRequest') ">
+			<td data-th="Merchant Id">{{data.created_for}}</td>
+			<td data-th="Form_type">{{data.form_type}}</td>
+			<td data-th="Merchant Name">{{data.created_for_name}}</td>
+			<td data-th="Last Edited At">{{data.last_edited_at}}</td>
+			<td data-th="Status">{{data.status}}</td>
+			<td data-th="Type">{{data.type}}</td>
+			<td data-th="Action">
+				<button class="btn-primary btn" ng-click="openFormForEditMerchant(data.form_id)" ng-show="data.form_type == 'Merchant'  "><i class="fa fa-edit"></i> Edit Merchant</button>
+			<!--	<button class="btn-primary btn" ng-click="openChargesForEditUpdate(data.form_id)" ng-show="data.form_type == 'Charges' " && data.type=='update'><i class="fa fa-edit"></i> Edit Charges</button> -->
+			<!--	<button class="btn-primary btn" ng-click="fetchFormId(data.created_for)" ng-show="(data.status == 'Saved' && data.form_type=='Merchant' && data.type=='insert') || (data.status == 'Partially Saved' && data.form_type=='Merchant' && data.type=='insert') "><i class="fa fa-money"></i> Setup Charges</button> -->
+			</td>
+		</tr>
+	</table>
+</div>

@@ -1,0 +1,249 @@
+<div class="page-heading">
+   <h1 class="col-sm-4">Payout View</h1>
+</div>
+<div class="container-fluid" ng-controller="PayoutCalcController as showCase" ng-init="init()">
+	<div class="row">
+	    <form name="dateForm" novalidate>
+            <div class="row">
+               <div class="col-xs-4 col-sm-4  col-md-2 col-lg-2 title_weight">Date Range</div>
+				<div id="reportrange" class="col-xs-8 col-sm-8  col-md-3 col-lg-3">
+					<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span
+						id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+				</div>
+			 </div>
+             <div class="row" style="margin-top:1em">
+                  <div class="form-group">
+						<label class="col-xs-4 col-sm-4  col-md-2 col-lg-2 control-label pull-left bold-text">Merchant ID</label>
+						<div class="col-xs-6 col-sm-6  col-md-3 col-lg-3">
+							<div class="input-group margin10">
+								<span class="input-group-addon"> <i class="fa fa-user"></i>&nbsp;
+								</span> <input type="text" name="MerchantId"
+								id="auto" ng-model="merchant_id" class="form-control"
+							placeholder="Enter merchant name/id" ng-keyup="SearchMerchant()">
+							</div>
+						</div>
+                        <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 center">
+                           <input type="submit" value="Submit" style="margin-right: 10%,margin-left: 10%;;"
+                                        class="btn-success btn" ng-click="submitDate()" />
+                        </div>
+                    </div>
+                </div>
+				<input type="checkbox" name="MDR_calculated" ng-model="checked_checkbox" checked style="display:none">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 has-success"
+                        style="text-align: center; margin: 1em">
+                        <div ng-show="loading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="errorBox" class="hidden"></p>
+                </div>
+        </form>
+		<br><br><br>
+		<div class="panel panel-default" id="panel-tabletools1">
+			<div class="panel-body panel-no-padding angular-dataTB">
+				<table datatable="ng" dt-options="dtOptions_1" dt-column-defs="dtColumnDefs_1" class="table table-striped table-bordered table-hover datatables" width = "100%">
+					<thead>
+						<tr>
+							<th>Merchant ID</th>
+							<th>Payment Reference</th>
+							<th>Calc Source</th>
+							<th>Debit / credit</th>
+							<th>Invoice Amount</th>
+							<th>TDR</th>
+							<th>Tax</th>
+							<th>Conv. fee</th>
+							<th>Merchant Payout Amount</th>
+							<th>Modify</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="payout_detail in Form_Data">
+							<td>{{ payout_detail.merchant_ID }} </td>
+							<td>{{ payout_detail.payment_REFERENCE }} </td>
+							<td>{{ payout_detail.calc_SRC }} </td>
+							<td>{{ payout_detail.dr_CR_IND }} </td>
+							<td>{{ payout_detail.invoice_AMT }} </td>
+							<td>{{ payout_detail.tdr }} </td>
+							<td>{{ payout_detail.tax_AMT }} </td>
+							<td>{{ payout_detail.total_FEE_AMT }} </td>
+							<td>{{ payout_detail.merchant_PAYOUT_AMT }} </td>
+							<td>
+								<button type="button" ng-click="modifyForm_data($index)" ng-disabled="new_form_created" data-toggle="modal" data-target="#detail_modal" style="background-color:#e0e0e0;border-color:#e0e0e0" class="btn"><i class="fa fa-edit"></i></button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+		<div class="modal fade" id="detail_modal" tabindex="-1" role="dialog"
+			aria-labelledby="myModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+						<h4 class="modal-title"  id="myModalLabel">Edit TDR amount or tax </h4>
+					</div>
+					<div class="modal-body">
+						<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Merchant ID</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="id" placeholder="id" ng-model="Form_Data_tobeadded.merchant_ID" disabled>
+							  </div>
+						  </div>
+					  	</div>
+						<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Merchant name</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="name" placeholder="name" ng-model="Form_Data_tobeadded.name" value="" disabled>
+							  </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Payment reference</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="pay_ref" placeholder="pay_ref" ng-model="Form_Data_tobeadded.payment_REFERENCE" value="" disabled>
+							  </div>
+						  </div>
+					  	</div>
+					 	<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Payment Type</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="pay_ref" placeholder="pay_ref" ng-model="Form_Data_tobeadded.address_TYPE" value="" disabled>
+							  </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Calc Source</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="calc_src" placeholder="calc_src" ng-model="Form_Data_tobeadded.calc_SRC" value="" disabled>
+							  </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Debit / Credit </label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="calc_src" placeholder="calc_src" ng-model="Form_Data_tobeadded.dr_CR_IND" value="" disabled>
+							  </div>
+						  </div>
+					  	</div>
+						<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Invoice amount*</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="invoice_AMT" placeholder="invoice_AMT" ng-model="Form_Data_tobeadded.invoice_AMT" value="" disabled>
+							  </div>
+						  </div>
+					  	</div>
+						<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">TDR</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							<div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+									<input type="number" class="form-control" name="TDR" placeholder="TDR" ng-model="Form_Data_tobeadded.tdr" value="">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('TDR')"></span>
+							 </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Tax Applicable ?</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							<div class="input-group">
+								<input type="checkbox"  ng-model="Form_Data_tobeadded.taxAppl" value="">							
+							 </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row" ng-show="Form_Data_tobeadded.taxAppl">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Calc Source for tax</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							<div class="input-group">
+								<select class="form-control"  ng-model="Form_Data_tobeadded.taxApplSrc" >
+											<option value="">Select Fund Source</option>
+											<option value="VA">VIRTUAL ACCOUNT</option>
+											<option value="NB">NET BANKING</option>
+											<option value="OW">OTHER WALLETS</option>
+											<option value="IP">IMPS</option>
+											<option value="WT">FP WALLET </option>
+											<option value="AM">DEBIT CARD WITH ATM </option>
+											<option value="UP">UPI</option>
+											<option value="EM">EMI</option>
+											<option value="DC">DEBIT CARD</option>
+											<option value="CC">CREDIT CARD</option>
+											<option value="AA">DEFAULT</option>
+										</select>
+							</div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Tax</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							<div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+									<input type="number" class="form-control" name="Tax" placeholder="Tax" ng-model="Form_Data_tobeadded.tax_AMT" value="" disabled>
+							 </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 col-md-6 col-lg-6 control-label">Merchant Payout Amount*</label>
+						   <div class="col-sm-8 col-md-6 col-lg-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="payout_amt" placeholder="payout_amt" ng-model="Form_Data_tobeadded.merchant_PAYOUT_AMT" value="" disabled>
+									<span id="searchclear" class="fa fa-times" ng-click="clear('payout_amt')"></span>
+							  </div>
+						  </div>
+					  	</div>
+					  	<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+							<div ng-show="M_loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+							<p id="M_errorBox" class="hidden"></p>
+						</div>
+						<br><br>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary pull-left"
+							data-dismiss="modal">Close</button>
+						<button type="button" ng-click="modifyForm_Data_modal()" class="btn-success btn btn-secondary pull-right">UPDATE</button>
+						<button style ="display:none" id="data_model_close" data-dismiss="modal"></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>

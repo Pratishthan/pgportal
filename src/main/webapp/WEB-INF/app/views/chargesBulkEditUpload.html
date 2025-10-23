@@ -1,0 +1,65 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Charges Bulk Edit</h1>
+</div>
+<div class="container-fluid" ng-controller="bulkEditController" ng-init="init()">
+  <div class="modal fade" id="alertBox1" role="dialog" tabindex='-1'>
+      <div class="modal-dialog modal-md">
+          <div class="modal-content">
+              <div class="modal-body">
+                  <p>{{alertBoxError}}</p>
+              </div>
+              <div class="modal-footer" style="padding: 6px">
+                  <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+              </div>
+          </div>
+      </div>
+  </div>
+    <div ng-hide="inact_scr">
+        <div class="row">
+            <span class="title_weight">Select Multiple Merchants To Edit Charges</span>
+        </div>
+        <br>
+        <div class="row">
+
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 title_weight">Enter Merchant id</div>
+                <div>
+                    <input class="col-xs-6 col-sm-6 col-md-3 col-lg-3" type="text" style="padding-top: 4px;padding-bottom: 4px;" id="viewMerchantId" placeholder="Enter Merchant id" ng-keyup="SearchMerchant1()">
+                </div>
+
+
+                <div class="col-xs-10 col-sm-6 col-md-4 col-lg-2 center">
+                    <input type="submit" id="submit" value="Add" class="btn-success btn pull-right" ng-click="AddMerchants()" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <form action="{{ projectName + '/merchants/charges/download/list?format=csv' }}" method="post" target="payout_iframe" id="tranDownload" class="form-horizontal">
+        <input type="hidden" name="merchants" value="{{merchants}}">
+    </form>
+
+    <div data-row-span="1">
+        <div data-field-span="1">
+            <span class="add-user-tab" ng-repeat="usr in merchants track by $index">
+          <!--  <label class="user-role-class">{{usr}}</label> -->
+            {{usr}}
+           <i class="close-classic fa fa-times-circle"
+                ng-click="RemoveMerchants($index)" ></i>
+            </span>
+        </div>
+    </div>
+
+
+
+    <div ng-hide="inact_scr || act_scr">
+        <br>
+        <hr>
+        <br>
+    </div>
+    
+    <div class="col-xs-10 col-sm-6 col-md-4 col-lg-4 center" >
+         <input type="submit" id="submit" value="Download" class="btn-success btn pull-right" ng-click="fetchStatment()" />
+     </div>
+</div>

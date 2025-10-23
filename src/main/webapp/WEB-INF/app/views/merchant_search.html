@@ -1,0 +1,56 @@
+<div class="page-heading row">
+	<h1 class="col-sm-6 col-md-6 col-lg-6 ">Merchants</h1>
+</div>
+<div class="container-fluid" ng-controller="merchantSearchCtrl">
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-body">
+					<form role="form" name="searchForm" class="form-horizontal"
+						ng-submit="enquirySearch()" novalidate>
+						<div class="form-group row">
+							<label class="col-xs-12 col-sm-6 col-md-2 col-lg-2 control-label title_weight">Enter
+								Merchant Name/ID</label>
+							<div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+								<div class="input-group">
+									<span class="input-group-addon"> <i class="fa fa-pencil"></i>
+									</span> <input type="text" ng-maxlength="50" ng-model="merchantName"
+										 class="form-control"
+										placeholder="Enter merchant name/id"
+										ng-keyup="SearchMerchant()">
+								</div>
+							</div>
+						</div>
+					</form>
+					<div class="row">
+						<div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 center has-success">
+							<p id="errorBox" class="hidden"></p>
+						</div>
+						</br>
+					</div>
+					<div class="form-group row">
+							<div class="col-xs-11 col-sm-8 col-md-8 col-lg-8">
+								<table
+									class=" center table table-striped table-bordered datatables">
+									<thead>
+										<tr >
+											<th class="col-xs-2 col-sm-2 col-md-2 col-lg-2">S/N</th>
+											<th class="col-xs-3 col-sm-2 col-md-2 col-lg-2">Merchant ID</th>
+											<th class="col-xs-5 col-sm-4 col-md-4 col-lg-4">Merchant Name</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr ng-repeat="merchant in merchantList">
+											<th class="col-xs-2 col-sm-2 col-md-2 col-lg-2">{{merchant.serNum}}</th>
+											<th class="col-xs-3 col-sm-2 col-md-2 col-lg-2">{{merchant.id}}</th>
+											<th class="col-xs-5 col-sm-4 col-md-4 col-lg-4"><a ng-click="viewMerchantInfo(merchant)">{{merchant.name}}</a></th>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+						</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

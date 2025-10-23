@@ -1,0 +1,58 @@
+<div class="page-heading">
+	<h1 class="col-sm-6">Verify Merchant/Charges</h1>
+</div>
+<div class="container-fluid" ng-controller="verifyController"
+	ng-init="init()">
+	<table class="rwd-table">
+	  <tr>
+		<th>Merchant Id</th>
+		<th>Form Type</th>
+		<th>Merchant Name</th>
+		<th>Created At</th>
+		<th>Create By</th>
+    <th>Status</th>
+		<th>Action</th>
+		<th>Operation</th>
+	  </tr>
+	  <tr ng-repeat="data in merchant_form_ids">
+		<td data-th="Merchant Id">{{data.created_for}}</td>
+		<td data-th="Form Type">{{data.form_type}}</td>
+		<td data-th="Merchant Name">{{data.created_for_name}}</td>
+		<td data-th="Created At">{{data.last_edited_at}}</td>
+		<td data-th="Create By">{{data.user_id}}</td>
+		<td data-th="Status">{{data.verified_flag}}</td>
+		<td data-th="Action">{{data.action}}</td>
+		<td data-th="Operation">
+			<button class="btn-primary btn"  ng-show="data.action =='swapRequest'" ng-click="convertCharges(data.form_id)"><i class="fa fa-edit"></i>Verify Charges swap Request</button>
+			<button class="btn-primary btn"  ng-show="data.action =='insert'" ng-click="openMerchantFormForCreation(data.form_id) "><i class="fa fa-edit"></i> Verify Merchant & Charges</button>
+			<button class="btn-primary btn"  ng-show="data.action == 'update' && data.form_type == 'Merchant'" ng-click="openFormForEdit(data.form_id) "><i class="fa fa-edit"></i>Verify Updated Merchant</button>
+			<button class="btn-primary btn"  ng-show="data.action == 'update' && data.form_type == 'Charges'" ng-click="openChargesFormForEdit(data.form_id)"><i class="fa fa-edit"></i>Verify updated Charges</button>
+		</td>
+	  </tr>
+	</table>
+	<div class="modal fade" id="alertBox" role="dialog"  tabindex='-1'>
+			<div class="modal-dialog modal-sm">
+					<div class="modal-content">
+							<div class="modal-body">
+									<p>{{errorMsg}}</p>
+							</div>
+							<div class="modal-footer" style="padding: 6px">
+									<button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-click="finallySwapCharges()" >CONTINUE</button>
+									<button type="button" class="btn-primary btn btn-default" data-dismiss="modal">DISMISS</button>
+							</div>
+					</div>
+			</div>
+	</div>
+	<div class="modal fade" id="alertBox1" role="dialog" tabindex='-1'>
+			<div class="modal-dialog modal-md">
+					<div class="modal-content">
+							<div class="modal-body">
+									<p>{{alertBoxError}}</p>
+							</div>
+							<div class="modal-footer" style="padding: 6px">
+									<button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-click="refreshPage()" >OK</button>
+							</div>
+					</div>
+			</div>
+	</div>
+</div>

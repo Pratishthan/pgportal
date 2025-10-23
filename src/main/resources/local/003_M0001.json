@@ -1,0 +1,46 @@
+{
+ 	"file_format":{
+ 		"headers":["Sr. No","Registration No","Name","District Name","Block Name","mobile_no","Subsidy Approved"]
+ 	},
+ 	"index_map":{
+  		"list":"requests",
+  		"resp_level": "rec",
+  		"fields": [
+    		{
+      			"file": "mobile_no",
+      			"record": "mobile_no",
+      			"type": "string"
+    		}
+    	]
+	},
+  "fields": {
+    "sr_no": {
+      "field": "Sr. No",
+      "type": "string"
+    },
+    "registration_no": {
+      "field": "Registration No",
+      "type": "string"
+    },
+    "name": {
+      "field": "Name",
+      "type": "string"
+    },
+    "district_name": {
+      "field": "District Name",
+      "type": "string"
+    },
+    "block_name": {
+      "field": "Block Name",
+      "type": "string"
+    },
+    "mobile_no": {
+      "field": "mobile_no",
+      "type": "string"
+    },
+	"subsidy_approved": {
+      "field": "Subsidy Approved",
+      "type": "string"
+    }
+  }
+}

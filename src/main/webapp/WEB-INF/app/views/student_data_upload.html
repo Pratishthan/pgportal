@@ -1,0 +1,345 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">Student Creation</h1>
+</div>
+<div class="container-fluid" ng-controller="student_data_uploadController" ng-init="init()">
+    <div class="alert alert-info">
+    	<ol type="1">
+        <p>You can download a sample student data <a href="assets/schoolData.csv" target="_blank" download>here</a></p>
+<!-- 					<li>The fields available are
+						<ol type="a">
+						
+						<li>Email id- Payer Email id </li>
+						<li>Amount- Amount to be collected (Not Mandatory)</li>
+						<li>Payer Name - Payer name (Not Mandatory)</li>
+						<li>Payer mobile - Payer mobile no where the payment link SMS is delivered. Pls ensure that it is a valid 10 digit mobile number </li>
+						<li>Due date - Deprecated </li>
+						<li>Remarks - Extra information for this txn</li>
+						<li>Agent mobile no - Mobile no of the agent who is intimated of the payment. This is generally your business partner(Not Mandatory)</li>
+						<li>Consumer Ref No  - Virtual account no for paying through internet banking (Not Mandatory)</li>
+						<li>Expiry date - Please enter a desired date of expiry. The payment link will expire at 23:59 hours on the Expiry date. If this field is blank, the payment link will expire next day at 23:59 hrs.(Not Mandatory)</li>
+						<li>Invoice Id  - Unique Id to be sent which can be later used for reference (Not Mandatory)</li>
+						</ol>
+					</li>
+					<li>Once uploaded, pls click process payments to communicate the payment links to your customers.</li>
+ -->				</ol>
+    </div>
+    <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+        <div class="panel-body">
+            <form name="bulkUpload" class="form-horizontal row-border" novalidate>
+			    <div class="row">
+					<div class="col-xs-8 col-sm-6 col-md-4 col-lg-4">
+						<strong>Bulk Upload</strong> 
+					</div>
+                </div>
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-8 col-lg-8">
+						<span>Please select the data CSV file to upload</span> <label class="btn btn-primary" for="my-file-selector"> <input
+									id="my-file-selector" type="file" style="display: none;"
+									onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+									Browse File
+								</label> <span class='label label-info' id="upload-file-info"></span> <br>
+					</div>
+				</div>
+				<br><br>
+                <div class="row">
+					<div class="col-xs-8 col-sm-6 col-md-4 col-lg-4">
+						<span>Is this a new student data</span> 
+						<input type="checkbox" ng-model="new_data" id="new_data">
+					</div>
+                </div>
+				<div ng-show="submitDisabled">
+					<br><br><hr>
+					 <div class="row">
+						<div class="col-xs-8 col-sm-6 col-md-4 col-lg-4">
+							<strong>Single Student Creation</strong>
+						</div>
+					</div>
+					<br>
+					<div class="row">
+						<div class="col-xs-8 col-sm-6 col-md-4 col-lg-4" >
+							<label class="btn btn-primary" data-toggle="modal" data-target="#detail_modal2" ng-click="add_new()">Add Student<br>
+						</div>
+					</div>
+				</div>
+				<br>
+                <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                    <div ng-show="loading">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                    </div>
+                    <p id="errorBox" class="hidden"></p>
+                </div>
+                <div class="panel-footer">
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-3 col-lg-3  center">
+                            <input type="button" value="Reset" ng-click="reset()" class="btn-default btn " />
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-3 col-lg-3  center">
+                            <input type="button" value="View" ng-click="ViewTable()" id="ViewStdData" class="btn-success btn center-block" ng-disabled="viewDisabled" style="display: none" />
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 center">
+                            <input type="submit" value="Submit" ng-click="uploadFile()" class="btn-success btn" ng-disabled="submitDisabled" />
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row" id="stduent_data" data-widget-group="group1" style="display: none">
+        <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <div class="col-md-12">
+                <div class="panel-body panel-no-padding angular-dataTB">
+                    <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                        <thead>
+                            <tr>
+                                <th>Adm No.</th>
+                                <th>Name</th>
+                                <th>Roll No</th>
+                                <th>Date of Birth</th>
+                                <th>Year of admission</th>
+                                <th>Standard</th>
+                                <th>Section</th>
+                                <th>Blood group</th>
+                                <th>Guardian Details</th>
+                                <th>Status</th>
+                                <th>Edit</th>
+                                <!-- <th>Tap card No</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd gradeX" ng-repeat="std_data in upld_data ">
+                                <td>{{std_data.admission_No}}</td>
+                                <td>{{std_data.name}}</td>
+                                <td>{{std_data.roll_No}}</td>
+                                <td>{{std_data.date_of_birth}}</td>
+                                <td>{{std_data.year_of_admission}}</td>
+                                <td>{{std_data.standard}}</td>
+                                <td>{{std_data.section}}</td>
+                                <td>{{std_data.blood_group}}</td>
+                                <td ng-click="showGuardianDtls(std_data.admission_No)"><a>click
+										here</a></td>
+                                <td>{{std_data.status}}</td>
+                                <td>
+                                    <button type="button" ng-click="modifyForm_data($index)" ng-disabled="new_form_created" data-toggle="modal" data-target="#detail_modal2" style="background-color: #e0e0e0; border-color: #e0e0e0" class="btn">
+										<i class="fa fa-edit"></i>
+									</button>
+                                </td>
+                                <!-- <td>{{std_data.tap_card_No}}</td> -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button id="Student_modal_btn" class="hidden" data-toggle="modal" data-target="#myModal1"></button>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" id="myModalLabel">
+                        Guardian Details For : <span ng-bind="student_data"></span>
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" width="100%">
+                        <thead style="font-weight: 500">
+                            <tr>
+                                <th>Guardian1 Name</th>
+                                <th>Guardian2 Name</th>
+                                <th>Guardian1 Phone_No</th>
+                                <th>Guardian1 Phone_No</th>
+                                <th>Guardian1 Email</th>
+                                <th>Guardian2 Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="odd gradeX" ng-repeat="gar_dtls in Guardian_details">
+                                <td>{{gar_dtls.guardian1_name}}</td>
+                                <td>{{gar_dtls.guardian2_name}}</td>
+                                <td>{{gar_dtls.guardian1_Phone_No}}</td>
+                                <td>{{gar_dtls.guardian2_Phone_No}}</td>
+                                <td>{{gar_dtls.guardian1_Email}}</td>
+                                <td>{{gar_dtls.guardian2_Email}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detail_modal2" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" id="myModalLabel" ng-show="modifyForm_data_flag">Modify Student Data</h4>
+                    <h4 class="modal-title" id="myModalLabel" ng-hide="modifyForm_data_flag">Add Student Data</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Admission Number *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="adm_no" placeholder="adm_no" ng-model="stduentDataToBeModified.admission_No" value="" ng-disabled="modifyForm_data_flag">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Student Name *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="name" placeholder="name" ng-model="stduentDataToBeModified.name" value=""> <span id="searchclear" class="fa fa-times" ng-click="clear('name')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Roll Number </label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="roll_No" placeholder="roll_No" ng-model="stduentDataToBeModified.roll_No" value=""> <span id="searchclear" class="fa fa-times" ng-click="clear('roll_No')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Date Of Birth *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span>
+                                <input type="text" class="form-control" id="std_dob" name="std_dob" ng-model="stduentDataToBeModified.date_of_birth" readonly/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Year of Admission *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="year_of_admission" placeholder="year_of_admission" ng-model="stduentDataToBeModified.year_of_admission" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('year_of_admission')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Standard *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <select id="School_Standard" name="School_Standard" class="form-control" ng-model="stduentDataToBeModified.standard">
+										<option value="">Standard</option>
+										<option ng-repeat="std in all_standards" value="{{std.std}}">{{std.std_desc}}</option>
+									</select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Section *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <select id="School_Section" name="School_Section" class="form-control" ng-model="stduentDataToBeModified.section">
+									<option value="">Section</option>
+									<option ng-repeat="section in all_sections" value="{{section.sect}}">{{section.sect_desc}}</option>
+								</select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Blood Group</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="blood_group" placeholder="blood_group" ng-model="stduentDataToBeModified.blood_group" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('blood_group')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Guardian 1 Name *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="Guardian1_name" placeholder="Guardian1_name" ng-model="stduentDataToBeModified.guardian1_name" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('guardian1_name')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Guardian 2 Name</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="Guardian2_name" placeholder="Guardian2_name" ng-model="stduentDataToBeModified.guardian2_name" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('guardian2_name')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Guardian 1 Phone No
+							*</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="Guardian1_phone" placeholder="Guardian1_phone" ng-model="stduentDataToBeModified.guardian1_Phone_No" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('guardian1_Phone_No')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Guardian 2 Phone No
+							</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="Guardian2_phone" placeholder="Guardian2_phone" ng-model="stduentDataToBeModified.guardian2_Phone_No" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('guardian2_Phone_No')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Guardian 1 Email *</label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="Guardian1_email" placeholder="Guardian1_email" ng-model="stduentDataToBeModified.guardian1_Email" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('guardian1_Email')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 control-label">Guardian 2 Email </label>
+                        <div class="col-sm-8 col-md-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" type="text" name="Guardian2_email" placeholder="Guardian2_email" ng-model="stduentDataToBeModified.guardian2_Email" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('guardian2_Email')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="M_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="M_errorBox" class="hidden"></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary pull-left" data-dismiss="modal">Close</button>
+						<button type="button" ng-click="addForm_Data_modal()" ng-hide="modifyForm_data_flag" class="btn-success btn btn-secondary">Save</button>
+	                    <button type="button" ng-click="modifyForm_Data_modal()" ng-show="modifyForm_data_flag" class="btn-success btn btn-secondary">UPDATE</button>
+                        <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,164 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="excpListingController" ng-init="init()">
+    <div class="row">
+        <div class="form-group">
+            <div class="row">
+                <div class="form-group">
+                    <div class="col-xs-12 col-sm-12 col-md-4 col-lg-3 ">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 title_weight">Select Date Range</div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div id="reportrange" style="background: #fff;margin-top: 5px; display : inline-block; cursor: pointer;border: 1px solid #ccc;">
+                                <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                                <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-sm-12 col-md-3 col-lg-2 ">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 title_weight">Select status</div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <select ng-model="status">
+                           <option value="">All</option>
+                           <option value="RA">Raised</option>
+                           <option value="HA">Handled</option>
+                           <option value="IG">Ignored</option>
+                       </select>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2 center">
+                        <input type="submit" id="submit" value="Submit" style="margin-top:25px" class="btn-success btn" ng-click="fetchApprCredits()" />
+                    </div>
+                </div>
+            </div>
+            <br>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+            <div ng-show="loading">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="errorBox" class="hidden"></p>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="panel panel-default" id="panel-tabletools1">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead>
+                        <tr>
+                            <th>Sl. No</th>
+                            <th>Request Id</th>
+                            <th>Request Type</th>
+                            <th>Category</th>
+                            <th>Fp Reference</th>
+                            <th>External Reference</th>
+                            <th>Raised By</th>
+                            <th>Raised On</th>
+                            <th>Exception Reason</th>
+                            <th>Handled By</th>
+                            <th>Handled On</th>
+                            <th>Severity</th>
+                            <th>Handling Remarks</th>
+                            <th data-priority="1">View Data</th>
+                            <th data-priority="2">Handled</th>
+                            <th data-priority="3">Ignore</th>
+                        </tr>
+                    </thead>
+                    <tr ng-repeat="form_elements in tran_list">
+                        <td>{{ $index+1 }} </td>
+                        <td>{{ form_elements.req_id }} </td>
+                        <td>{{ form_elements.req_type_data }} </td>
+                        <td>{{ form_elements.category }} </td>
+                        <td>{{ form_elements.fp_ref }} </td>
+                        <td>{{ form_elements.ext_ref }} </td>
+                        <td>{{ form_elements.app_type }} </td>
+                        <td ng-bind-html="form_elements.raised_on_for"> </td>
+                        <td>{{ form_elements.excp_reason }} </td>
+                        <td>{{ form_elements.handled_by }} </td>
+                        <td ng-bind-html="form_elements.handled_on"> </td>
+                        <td>{{ form_elements.severity }} </td>
+                        <td>{{ form_elements.remarks }} </td>
+                        <td><span ng-show="form_elements.view"><a data-toggle="modal" data-target="#additional_data_modal" ng-click="view($index)">View <!--<i class='fa fa-download'></i>--></a></span></td>
+                        <td><span ng-show="form_elements.handled"><a data-toggle="modal" data-target="#additional_data_modal" ng-click="enterRem($index,'HA')">Handled <!--<i class='fa fa-check text-success'></i>--></a></span></td>
+                        <td><span ng-show="form_elements.reject"><a data-toggle="modal" data-target="#additional_data_modal" ng-click="enterRem($index,'IG')">Ignore <!--<i class='fa fa-times-circle text-danger'></i>--></a></span></td>
+                    </tr>
+                </table>
+            </div>
+            <br><br>
+        </div>
+    </div>
+    <div class="modal fade" id="additional_data_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">
+                        Additional Data
+                        <button align=right type="button" class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-striped table-bordered table-hover datatables" width="100%">
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="addnl_data">
+                            <tr ng-repeat="form_elements in tran_list2">
+                                <td>{{ form_elements.key }} </td>
+                                <td>{{ form_elements.data }} </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div ng-show="remarks_upd">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">Exception Reason : <span>{{excpData.excp_reason}}</span></div>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">Fp Ref. : <span>{{excpData.fp_ref}}</span></div>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">Ext. Ref. : <span>{{excpData.ext_ref}}</span></div>
+                        </div><br>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12 col-lg-12">Raised On : <span ng-bind-html="excpData.raised_on_for"></span></div>
+                        </div><br>
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label">Enter Remarks for Handling/Reject*</label>
+                            <div class="col-sm-8 col-md-6 col-lg-6">
+                                <div class="input-group">
+                                    <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> <input class="form-control" maxlength="256" type="text" name="fieldName" placeholder="Remarks" ng-model="excpData.remarks" value="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12 has-success" style="text-align: center; margin: 1em">
+                    <div ng-show="M_loading">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                    </div>
+                    <p id="M_errorBox" class="hidden"></p>
+                </div>
+                <br>
+              </div>
+              <div class="modal-footer">
+                  <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                  </div>
+                  <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right" ng-show="remarks_upd">
+                      <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                      <button type="button" ng-click="action_func()" ng-show="handle_flag" class="btn-success btn btn-secondary">Handled</button>
+                      <button type="button" ng-click="action_func()" ng-show="reject_flag" class="btn-success btn btn-secondary">Ignore</button>
+                  </div>
+              </div>
+            </div>
+
+        </div>
+    </div>
+</div>

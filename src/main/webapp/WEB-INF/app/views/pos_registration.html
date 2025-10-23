@@ -1,0 +1,542 @@
+<div ng-controller="POSRegistrationCtrl" ng-init="init()">
+	<div class="page-heading">
+		<div class="row">
+			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+				<h1>Device Registration</h1>
+			</div>
+		</div>
+	</div>
+	<div class="container-fluid" >
+	   <form name="Form" novalidate>
+			<div class="row">
+				<div class="col-xs-12 col-sm-12  col-md-2 col-lg-2 title_weight input_box_align">Merchant
+					Name/ID*
+				</div>
+				<div class="col-xs-9 col-sm-9 col-md-3 col-lg-3" >
+					<div class="input-group">
+						<input type="text" style="width: 133%;"
+						id="auto" ng-model="merchant_id" class="form-control"
+						placeholder="Enter merchant name/id" ng-keyup="SearchMerchant(); check_prev_merc_id()">
+					</div>
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-3 col-lg-3 pull-left">
+					<input type="submit" value="Submit" ng-disabled = "can_inquire"
+					class="btn-success btn " ng-click="inquireDevice('true')" />
+				</div>
+			</div>
+			</br>
+			<div class="row">
+				<div class="col-xs-10 col-sm-10 col-md-10 col-lg-10 center">
+					<div ng-show="loading">
+						<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+					</div>
+					<p ng-hide="loading" id="errorBox" class="hidden"></p>
+				</div>
+			</div>
+			</br>
+	   </form>
+	</div>
+	<div class="row" >
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+			<div class="panel panel-default" id="panel-tabletools"
+				data-widget='{"draggable":"true"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls" ></div>
+				</div>
+				<div class="panel-editbox" ></div>
+				<div class="panel-body panel-no-padding">
+					<table cellpadding="0" cellspacing="0" border="0"
+						class="table table-striped table-bordered datatables dt-responsive width100"
+						id="tabletoolsAll" width="100%"> <!-- -->
+						<thead class="thead">
+							<tr>
+								<th >S/N</th>
+								<th>Store ID</th>
+								<th>Terminal ID</th>
+								<th>Device SRL No.</th>
+								<th>Device Provider</th>
+								<th>Device Type</th>
+								<th>Active</th>
+								<th>SIM Provider</th>
+								<th>SIM Number</th>
+								<th>Mobile Number</th>
+								<th>Modify</th>
+							</tr>
+						</thead>
+						<tbody class="tbody">
+						</tbody>
+					</table>
+					<div class="panel-footer">
+						<div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center" >
+                                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#POS_ADD_MODEL" ng-click="bind_store()" ng-disabled="can_reg">Add New</button>
+                            </div>
+                        </div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>		
+	<!-- Modal -->
+	<div class="modal fade" id="POS_ADD_MODEL" tabindex="-1" role="dialog"
+		aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Register Device
+						<button align=right type="button" class="btn btn-primary pull-right" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+						</button>
+					</h4>
+				</div>
+				<div class="modal-body">
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Store Name/ID</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span> 
+										<select  class="form-control" ng-model="store_id_c" style="margin-top: 0px;">
+										 <option value="" disabled >Please Select Store ID</option>
+										 <option  ng-repeat="store in store_id_name_list" value="{{store.id}}">{{store.value}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Terminal ID</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9  \s \. \, \! \- \_ \&]+$/" maxlength="16"
+											ng-model="terminal_id_c" name="terminal_id_c" class="form-control"
+											placeholder="Enter Terminal ID" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('terminal_id_c')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Sl. No.</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> 
+										<i class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9]+$/"  maxlength="16"
+											ng-model="dev_srl_num_c" name="dev_srl_num_c" class="form-control"
+											placeholder="Enter Device Serial Nummber" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('dev_srl_num_c')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Provider</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span>
+										<select  class="form-control" ng-model="device_provider_c" style="margin-top: 0px;">
+											<option value="" disabled >Please Select Device Provider</option>
+											<option  ng-repeat="pos_provider in pos_provider_list" value="{{pos_provider}}">{{pos_provider}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Type</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span> 
+										<select  class="form-control" ng-model="device_type_c" style="margin-top: 0px;">
+										 <option value="" disabled >Please Select Device Type</option>
+										 <option  ng-repeat="type in pos_type_list" value="{{type}}">{{pos_type[type]}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Status</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span>
+										<select  class="form-control" ng-model="device_active_c" style="margin-top: 0px;">
+											<option value="" disabled >Device Active Status</option>
+											<option  ng-repeat="type in available_type" value="{{type}}">{{active_flag[type]}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">International Card ?</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span>
+										<select  class="form-control" ng-model="international_card_allowed_c" style="margin-top: 0px;">
+											<option value="" disabled >Select International Card Allowed</option>
+											<option  ng-repeat="type in available_type" value="{{type}}">{{international_type[type]}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">SIM Provider</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span> 
+										<select  class="form-control" ng-model="sim_provider_c" style="margin-top: 0px;">
+											<option value="" disabled >Select SIM Provider</option>
+											<option  ng-repeat="provider in sim_provier_list" value="{{provider}}">{{provider}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">SIM Number</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9]+$/" maxlength="32"
+											ng-model="sim_number_c" name="sim_number_c" class="form-control"
+											placeholder="Enter SIM Number" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('sim_number_c')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Mobile No.</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="tel" ng-pattern="/^[7-9][0-9]+$/"  maxlength="10"
+											ng-model="mobile_number_c" name="mobile_number_c" class="form-control"
+											placeholder="Enter Mobile Number" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('mobile_number_c')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 center">
+						<div ng-show="loadingC">
+							<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+						</div>
+						<p  id="infoBoxC" ></p>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="row">
+						<div class="col-xs-offset-2 col-xs-3">
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+						</div>
+						<div class="col-xs-offset-1 col-xs-6 center">
+							<button type="button" class="btn btn-success " ng-click="register_device()">
+							Register</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Modal -->
+	<!-- Modal -->
+	<div class="modal fade" id="POS_MODIFY_MODEL" tabindex="-1" role="dialog"
+		aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Modify Device
+						<button align=right type="button" class="btn btn-primary pull-right" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+						</button>
+					</h4>
+				</div>
+				<div class="modal-body">
+					<div class="row hidden">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device id</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9 \s \. \, \! \- ]+$/" 
+											ng-model="dev_id_m" id="dev_id_m" name="store_id_m" class="form-control"
+											placeholder="Enter Store Name/ID" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('dev_id_m')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Store Name/ID</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span> 
+										<select  class="form-control" ng-model="store_id_m" style="margin-top: 0px;">
+											<option value="" disabled >Please Select Store ID</option>
+											<option  ng-repeat="store in store_id_name_list" value="{{store.id}}">{{store.value}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Terminal ID</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9 \s \. \, \! \- \_ \&]+$/" 
+											ng-model="terminal_id_m" name="terminal_id_m" class="form-control"
+											placeholder="Enter Terminal ID" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('terminal_id_m')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Sl. No.</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9 ]+$/"  maxlength="16"
+											ng-model="dev_srl_num_m" name="dev_srl_num_m" class="form-control"
+											placeholder="Enter Device Serial Nummber" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('dev_srl_num_m')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Provider</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span>
+										<select  class="form-control" ng-model="device_provider_m" style="margin-top: 0px;">
+											<option value="" disabled >Please Select Device Provider</option>
+											<option  ng-repeat="pos_provider in pos_provider_list" value="{{pos_provider}}">{{pos_provider}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Type</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span> 
+										<select  class="form-control" ng-model="device_type_m" style="margin-top: 0px;">
+										 <option value="" disabled >Please Select Device Type</option>
+										 <option  ng-repeat="type in pos_type_list" value="{{type}}">{{pos_type[type]}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Device Status</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span>
+										<select  class="form-control" ng-model="device_active_m" style="margin-top: 0px;">
+											<option value="" disabled >Device Active Status</option>
+											<option  ng-repeat="type in available_type" value="{{type}}">{{active_flag[type]}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">International Card ?</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-mouse-pointer"></i>
+										</span>
+										<select  class="form-control" ng-model="international_card_allowed_m" style="margin-top: 0px;">
+											<option value="" disabled >Select International Card Allowed</option>
+											<option  ng-repeat="type in available_type" value="{{type}}">{{international_type[type]}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">SIM Provider</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<select  class="form-control" ng-model="sim_provider_m" style="margin-top: 0px;">
+											<option value="" disabled >Select SIM Provider</option>
+											<option  ng-repeat="provider in sim_provier_list" value="{{provider}}">{{provider}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">SIM Number</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="text" ng-pattern="/^[a-zA-Z0-9]+$/" maxlength="32"
+											ng-model="sim_number_m" name="sim_number_m" class="form-control"
+											placeholder="Enter SIM Number" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('sim_number_m')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-offset-1 col-xs-9 col-sm-offset-1 col-sm-9 col-md-offset-1 col-md-9 col-lg-offset-1 col-lg-9">
+							<div name="myForm" class="form-group row">
+								<label class="col-xs-3 col-sm-3 col-md-3 col-lg-3 control-label">Mobile No.</label>
+								<div class="col-xs-9 col-sm-9 col-md-9 col-lg-9">
+									<div class="input-group">
+										<span class="input-group-addon"> <i
+											class="fa fa-pencil"></i>
+										</span> 
+										<input type="tel" ng-pattern="/^[7-9][0-9]{9}$/"  maxlength="10"
+											ng-model="mobile_number_m" name="mobile_number_m" class="form-control"
+											placeholder="Enter Mobile Number" required="required" >
+										</input>
+										<span id="searchclear" class="fa fa-times" ng-click="clear('mobile_number_m')"></span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+						<div ng-show="loadingM">
+							<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+						</div>
+						<p id="infoBoxM" ></p>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<div class="row">
+						<div class="col-xs-offset-2 col-sm-offset-2 col-md-offset-2 col-lg-offset-2 col-xs-3 col-sm-3 col-md-3 col-lg-3">
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+						</div>
+						<div class="col-xs-offset-1 col-xs-6 col-sm-offset-1 col-sm-6 col-md-offset-1 col-md-6 col-lg-offset-1 col-lg-6 center">
+							<button type="button" class="btn btn-success center" ng-click="modify_device_info()">Modify </button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Modal -->
+</div>

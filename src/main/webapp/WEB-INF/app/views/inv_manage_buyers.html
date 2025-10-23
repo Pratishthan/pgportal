@@ -1,0 +1,109 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6  col-md-3 col-lg-3" id="TranType">Manage Buyers</h1>
+</div>
+<div class="container-fluid">
+    <form name="dateForm" novalidate>
+        <div class="row">
+			<div class="col-xs-6 col-sm-6 col-md-2 col-lg-2 title_weight" style="margin-left:50px;margin-top:5px">
+				Buyer ID
+			</div>
+            <div class="col-xs-6 col-sm-6 col-md-3 col-lg-3">
+                <input class="col-xs-10" type="text" placeholder="Enter Buyer ID" style="padding-top: 4px;padding-bottom: 4px;" id="" />
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-2 col-lg-2 title_weight" style="margin-left:50px;margin-top:5px">
+				Buyer Status
+			</div>
+            <div class="col-xs-6 col-sm-6 col-md-3 col-lg-2">
+				<select class="col-xs-10">
+					<option value="">All</option>
+					<option value="">Active</option>
+					<option value="">De-activated</option>
+				</select>
+            </div>
+			<div class="col-xs-3 col-sm-3 col-md-2 col-lg-1">
+                <input type="submit" id="submit" value="Submit" class="btn-success btn pull-right"/>
+            </div>
+        </div>
+		<br>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class="hidden"></p>
+            </div>
+        </div>
+    </form>
+    <div class="row">
+        <div class="col-xs-6 col-sm-3 col-md-2 col-lg-2">
+            <p id="total_amount"></p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 widtd100">
+            <a>
+				<button class="btn" data-toggle="modal" data-target="#column-toggle" id="coler_match">
+					Show/Hide Columns
+				</button>
+			</a>
+            <div class="panel panel-default" id="panel-tabletools" data-widget='{"draggable":"true"}'>
+                <div class="panel-heading">
+                    <div class="panel-ctrls"></div>
+                </div>
+                <div class="panel-editbox"></div>
+                <div class="panel-body panel-no-padding">
+                    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered datatables dt-responsive widtd100" id="tabletoolsAll" style="widtd:100%">
+                        <tdead class="tdead">
+                            <tr>
+                                <td class="noExport">S/N</td>
+								<td>Buyer ID</td>
+								<td>Buyer Name</td>
+                                <td>Status</td>
+                            </tr>
+                        </tdead>
+                        <tbody class="tbody">
+							<tr>
+                                <td class="noExport">1</td>
+								<td>12345</td>
+								<td>Buyer 1</td>
+                                <td>Active</td>
+                            </tr>
+							<tr>
+                                <td class="noExport">2</td>
+								<td>67809</td>
+								<td>Buyer 10</td>
+                                <td>De-activated</td>
+                            </tr>
+                        </tbody>
+                        <tfoot class="hidden">
+                        	<tr>
+                        		<td></td>
+                        		<td><span id="tbl_footer"></span></td>
+                        	</tr>
+                        </tfoot> 
+                    </table>
+                    <div class="panel-footer">
+		                 <div>
+							<div class="pull-right" ng-show="more_exists_loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+		                    <div class="pull-right" ng-show="more_exists">
+								<a><span ng-click="submitDate()">More>></span></a>
+							</div>
+	                 	</div>
+					</div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+	<div class="row">
+		<div class="col-xs-4 col-sm-4 col-md-4 col-lg-1">
+			<input type="button" value="Activate" class="btn-default btn" />
+		</div>
+		<div class="col-xs-4 col-sm-4 col-md-4 col-lg-1">
+			<input type="button" value="De-activate" ng-click="" class="btn-success btn"/>
+		</div>
+	</div>
+	
+</div>

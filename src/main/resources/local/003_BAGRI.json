@@ -1,0 +1,46 @@
+{
+  "ignore_rules": [
+    {
+      "field": "registration_no",
+      "rule": "blank"
+    }
+  ],
+  "fields": {
+    "sr_no": {
+      "field": "Sr. No",
+      "type": "string"
+    },
+    "registration_no": {
+      "field": "Registration No",
+      "type": "string"
+    },
+    "name": {
+      "field": "Name",
+      "type": "string"
+    },
+    "district_name": {
+      "field": "District Name",
+      "type": "string"
+    },
+    "block_name": {
+      "field": "Block Name",
+      "type": "string"
+    },
+    "mobile_no": {
+      "field": "mobile_no",
+      "type": "string"
+    },
+    "subsidy_approved": {
+      "field": "Subsidy Approved",
+      "type": "string"
+    },
+    "purpose": {
+      "field": "purpose_code",
+      "type": "string"
+    },
+    "remarks": {
+      "field": "remarks",
+      "type": "string"
+    }
+  }
+}

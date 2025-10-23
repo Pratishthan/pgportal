@@ -1,0 +1,196 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Check Pending Bulk Requests</h1>
+</div>
+<div class="container-fluid" ng-controller="CheckPendingBulkReqController as showCase" ng-init="init()">
+    <div class="row">
+        <div class="panel-body">
+            <form>
+                <div class="form-group">
+                    <label class="col-xs-2 col-sm-2 col-md-2 col-lg-2 control-label" style="margin-top: 10px">Standard /Section </label>
+                    <div class="col-xs-3 col-sm-3 col-md-2 col-lg-2">
+                        <select id="School_Standard" name="School_Standard" class="form-control" ng-model="School_Standard">
+						               <option value="">Standard</option>
+						               <option ng-repeat="std in all_standards" value="{{std.std}}">{{std.std_desc}}</option>
+						          </select>
+                    </div>
+                    <div class="col-xs-3 col-sm-3 col-md-2 col-lg-2">
+                        <select id="School_Section" name="School_Section" class="form-control" ng-model="School_Section">
+									<option value="">Section</option>
+									<option ng-repeat="section in all_sections" value="{{section.sect}}">{{section.sect_desc}}</option>
+						        </select>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2" style="margin-top: 6px">
+                        <input type="submit" value="Submit" class="btn-success btn pull-right" ng-click="fetchPendingReq()" />
+                    </div>
+                </div>
+                <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                    <div ng-show="loading">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                    </div>
+                    <p id="errorBox" class="hidden"></p>
+                </div>
+            </form><br><br>
+        </div>
+    </div>
+    <div class="row">
+        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                        <thead>
+                            <tr>
+                                <th>Serial No</th>
+                                <th>ser_no</th>
+                                <th>Adm. No</th>
+                                <th>Name</th>
+                                <th>Fees</th>
+                                <th>Fee Type</th>
+                                <th>Year Of Adm.</th>
+                                <th>Expiry Date</th>
+                                <th>Std</th>
+                                <th>Sect</th>
+                                <th>Late Fee Appl</th>
+                                <th>Late Fee Appl Upto</th>
+                                <th data-priority="1" class="center"><button type="button" ng-click="removeForm_data('ALL')" class="btn ">Delete All  <i class="fa fa-trash-o"></i></button></th>
+                            </tr>
+                        </thead>
+                        <tr ng-repeat="form_elements in Pend_list">
+                            <td>{{ $index + 1 }} </td>
+                            <td>{{ form_elements.ser_no }} </td>
+                            <td>{{ form_elements.admission_no }} </td>
+                            <td>{{ form_elements.name }} </td>
+                            <td>{{ form_elements.fees }} </td>
+                            <td>{{ form_elements.fee_type_str }} </td>
+                            <td>{{ form_elements.year_of_admission }} </td>
+                            <td>{{ form_elements.exp_date_str }} </td>
+                            <td class="center">{{ form_elements.standard }} </td>
+                            <td class="center">{{ form_elements.section }} </td>
+                            <td>{{ form_elements.late_Fee_appl }} </td>
+                            <td>{{ form_elements.over_due_date_str }} </td>
+                            <td class="center">
+                                <button type="button" ng-click="modifyForm_data($index)" data-toggle="modal" data-target="#detail_modal" style="background-color:#e0e0e0;border-color:#e0e0e0" class="btn"><i class="fa fa-edit"></i></button>
+                                <button type="button" ng-click="removeForm_data($index)" class="btn"><i class="fa fa-trash-o"></i></button>
+                            </td>
+                        </tr>
+                    </table>
+            </div>
+            <form action="{{ projectName + '/school_pend_list/download' }}" method="post" target="payout_iframe" id="school_bulk_feesDW" class="form-horizontal">
+                <input type="hidden" name="standard" value="{{fetched_std}}">
+                <input type="hidden" name="section" value="{{fetched_sect}}">
+                <input type="hidden" name="status" value="N">
+                <input type="submit" id="submitForm" class="hidden">
+            </form>
+            <br><br>
+        </div>
+    </div>
+</div>
+</div>
+<div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                <h4 class="modal-title" ng-show="modifyForm_data_flag" id="myModalLabel">Modify Fee Request</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group row hidden">
+                    <label class="col-sm-4 col-md-6 col-lg-6 control-label">Serial
+							No *</label>
+                    <div class="col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span>
+                            <input class="form-control" type="text" name="ser_no" placeholder="Serial No" ng-model="feeDataToBeModified.ser_no" value="" disabled></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-md-6 col-lg-6 control-label">Admission No *</label>
+                    <div class="col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span>
+                            <input class="form-control" type="text" name="ser_no" placeholder="Serial No" ng-model="feeDataToBeModified.admission_no" value="" disabled></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-md-6 col-lg-6 control-label">Name
+						</label>
+                    <div class="col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span>
+                            <input class="form-control" type="text" name="ser_no" placeholder="Serial No" ng-model="feeDataToBeModified.name" value="" disabled></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-md-6 col-lg-6 control-label">Fees *
+						</label>
+                    <div class="col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span>
+                            <input class="form-control" type="number" name="ser_no" placeholder="Fees" ng-model="feeDataToBeModified.fees" value=""></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-md-6 col-lg-6 control-label">Expiry Date *
+						</label>
+                    <div class="col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group" style="background: #fff; cursor: pointer; padding: 5px 10px;border: 1px solid #ccc;">
+                            <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                            <input type="text" id="due_date" name="due_date" style="border: none" ng-model="feeDataToBeModified.exp_date_str" required/>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-md-6 col-lg-6 control-label">Fee Type</label>
+                    <div class="col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span>
+                            <input class="form-control" type="text" name="ser_no" placeholder="Fee Type" ng-model="feeDataToBeModified.fee_type_str" value="" disabled></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" ng-show="late_Fee_Appl">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Over Due Date *</label>
+                    <div id="reportrange" id="overDueDatePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                        <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                        <input type="text" id="over_due_date" name="over_due_date" style="border: none" ng-model="over_due_date" required/>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-4 col-md-6 col-lg-6 control-label">Year of Admission
+						</label>
+                    <div class="col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span>
+                            <input class="form-control" type="text" name="ser_no" placeholder="Year of Admission" ng-model="feeDataToBeModified.year_of_admission" value="" disabled></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12 has-success" style="text-align: center; margin: 1em">
+                    <div ng-show="M_loading">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                    </div>
+                    <p id="M_errorBox" class="fa hidden"></p>
+                </div>
+                <div class="modal-footer row">
+                    <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+                        <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                        <button type="button" ng-click="modifyForm_Data_modal()" ng-show="modifyForm_data_flag" class="btn-success btn btn-secondary ">UPDATE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

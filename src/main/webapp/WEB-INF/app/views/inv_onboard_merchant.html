@@ -1,0 +1,48 @@
+<div class="page-heading row">
+	<h1 class="col-sm-6 col-md-6 col-lg-6 ">Onboard Seller</h1>
+</div>
+<div class="container-fluid" ng-controller="invOnboardMerch">
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-body">
+					<form role="form" name="searchForm" class="form-horizontal"
+						ng-submit="enquirySearch()" novalidate>
+						<div class="form-group row">
+							<label class="col-xs-12 col-sm-6 col-md-2 col-lg-2 control-label title_weight">
+								Merchant Name/ID</label>
+							<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+								<div class="input-group">
+									</span> <input type="text" ng-maxlength="50" id="merchName" ng-model="merchantName"
+										class="form-control"
+										placeholder="Enter Merchant Name/ID"
+										ng-keyup="searchMerchant()">
+								</div>
+							</div>
+							
+							<label class="col-xs-12 col-sm-6 col-md-2 col-lg-2 control-label title_weight">
+								Merchant Type</label>
+							<div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
+								<div class="input-group">
+									<select class="" disabled width="100%">
+										<option value="">Seller</option>
+										<option value="">Buyer</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-xs-3 col-sm-3 col-md-2 col-lg-1">
+								<input type="submit" id="onboardMerch" value="On-board" class="btn-success btn pull-right" ng-click="onBoardMerch()"/>
+							</div>
+						</div>
+					</form>
+					<div class="row">
+						<div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 center has-success">
+							<p id="message" class="success-found">The merchant has been on-boarded successfully</p> <!-- class="hidden" -->
+						</div>
+						</br>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

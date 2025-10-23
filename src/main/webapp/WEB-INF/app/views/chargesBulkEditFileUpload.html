@@ -1,0 +1,179 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Charges Bulk Edit/Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="chargesBulkEditFileUploadController as showCase" ng-init="init()">
+
+  <div class="modal fade" id="alertBox1" role="dialog" tabindex='-1'>
+      <div class="modal-dialog modal-md">
+          <div class="modal-content">
+              <div class="modal-body">
+                  <p>{{alertBoxError}}</p>
+              </div>
+              <div class="modal-footer" style="padding: 6px">
+                  <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+    <div class="row">
+        <div class="alert alert-info">
+            <h3>Instructions</h3>
+            <ol type="1">
+              <!--  <li>You can <a href="assets/MerchantBulkUpload.xlsx" target="_blank" download> click here</a> to download a sample</li> -->
+                <li><a data-toggle="modal" data-target="#merch_inst"> click here</a> to view instructions</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="row">
+ <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+     <div class="panel-body">
+
+       <div ng-hide="inact_scr">
+         <div class="row">
+             <span class="title_weight">Download Multiple Merchants To Edit Charges</span>
+         </div>
+         <br>
+         <div class="row">
+
+             <div class="row">
+                 <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 title_weight">Enter Merchant id</div>
+                 <div>
+                     <input class="col-xs-6 col-sm-6 col-md-3 col-lg-3" type="text" style="padding-top: 4px;padding-bottom: 4px;" id="viewMerchantId" placeholder="Enter Merchant id" ng-keyup="SearchMerchant1()">
+                 </div>
+
+
+                 <div class="col-xs-10 col-sm-6 col-md-4 col-lg-2 center">
+                     <input type="submit" id="submit" value="Add" class="btn-success btn pull-right" ng-click="AddMerchants()" />
+                 </div>
+
+                 <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+         						<input  type="radio"  ng-model ="v_d_rd" value="downloadAll" name="criteria" ></input>
+         						<span class="title_weight">Download all merchants</span>
+       					</div>
+             </div>
+         </div>
+     </div>
+     <br><br>
+     <form action="{{ projectName + '/merchants/charges/download/list?format=csv' }}" method="post" target="payout_iframe" id="tranDownload" class="form-horizontal">
+         <input type="hidden" name="merchants" value="{{merchants}}">
+         <input type="hidden" name="all_merchant_flg" value="{{allMerDownloadFlg}}">
+     </form>
+
+     <div data-row-span="1">
+         <div data-field-span="1">
+             <span class="add-user-tab" ng-repeat="usr in merchants track by $index">
+           <!--  <label class="user-role-class">{{usr}}</label> -->
+             {{usr}}
+            <i class="close-classic fa fa-times-circle"
+                 ng-click="RemoveMerchants($index)" ></i>
+             </span>
+         </div>
+     </div>
+
+
+
+     <div ng-hide="inact_scr || act_scr">
+         <br>
+         <hr>
+         <br>
+     </div>
+
+     <div class="col-xs-10 col-sm-6 col-md-4 col-lg-4 center" >
+          <input type="submit" id="submit" value="Download" class="btn-success btn pull-right" ng-click="fetchStatment()" />
+      </div>
+
+
+
+
+</div>
+</div>
+</div>
+
+
+    <div class="row">
+
+
+<!--start-->
+
+
+<!-- end -->
+
+<!-- upload start -->
+<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+    <div class="panel-body">
+        <form name="bulkUpload" novalidate>
+            <div class="form-group">
+                <br>
+                <div class="form-group">
+                    <span>Please Select a File to Upload</span> <label class="btn btn-primary" for="my-file-selector"> <input
+        id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching"
+        onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+        Browse File
+      </label> <span class='label label-info' id="upload-file-info"></span> <input type="hidden" ng-mode="merchId" /> <input type="hidden" ng-mode="instnId" /> <input type="hidden" ng-mode="eventId" />
+                    <br>
+                    <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="B_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="B_errorBox" class="hidden"></p>
+                    </div>
+                    <br><br>
+                </div>
+            </div>
+            <div>
+                <div class="panel-footer">
+                    <div class="row">
+                        <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                            <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+                        </div>
+                        <div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3  center">
+                            <input type="submit" value="Upload" ng-click="uploadFile()" class="btn-success btn " ng-disabled="submitDisabled" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- upload end -->
+
+
+
+
+
+
+
+
+
+    </div>
+    <div class="modal fade" id="merch_inst" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" ng-hide="modifyForm_data_flag" id="myModalLabel">Charges Bulk Upload Instructions</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <br>
+                        <div class="alert alert-info">
+				            <h3>Instructions</h3>
+				            <ol type="1">
+                      <li>First download existing charges for multiple merchant.You will get a csv file. </li>
+                      <li>Edit charges there and re-upload the same file.</li>
+                      <li>Then checker will approve this operation to finally edit charges</li>
+				            </ol>
+				        </div>
+                    </div>
+                </div>
+                <button style="display: none" data-dismiss="modal"></button>
+            </div>
+        </div>
+    </div>
+</div>

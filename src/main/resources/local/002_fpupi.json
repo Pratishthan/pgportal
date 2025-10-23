@@ -1,0 +1,121 @@
+{
+	"ignore_rules": [
+		{
+			"field": "pg_txn_id",
+			"rule": "blank"
+		},
+		{
+			"field": "epg_payment_reference",
+			"rule": "blank"
+		}
+	],
+	"fields": {
+		"pg_txn_id": {
+			"field": "Order No.",
+			"type": "string"
+		},
+		"epg_payment_reference": {
+			"field": "Customer Ref No.",
+			"type": "string"
+		},
+		"request_id": {
+			"field": "UPI Transaction Id",
+			"type": "string"
+		},
+		"dr_cr_ind": {
+			"field": "CR / DR",
+			"type": "map",
+			"map": {
+				"CREDIT": "C",
+				"DEBIT": "D"
+			}
+		},
+		"transaction_date_str": {
+			"field": "Transaction Req Date",
+			"format": "dd-MMM-yyyy HH:mm:ss",
+			"type": "datewithtime"
+		},
+		"transaction_amt": {
+			"field": "Transaction Amount",
+			"type": "amount"
+		},
+		"tdr_amt": {
+			"field": "MSF Amount",
+			"type": "amount"
+		},
+		"settlement_amt": {
+			"field": "Net Payable Amount",
+			"type": "amount"
+		},
+		"service_tax_amt": {
+			"field": "MSF Tax Amount",
+			"type": "amount"
+		},
+		"settlement_date_str": {
+			"field": "Settlement Date",
+			"format": "yy-MM-dd HH:mm:ss",
+			"type": "datewithtime"
+		},
+		"transaction_status": {
+			"field": "Current Trn Status",
+			"type": "string"
+		},
+		"epg_response": {
+			"field": "Trn Status Desc",
+			"type": "string"
+		},
+		"fp_status": {
+			"field": "Current Trn Status",
+			"type": "map",
+			"map": {
+				"SUCCESS": "C",
+				"FAILED": "F",
+				"default": "F"
+			}
+		},
+		"payment_type": {
+			"value": "UP",
+			"type": "default"
+		},
+		"address": {
+			"field": "Payer Virtual Addr",
+			"type": "string"
+		},
+		"addnl_info1": {
+			"type": "composite",
+			"fields": [
+				"Payer A/C No",
+				"Payer IFSC Code",
+				"Payer A/C Name"
+			]
+		},
+		"addnl_info2": {
+			"type": "composite",
+			"fields": [
+				"Payee Virtual Addr",
+				"Trans Type",
+				"Transaction Remarks",
+				"UPI Merchant ID",
+				"MCC"
+			]
+		},
+		"addnl_info3": {
+			"type": "composite",
+			"fields": [
+				"Merchant Payout batchid",
+				"Settlement Status",
+				"ReqTrn Amt",
+				"Expiry Value",
+				"Payment Ref No",
+				"UPI Transaction Id",
+				"Trans Ref No.",
+				"Ip Address",
+				"Payee A/c No.",
+				"Payee IFSC Code",
+				"Pay Type",
+				"Fee Type",
+				"Device Mobile No"
+			]
+		}
+	}
+}

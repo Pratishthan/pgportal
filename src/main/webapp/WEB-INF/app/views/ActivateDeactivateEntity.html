@@ -1,0 +1,518 @@
+<div class="page-heading row">
+	<h1 class="col-sm-6 col-md-6 col-lg-6 ">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="ActivateDeactivateEntityCtrl">
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-body">
+					<form role="form" name="searchForm" class="form-horizontal"
+						ng-submit="enquirySearch()" novalidate>
+						<div class="form-group row">
+							<label class="col-xs-12 col-sm-6 col-md-3 col-lg-3 control-label title_weight">Enter Merchant ID/Name</label>
+							<div class="col-xs-12 col-sm-6 col-md-4 col-lg-4">
+								<div class="input-group">
+									<span class="input-group-addon"> <i class="fa fa-pencil"></i>
+									</span> <input type="text" ng-maxlength="50" ng-model="merchantName"
+										 class="form-control"
+										placeholder="Enter Merchant ID/Name"
+										ng-keyup="SearchMerchant()">
+								</div>
+
+							</div>
+							<!-- <div class="col-xs-8 col-sm-8 col-md-2 col-lg-2 center has-success">
+								<button type="button" class="btn btn-success" ng-show="showActivateButton" ng-click="verifyActivateRequest()">Activate</button>
+								<button type="button" class="btn btn-danger" ng-show="showDeactivateButton" ng-click="verifyDeactivateRequest()">Deactivate</button>
+							</div> -->
+						</div>
+					</form>
+
+
+				 <div class="row">
+					<div class="col-xs-8 col-sm-8 col-md-8 col-lg-8 center has-success">
+						<p id="errorBox" class="hidden"></p>
+					</div>
+					<div class="form-group row" ng-hide="hideMerDiv" >
+						<div class="col-xs-11 col-sm-8 col-md-8 col-lg-8">
+							<table
+								class=" center table table-striped table-bordered datatables">
+								<thead>
+									<tr >
+										<th class="col-xs-2 col-sm-2 col-md-2 col-lg-2">S/N</th>
+										<th class="col-xs-3 col-sm-2 col-md-2 col-lg-2">Merchant ID</th>
+										<th class="col-xs-5 col-sm-4 col-md-4 col-lg-4">Merchant Name</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-repeat="merchant in merchantList">
+										<th class="col-xs-2 col-sm-2 col-md-2 col-lg-2">{{merchant.serNum}}</th>
+										<th class="col-xs-3 col-sm-2 col-md-2 col-lg-2">{{merchant.id}}</th>
+										<th class="col-xs-5 col-sm-4 col-md-4 col-lg-4"><a ng-click="viewQuickMerchantInfo(merchant)">{{merchant.name}}</a></th>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					 </div>
+
+
+    <!-- merchant info -->
+		<div  ng-show="showMerchantDetail">
+		<div class="container-fluid">
+        <p class="auto-saved">Auto Saved!</p>
+        <div class="panel panel-default">
+        <!--    <div class="panel-heading">
+                <i style="color:red" class="pull-right" ng-show="form_invalid">*Red bordered fields are mandatory.</i>
+                <div class="panel-ctrls button-icon-bg"
+                    data-action-refresh='{"type": "circular"}' style="position:fixed;top:inherit;right:0;z-index:12000">
+                </div>
+                <h2>
+                    <ul class="nav nav-tabs" id="chartist-tab">
+                        <li class="active" ng-click=""><a data-target="#head-office"
+                            data-toggle="tab"><i
+                            class="fa fa-bar-chart-o visible-xs"></i><span
+                            class="hidden-xs">Merchant Form</span></a></li>
+                    </ul>
+                </h2>
+            </div> -->
+            <div class="panel-editbox" data-widget-controls=""></div>
+            <div class="panel-body">
+                <div class="tab-content">
+                    <div id="head-office" class="tab-pane active">
+
+                <!--main form starts -->
+                <fieldset ng-disabled =" onboard_context == 'verify' || onboard_context == 'mer_view'  ">
+                       <form class="grid-form" name="head_offc_form" ng-submit="validateHeadOfficeForm(head_offc_form.$valid)" novalidate>
+
+                            <fieldset>
+                            	<legend>Merchant Management</legend>
+                                <div class="row">
+	                                <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+	                                	<div ng-show="showDeactivateButton">
+											<input  type="radio" ng-model="merch_mgmt"  value="deactivate" ng-disabled="act_or_deact_req || requested"></input>
+											<span class="title_weight">Deactivate</span>
+										</div>
+										<div ng-show="showActivateButton">
+											<input  type="radio" ng-model="merch_mgmt"  value="activate"  ng-disabled="act_or_deact_req || requested"></input>
+											<span class="title_weight">Activate</span>
+										</div>
+									</div>
+									<div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+										<div ng-hide="payout_blocked">
+											<input  type="radio" ng-model="merch_mgmt"  value="payout_block"  ng-disabled="payout_block_or_rel_req || requested"></input>
+											<span class="title_weight">Block Payout</span>
+										</div>
+										<div ng-show="payout_blocked">
+											<input  type="radio" ng-model="merch_mgmt"  value="payout_release"  ng-disabled="payout_block_or_rel_req || requested"></input>
+											<span class="title_weight">Release Payout</span>
+										</div>
+									</div>
+				                    <div class="col-xs-3 col-sm-3 col-md-2 col-lg-1" >
+				                        <input type="submit" id="submit" value="Submit" class="btn-success btn center merch_payout" ng-click="process()"  ng-disabled="(act_or_deact_req && payout_block_or_rel_req) || requested"/>
+				                    </div>  
+                                </div>
+                                <br>
+                                <div class="row">
+	                                <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+							            <div ng-show="requested">
+							                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							            </div>
+							            <p id="errorBox_s" class="hidden"></p>
+							        </div>
+                                </div>
+                                <legend>Merchant Details</legend>
+                                <div data-row-span="4">
+                                  <!--  <div data-field-span="1">
+                                        <label>Instn ID/Legal Entity*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-disabled="true" ng-pattern="/^[a-zA-Z0-9]{1,16}$/" type="text" ng-model="main_object.instn_id"
+                                            ng-blur="setAppNum($event)" autofocus="" style="text-transform:uppercase" ng-keyup="enableValidateMerchId()" required/>
+                                        <span ng-class="{'fa-spin':generatingMerch}" class="fa fa-gear fa-2x input-right-icon" ng-hide="main_object.disableGenMerchId || main_object.showVerifyButton || main_object.hideCheckAvail" tooltip="Generate Institution ID" ng-click="createMerchantID()"></span>
+                                        <span class="fa fa-check-square-o fa-2x input-right-icon" ng-show="main_object.merchantAvailable"></span>
+                                        <button type="button" class="btn btn-primary input-right-icon" ng-hide="main_object.hideCheckAvail == false || main_object.merchantAvailable" ng-click="checkAvailability()" tooltip="Check Availability"
+                                            style="font-size: 8px;padding: 4px;letter-spacing: 1px;">VALIDATE</button>
+                                    </div>  -->
+
+                                    <div data-field-span="1">
+                                          <label>Registration Number*</label> <input ng-class="{submitted:head_offc_form.submitted}"  ng-pattern="/^[a-zA-Z0-9]{1,16}$/" type="text" ng-model="main_object.kyc_crn"
+                                              ng-blur="setAppNum($event)" autofocus=""  ng-keyup="enableValidateMerchId()" required/>
+                                    </div>
+
+                                    <div data-field-span="1">
+                                          <label>Instn ID/Legal Entity*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-disabled="true" ng-pattern="/^[a-zA-Z0-9]{1,16}$/" type="text" ng-model="main_object.instn_id"
+                                               autofocus=""   required/>
+                                  <!--        <span ng-class="{'fa-spin':generatingMerch}" class="fa fa-gear fa-2x input-right-icon" ng-hide="main_object.disableGenMerchId || main_object.showVerifyButton || main_object.hideCheckAvail" tooltip="Generate Institution ID" ng-click="createMerchantID()"></span>
+                                          <span class="fa fa-check-square-o fa-2x input-right-icon" ng-show="main_object.merchantAvailable"></span>
+                                          <button type="button" class="btn btn-primary input-right-icon" ng-hide="main_object.hideCheckAvail == false || main_object.merchantAvailable" ng-click="checkAvailability()" tooltip="Check Availability"
+                                              style="font-size: 8px;padding: 4px;letter-spacing: 1px;">VALIDATE</button> -->
+                                      </div>
+
+                                <!--    <div data-field-span="1">
+                                        <label>Legal Entity Name*</label> <input ng-class="{submitted:head_offc_form.submitted}" type="text" ng-pattern="/^[a-zA-Z0-9 ]{1,128}$/" ng-model="main_object.legal_entity_name" ng-blur="polpulateTradingName()"
+                                            autofocus="" required id="legal_entity_name"/>
+                                    </div>  -->
+                                    <div data-field-span="1">
+                                            <label>Name*</label> <input ng-class="{submitted:head_offc_form.submitted}" type="text" ng-pattern="/^[a-zA-Z0-9 ]{1,128}$/" ng-model="main_object.legal_entity_name" ng-blur="polpulateTradingName()"
+                                                autofocus="" required id="legal_entity_name"/>
+                                        </div>
+
+                                      <!--  <div data-field-span="1">
+                                        <label>License Number*</label> <input  ng-class="{submitted:head_offc_form.submitted}"  type=
+                                            "text" ng-model="main_object.license_no" id="licenseNo" required uppercased/>
+                                        </div> -->
+                                      <!--  <div data-field-span="1">
+                                        <label>Aadhaar Number</label> <input  ng-class="{submitted:head_offc_form.submitted}"  type=
+                                            "text" ng-model="main_object.aadhaar_no" id="aadhaarNo"  uppercased/>
+                                        </div>
+                                        <div data-field-span="1">
+                                            <label>License Validity Date</label> <span>{{main_object.license_validity | date:'dd-MMM-yyyy'}}</span>
+                                        </div> -->
+                                  <!--  <div data-field-span="1">
+                                        <label>Merchant Category Code*(4 digits)</label> <input id="mcc_code_value" ng-class="{submitted:head_offc_form.submitted}"   ng-blur="SearchMerchantCatagoryCode()" type="text" ng-model="main_object.merchant_class"
+                                            autofocus=""  required/>
+                                    </div> -->
+
+                                  <!--  <div data-field-span="1">
+                                        <label>Trading Name*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-model="main_object.trading_name" ng-pattern="/^[a-zA-Z0-9 ]{1,128}$/" type="text"
+                                            autofocus="" required ng-blur="populateStoreData('trading_name', 'store_name')" />
+                                    </div> -->
+
+                                </div>
+
+                            </fieldset>
+                            <fieldset>
+                              <!--  <legend>
+                                    <div>Legal Entity Details</div>
+                                  </legend> -->
+                                <div ng-show="main_object.use_older_le == true">
+                                    <div data-row-span="6">
+                                        <div data-field-span="2">
+                                            <label>LEGAL ENTITY ID/NAME*</label> <input type="text" class="legal_entity_name" ng-model="main_object.older_le_id"
+                                                ng-keyup="complete()" ng-pattern="/^.{1,128}$/" required="main_object.use_older_le"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div ng-show="main_object.use_older_le == false">
+                                    <div data-row-span="4">
+                                      <!--  <div data-field-span="1">
+                                            <label>Institution Address Line 1*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^((?!.*(\#|\\|\!|\&|\;)).*)$/" type="text"
+                                                ng-model="main_object.le__addr_line1" autofocus="" ng-maxlength="127" required="main_object.use_older_le == false" id="address1" ng-blur="populateStoreData('le__addr_line1', 'store_locator')"/>
+                                        </div> -->
+
+                                        <div data-field-span="1">
+                                            <label>Mobile No*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^(((\+?\(91\))|0|((00|\+)?91))-?)?[- ]{0,1}[7-9 -]\d{9}$/" type="text" ng-model="main_object.bc_mobile_number" required />
+                                        </div>
+                                      <!--  <div data-field-span="1">
+                                        <label>Aadhaar Number</label> <input  ng-class="{submitted:head_offc_form.submitted}"  type=
+                                            "text" ng-model="main_object.aadhaar_no" id="aadhaarNo"  uppercased/>
+                                        </div>
+                                        <div data-field-span="1">
+                                            <label>License Validity Date*</label> <span>{{main_object.license_validity | date:'dd-MMM-yyyy'}}</span>
+                                        </div> -->
+                                      <!--  <div data-field-span="1">
+                                            <label>E-Mail*</label>
+                                            <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^(([a-zA-Z0-9\._%\+\-]+@[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,},?)+)$/"
+                                                type="text" ng-model="main_object.bc_email" id="email" tooltip-placement="right" ng-maxlength="128" tooltip={{main_object.bc_email}} required />
+                                        </div> -->
+                                    <!--  <div data-field-span="1">
+                                            <label>Country*</label>
+                                          <select ng-model="main_object.le_country"   >
+                                                  <option ng-repeat="option in le_country_json.Options" value="{{option.Name}}">{{option.Name}}</option>
+                                          </select>
+                                        </div>  -->
+                                    <!--    <div data-field-span="1">
+                                            <label>Instn. State *</label>
+                                              <select class="form-control" ng-model="main_object.le_state_val" ng-change="populateStoreData('le_state_val', 'store_state')" required>
+                        													<option value="" disabled>Select State</option>
+                        													<option ng-selected="states.name == main_object.le_state_val"
+                        														ng-repeat="states in states"
+                        														value="{{states.name}}">{{states.name}}</option>
+											                         </select>
+                                        </div>  -->
+                                        <div data-field-span="1">
+                                                <label>Instn. State *</label>
+                                                <!--  <select class="form-control" ng-model="main_object.le_state_val" ng-change="populateStoreData('le_state_val', 'store_state')" required>
+                            													<option value="" disabled>Select State</option>
+                            													<option ng-selected="states.name == main_object.le_state_val"
+                            														ng-repeat="states in states"
+                            														value="{{states.name}}">{{states.name}}</option>
+    											                         </select> -->
+                                                   <input  ng-class="{submitted:head_offc_form.submitted}"  type=
+                                                       "text" ng-model="main_object.le_state_val" />
+                                            </div>
+                                    </div>
+                                  <!--  <div data-row-span="3">
+
+                                        <div data-field-span="1">
+                                            <label>Instn. State *</label>
+                                              <select class="form-control" ng-model="main_object.le_state_val" ng-change="populateStoreData('le_state_val', 'store_state')" required>
+                        													<option value="" disabled>Select State</option>
+                        													<option ng-selected="states.name == main_object.le_state_val"
+                        														ng-repeat="states in states"
+                        														value="{{states.name}}">{{states.name}}</option>
+											                         </select>
+                                        </div>
+                                       <div data-field-span="1">
+                                            <label>Instn. City*</label>
+                                            <input type="text" placeholder="Select---" list="dir_cities" ng-model="main_object.le_city_val" ng-blur="populateStoreData('le_city_val', 'store_city')"/>
+                                        </div>
+                                        <div data-field-span="1">
+                                            <label>Instn. PIN Code*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[0-9]{6}$/" id="pin" type="text"
+                                                ng-model="main_object.le_pin" autofocus="" ng-blur="populateStoreData('le_pin', 'store_pin')" required />
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </fieldset>
+
+
+                            <datalist id="dir_states" >
+                                <option ng-repeat="choice in all_states.Options track by $index" value="{{choice.Name}}">
+                            </datalist>
+                            <datalist id="dir_cities">
+                            <option ng-repeat="choice in all_cities track by $index" value="{{choice}}">
+                            </datalist>
+                            <fieldset>
+                        <!--    <legend>KYC Details* <span style="font-size: 10px">(At Least One Required*)</span></legend>
+                            <div data-row-span="4">
+                            <div data-field-span="1">
+                            <label>TIN</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[0-9]{0,11}$/"
+                                type="text" ng-model="main_object.kyc_tin" ng-required="!main_object.kyc_crn && !main_object.kyc_pan && !main_object.kyc_stn && !main_object.gst_no" uppercased/>
+                            </div>
+                            <div data-field-span="1">
+                            <label>Company Registration Number</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^.{1,32}$/"
+                                type="text" ng-model="main_object.kyc_crn" ng-required="!main_object.kyc_tin && !main_object.kyc_pan && !main_object.kyc_stn && !main_object.gst_no" uppercased />
+                            </div>
+                            <div data-field-span="1">
+                            <label>PAN</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/"
+                                type="text" ng-model="main_object.kyc_pan" ng-required="!main_object.kyc_tin && !main_object.kyc_crn && !main_object.kyc_stn && !main_object.gst_no" uppercased/>
+                            </div>
+                            <div data-field-span="1">
+                            <label>GST Number</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^.{1,32}$/"
+                                type="text" ng-model="main_object.gst_no" ng-required="!main_object.kyc_tin && !main_object.kyc_crn && !main_object.kyc_pan && !main_object.kyc_stn" uppercased/>
+                            </div>
+                            </div>
+                          </fieldset>  -->
+                            <fieldset>
+                            <legend>Bank Account Details*</legend>
+                            <div data-row-span="4">
+
+                          <!--  <div data-field-span="2">
+                            <label>Bank Name</label>
+
+                                <select ng-model="main_object.bank_names.Name" selectedIndex = 1 >
+                                    <option value="" disabled>Select--</option>
+                                    <option ng-repeat="option in bankNames.Options" value="{{option.Name}}">{{option.Name}}</option>
+                                </select>
+
+                            </div> -->
+
+                            <div data-field-span="1">
+                              <label>Bank Name</label>
+
+                               <input  ng-class="{submitted:head_offc_form.submitted}"  type=
+                                  "text" ng-model="main_object.bank_names.Name"   />
+
+                                <!--  <select ng-model="main_object.bank_names.Name" selectedIndex = 1 >
+                                      <option value="" disabled>Select--</option>
+                                      <option ng-repeat="option in bankNames.Options" value="{{option.Name}}">{{option.Name}}</option>
+                                  </select> -->
+
+                              </div>
+
+
+                            <div data-field-span="1">
+                            <label>Institution Account Number</label> <input  ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[A-Za-z0-9]{6,30}$/" type=
+                                "text" ng-model="main_object.bd_ian" id="accNo" required uppercased/>
+                            </div>
+                            <div data-field-span="1">
+                            <label>IFSC Code</label> <input id="ifsc" ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[A-Za-z]{4}[a-zA-Z0-9]{7}$/"
+                                type="text" ng-model="main_object.bd_ifsc" required uppercased />
+                            </div>
+                            </div>
+                          <!-- <div data-row-span="4">
+                            <div data-field-span="2">
+                            <label>IFSC Code</label> <input id="ifsc" ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[A-Za-z]{4}[a-zA-Z0-9]{7}$/"
+                                type="text" ng-model="main_object.bd_ifsc" required uppercased />
+                            </div>
+                            <div data-field-span="2">
+                            <label>Beneficiary Account Name</label> <input id="benAccName" ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[a-zA-z0-9\s_\.]{1,100}$/" type=
+                                "text" ng-model="main_object.bd_ban" required />
+                            </div>
+                          </div> -->
+                            </fieldset>
+                            <fieldset>
+                                <legend>Settlement Details*</legend>
+                                <div data-row-span="3">
+                                    <div data-field-span="1">
+                                        <label>Settlement Frequency</label>
+                                  <select ng-model="main_object.settlement_freq" selectedIndex = 1 >
+                                       <option value="" disabled>Select--</option>
+                                       <option ng-repeat="option in settlement_freq.Options" value="{{option.ID}}">{{option.Name}}</option>
+                                  </select>
+
+
+                                    </div>
+                                    <div data-field-span="1">
+                                        <label>Day of Week</label>
+                                        <select data-live-search="true" ng-model="main_object.settlement_days" selectedIndex = 1  ng-class="{strikethrough: main_object.settlement_freq == 'D'}" ng-disabled="main_object.settlement_freq == 'D' ">
+                                              <option value="" disabled>Select-- </option>
+                                              <option ng-repeat= "option in settlement_days_json.Options" value="{{option.ID}}">{{option.Name}} </option>
+                                        </select>
+
+                                    </div>
+                                    <div data-field-span="1">
+                                        <label>Settlement Term*</label>
+                                        <select ng-model="main_object.settlement_term"  >
+                                            <option ng-repeat="option in settlement_term_json.Options" value="{{option.ID}}">{{option.Name}}</option>
+                                        </select>
+                                    </div>
+
+
+                                </div>
+                                <div data-row-span="3">
+
+                                  <div data-field-span="1">
+                                      <label>Settlement Type*</label>
+                                      <select ng-model="main_object.settlement_type"  ">
+                                          <option ng-repeat="option in settlement_type_json.Options" value="{{option.ID}}">{{option.Name}}</option>
+                                      </select>
+                                  </div>
+                                    <div data-field-span="1">
+                                        <label>Offset*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^([0-9][0-9]{0,2}|1000)$/" type=
+                                            "text" ng-model="main_object.offset" id="off_set" required/>
+                                    </div>
+
+                                </div>
+                            </fieldset>
+
+
+                            <div class="clearfix pt20">
+                                <div class="pull-right">
+                                    <button class="btn-primary btn hidden" id="verifyAndUpdate"></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                  <!--  <div id="stores" class="tab-pane">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <div class="panel-ctrls button-icon-bg"
+                                    data-action-refresh='{"type": "circular"}'>
+                                </div>
+                                <h2>
+                                    <ul class="nav nav-tabs" id="chartist-tab">
+                                        <li ng-repeat="store_tab in main_object.store_details track by $index" class="store-headers" ng-click="">
+                                            <i class="close-classic fa fa-times-circle"
+                                                ng-click="removeStoreTab($index)" ng-class="{'hidden' : $index != storetablength-1 || $index == 0 || disabled_stores_len > $index}"></i>
+                                            <a data-target="#store{{$index+1}}" id="store_headers_id{{$index+1}}"
+                                                data-toggle="tab"><i
+                                                class="fa fa-bar-chart-o visible-xs"></i><span
+                                                class="hidden-xs">Store {{$index+1}}</span></a>
+                                        </li>
+                                    </ul>
+                                </h2>
+                            </div>
+                            <div class="panel-body">
+                                <div class="tab-content">
+                                    <div ng-repeat="store_tab in main_object.store_details track by $index" id="store{{$index+1}}" class="tab-pane store-headers">
+                                        <form class="grid-form" name="storeform{{$index+1}}" id="storeform{{$index+1}}" novalidate>
+                                            <fieldset>
+                                                <legend>Store {{$index+1}} Details</legend>
+                                                <div data-row-span="3">
+                                                    <div data-field-span="1">
+                                                        <label>Store ID*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[a-zA-Z0-9]{1,32}$/" type="text" ng-model="store_tab.store_id"
+                                                            autofocus="" ng-disabled="disabled_stores_len > $index" uppercased required />
+                                                    </div>
+                                                    <div data-field-span="1">
+                                                        <label>Merchant ID</label><span ng-bind="main_object.instn_id"></span>
+                                                    </div>
+                                                    <div data-field-span="1">
+                                                        <label>Store Name*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^[a-zA-Z0-9 ]{1,20}$/" type="text" ng-model="store_tab.store_name"
+                                                            autofocus="" ng-required="true"/>
+                                                    </div>
+                                                </div>
+                                                <div data-row-span="3">
+                                                    <div data-field-span="1">
+                                                        <label>Store Address</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^.{1,128}$/" type="text" ng-model="store_tab.store_address"
+                                                            autofocus="" placeholder="Please enter full address"/>
+                                                    </div>
+                                                    <div data-field-span="1">
+                                                        <label>STORE AREA*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^.{1,128}$/" type="text" ng-model="store_tab.store_locator"
+                                                            autofocus="" placeholder="Enter store area only" required/>
+                                                    </div>
+                                                </div>
+                                                <div data-row-span="3">
+                                                    <div data-field-span="1">
+                                                        <label>Mobile*</label> <input ng-class="{submitted:head_offc_form.submitted}" ng-pattern="/^(((\+?\(91\))|0|((00|\+)?91))-?)?[- ]{0,1}[7-9 -]\d{9}$/" type="text" ng-model="store_tab.store_mobile"
+                                                            autofocus="" required/>
+                                                    </div>
+                                                </div>
+                                                <div data-row-span="4">
+                                                    <div data-field-span="1">
+                                                        <label>Country</label>
+
+                                              <select ng-model="store_tab.store_country" selectedIndex = 1 >
+                                                  <option value="" disabled>Select--</option>
+                                                  <option ng-repeat="option in store_country_json.Options" value="{{option.Name}}">{{option.Name}}</option>
+                                             </select>
+
+                                                    </div>
+                                                    <div data-field-span="1">
+                                                        <label>State*</label>
+														<select class="form-control" ng-model="store_tab.store_state" required>
+															<option value="" disabled>Select State</option>
+															<option ng-selected="states.name == store_tab.store_state"
+																ng-repeat="states in states"
+																value="{{states.name}}">{{states.name}}</option>
+													   </select>
+                                                    </div>
+                                                    <div data-field-span="1">
+                                                        <label>City*</label>
+                                                        <input type="text" ng-class="{submitted:head_offc_form.submitted}" placeholder="Select---" list="dir_cities" ng-model="store_tab.store_city" required/>
+                                                    </div>
+                                                    <div data-field-span="1">
+                                                        <label>PIN</label> <input ng-class="{submitted:head_offc_form.submitted}"  ng-pattern="/^[0-9]{6}$/" type="text" ng-model="store_tab.store_pin"
+                                                            autofocus=""  />
+                                                    </div>
+                                                </div>
+
+                                            </fieldset>
+                                        </form>
+
+                                     </fieldset>
+                                      <!-- main form ends -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  <!--  <div id="users" class="tab-pane">
+                        <form class="grid-form">
+                            <fieldset>
+                                <legend>Users</legend>
+                                <div data-row-span="1">
+                                    <div data-field-span="1">
+                                        <span class="add-user-tab" ng-repeat="usr in main_object.Users track by $index">
+                                        <label class="user-role-class">{{usr.user_role.Name}}</label>
+                                        {{usr.user_id}}
+                                        <i class="close-classic fa fa-times-circle"
+                                            ng-click="removeUserFromStore($index)" ng-hide="$index <= 4"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+                        </form>
+                    </div>  -->
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+		<!-- merchant  info ends -->
+
+
+
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

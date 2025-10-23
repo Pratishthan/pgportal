@@ -1,0 +1,249 @@
+<div class="page-heading">
+    <h1 class="col-md-3" id="TranType">EPG Message Mapping</h1>
+</div>
+<div class="container-fluid" ng-controller="EPGErrorCtrl" ng-init="init()">
+    <form name="epgform" novalidate>
+        <div class="row">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6 col-lg-3">
+                        <div>
+                            <label>EPG ID </label> <br>
+                            <select id="epg_id_req" name="epg_id" ng-model="epg_id" style="width: 80%">
+                                <option value="" selected>All</option>
+                                <option ng-repeat="id in epg_id_list" value="{{id.epg_id}}">{{id.epg_id}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-lg-3" ng-hide="unclaimedFlag">
+                        <label>Error Classification</label><br> <select id="" name="remarks" ng-model="status" style="width: 80%">
+
+                            <option value="" selected>All</option>
+                            <option ng-repeat="status in status_list" value="{{status.key}}">{{status.value}}</option>
+
+                        </select>
+                    </div>
+                    <div class="col-sm-12 col-md-6 col-lg-3" ng-hide="unclaimedFlag">
+                        <label>State</label><br> <select id=""  ng-model="state"  style="width: 80%">
+
+                            <option value="" selected>All</option>
+                            <option ng-repeat="state in state_list" value="{{state}}">{{state}}</option>
+                        </select>
+
+                        <br>
+                        <p id="infoBox"></p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+                        <div class="pull-right">
+                            <input type="submit" id="submit" value="Submit" style="margin-top: 7px;" class="btn-success btn pull-right" ng-click="fetchRecord()" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+            <div ng-show="loading">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="errorBox" class="hidden"></p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" dt-instance="dtInstanceCallback" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>EPG ID</th>
+                            <th>EPG Error Message</th>
+                            <th>Error Classification</th>
+                            <th>FP Error Code</th>
+                            <th>FP Error Message</th>
+                            <th data-priority="1">Edit</th>
+                            <th data-priority="1" class="center"><input type="checkbox" ng-model="settings.selectAll"></th>
+                        </tr>
+                    </thead>
+                    <tr ng-repeat="x in err_list">
+                        <td>{{ $index+1}}</td>
+                        <td>{{ x.epg_id }}</td>
+                        <td>{{ x.epg_error_mssg }}</td>
+                        <td>{{ x.status_for}}</td>
+                        <td>{{ x.fp_reason_code }}</td>
+                        <td>{{ x.fp_error_mssg }}</td>
+                        <td class="center">
+                            <button type="button" ng-click="modifyForm_data($index)" data-toggle="modal" data-target="#detail_modal" style="background-color: #e0e0e0; border-color: #e0e0e0" class="btn">
+                                <i class="fa fa-edit"></i>
+                            </button>
+
+                        </td>
+                        <td class="center">
+                            <input type="checkbox" ng-model="x.result" ng-checked="all" ng-change="modifyForm_Data_modal(x.result,$index)">
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <div class="pull-right">
+                <input type="submit" id="update" ng-show="hide_flag" ng-click="displaydialog()" value="Update" ng-disabled="disable_update_flag" style="margin-top: 7px;" class="btn-success btn pull-right" data-toggle="modal" data-target="#detail_modal1" style="background-color: #e0e0e0; border-color: #e0e0e0" class="btn" />
+            </div>
+        </div>
+    </div>
+<br><br><br>
+
+    <div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <h4 class="modal-title" id="myModalLabel">Map Error Code</h4>
+                </div>
+                <div class="modal-body">
+
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label"> FP Error Code/Message *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+                                    <i class="fa fa-pencil"></i>
+                                </span>
+                                <input type="text" id="error_code_input" ng-model="Form_Datatobeadded.fp_reason_code" class="form-control" placeholder="Enter error code/error message">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">EPG ID</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+                                </span> <input class="form-control" type="text" name="EPG ID" ng-disabled="modifyForm_data_flag" ng-model="Form_Datatobeadded.epg_id" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Error Classification</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+                                </span> <input class="form-control" type="text" name="STATUS" ng-disabled="modifyForm_data_flag" ng-model="Form_Datatobeadded.status_for" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">EPG Error Message
+                            *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+                                </span> <input class="form-control" type="text" name="fieldName" ng-disabled="modifyForm_data_flag" ng-model="Form_Datatobeadded.epg_error_mssg" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="L_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p class="M_errorBox" class="hidden"></p>
+                    </div>
+                    <div class="modal-footer row">
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="map_Error_modal()" class="btn-success btn btn-secondary ">UPDATE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detail_modal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <h4 class="modal-title" id="myModalLabel">Map Error code</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+                            <div class="panel-body panel-no-padding angular-dataTB">
+                                <table datatable="ng" dt-options="dtOptions1" dt-column-defs="dtColumnDefs1" class="table table-striped table-bordered table-hover datatables" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th>S/N</th>
+                                            <th>EPG ID</th>
+                                            <th>EPG Error Message</th>
+                                            <th>Error Classification</th>
+                                            <th>Select</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tr ng-repeat="x in arr_listx">
+                                        <td>{{ $index+1}}</td>
+                                        <td>{{ x.epg_id }}</td>
+                                        <td>{{ x.epg_error_msg }}</td>
+                                        <td>{{ x.status_for}}</td>
+                                        <td class="center">
+                              <input type="checkbox" ng-model="x.result" ng-change="modifyForm_Update_Data_modal(x.result,$index)">
+                              </td>
+                        
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label"> FP Error Code/Message *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+                                    <i class="fa fa-pencil"></i>
+                                </span>
+                                <input type="text" id="error_code_input1" class="form-control" placeholder="Enter error code/error message" ng-model="fp_reason">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="L_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p class="M_errorBox" class="hidden"></p>
+                    </div>
+                    <div class="modal-footer row">
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                            <button type="button" class="btn btn-secondary" ng-click="closeModal()" data-dismiss="modal">Close</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="updateMultipleRecords()" ng-disabled="disable_flag" class="btn-success btn btn-secondary ">UPDATE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

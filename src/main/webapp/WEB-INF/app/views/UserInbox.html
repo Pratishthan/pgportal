@@ -1,0 +1,72 @@
+<div class="page-heading">
+    <div class=row>
+        <div class="col-sm-6">
+            <h1 class="col-sm-6">Inbox</h1>
+        </div>
+    </div>
+</div>
+<div class="container-fluid" ng-controller="userInbxCtrl" ng-init="init()">
+    <div class="row">
+        <div class="row">
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-4 col-md-2 col-lg-2 title_weight" style="margin-left:5px;margin-top:5px">Enter Date Range</div>
+                <div id="reportrange" class="pull-left col-xs-12 col-sm-8 col-md-4 col-lg-4">
+                    <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+                </div>
+                <div class="col-xs-3 col-sm-3 col-md-2 col-lg-1">
+                    <input type="submit" id="submit" value="Submit"  class="btn-success btn" ng-click="refreshMsgs()" />
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class="hidden"></p>
+            </div>
+        </div>
+        <br>
+        <div class="panel panel-default" id="panel-tabletools1">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead>
+                        <tr>
+                            <th>Sl. No</th>
+                            <th>Type</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Response Message</th>
+                            <th data-priority="1">Download Records</th>
+                        </tr>
+                    </thead>
+                    <tr ng-repeat="form_elements in tran_list">
+                        <td>{{ $index+1 }} </td>
+                        <td>{{ form_elements.req_type_for }} </td>
+                        <td>{{ form_elements.subject }} </td>
+                        <td ng-bind-html="form_elements.msg_date_for"> </td>
+                        <td>{{ form_elements.resp_msg }} </td>
+                        <td>
+                            <span ng-show="form_elements.refresh"><a ng-click="fetchMsgStatus($index)"><i class='fa fa-refresh fa-2x'></i></a></span>
+                            <span ng-show="form_elements.download"><a ng-click="download($index)"><i class='fa fa-download fa-2x'></i></a></span>
+                            <span ng-show="form_elements.loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></span>
+                        </td>
+                    </tr>
+                </table>
+                <div>
+	                <div class="pull-right" ng-show="more_exists_loading">
+	                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+	                </div>
+	                <div class="pull-right" ng-show="more_exists">
+	                    <a><span ng-click="refreshMsgs('more')">More>></span></a>
+	                </div>
+            	</div>
+            </div>
+            <br><br>
+        </div>
+    </div>
+    <form action="{{ projectName + '/report/download' }}" method="post" id="dataDownload" class="form-horizontal">
+        <input type="hidden" name="user_ibx_seq" value="{{user_ibx_seq}}">
+    </form>
+</div>

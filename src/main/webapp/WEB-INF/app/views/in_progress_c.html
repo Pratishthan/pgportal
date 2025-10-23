@@ -1,0 +1,23 @@
+<div class="page-heading">
+	<h1 class="col-sm-6">In Progress Charges</h1>
+</div>
+<div class="container-fluid" ng-controller="inProgressControllerC" ng-init="init()">
+	<table class="rwd-table">
+		<tr>
+			<th>Merchant Id</th>
+			<th>Merchant Name</th>
+			<th>Last Edited At</th>
+			<th>Status</th>
+			<th>Action</th>
+			<th>Operation</th>
+		</tr>
+		<tr ng-repeat="data in merchant_form_ids">
+			<td data-th="Merchant Id">{{data.created_for}}</td>
+			<td data-th="Merchant Name">{{data.created_for_name}}</td>
+			<td data-th="Last Edited At">{{data.last_edited_at}}</td>
+			<td data-th="Status">{{data.status}}</td>
+			<td data-th="Type">{{data.type}}</td>
+			<td data-th="Action"><button class="btn-primary btn" ng-click="openFormForEdit(data.form_id)"><i class="fa fa-edit"> Edit</button></td>
+		</tr>
+	</table>
+</div>

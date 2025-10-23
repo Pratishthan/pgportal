@@ -1,0 +1,859 @@
+<div class="page-heading">
+    <h1 class="col-md-3" id="TranType">All Transactions</h1>
+</div>
+<div class="container-fluid" ng-controller="STranCtrl" ng-init="init()">
+    <form name="dateForm" novalidate>
+        <div class="row">
+            <div class="form-group">
+                <div class="col-sm-12 col-md-6 col-lg-4">
+                    <div>
+                        <label>Please select date range *</label> <br>
+                        <div id="reportrange" style=" background: #fff; cursor: pointer; padding: 3px 10px; border: 1px solid #ccc; margin-top: 7px;">
+                            <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                            <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-3" ng-hide="unclaimedFlag">
+                    <label>Fee Type</label><br> <select id="fee_req" name="remarks" ng-model="fee_req" style="width: 80%">
+                        <option value="">Select Fee type</option>
+                        <option ng-repeat="Fee_type in all_Fee_types" value="{{Fee_type.fee}}">{{Fee_type.fee_desc}}</option>
+                    </select>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-3" ng-hide="unclaimedFlag">
+                    <label>Standard / Section</label><br> <select id="School_Standard" name="school_Standard" ng-model="school_Standard">
+                        <option value="">Standard</option>
+                        <option ng-repeat="std in all_standards" value="{{std.std}}">{{std.std_desc}}</option>
+                    </select> / <select id="School_Section" name="school_Section" ng-model="school_Section">
+                        <option value="">Section</option>
+                        <option ng-repeat="section in all_sections" value="{{section.sect}}">{{section.sect_desc}}</option>
+                    </select>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-2">
+                    <label>Admission Number</label><br> <input type="text" name="admission_no" style="margin-top: 7px; padding: 2px 1px 4px 5px; border: 1px solid #B9B1B1;" id="auto" ng-model="admission_No" placeholder="Admission Number ">
+                </div>
+            </div>
+            <div class="row" ng-show="unclaimedFlag">
+                <div class="col-sm-12 col-md-12 col-lg-6">
+                    <div class="pull-right">
+                        <input type="submit" id="submit" value="Submit" style="margin-top: 7px;" class="btn-success btn pull-right" ng-click="submitDate('U')" />
+                    </div>
+                </div>
+            </div>
+            <div class="row" ng-hide="unclaimedFlag">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <div class="pull-right">
+                        <input type="submit" id="submit" value="Submit" style="margin-top: 7px;" class="btn-success btn pull-right" ng-click="submitDate('U')" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+            <div ng-show="loading">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="errorBox" class="fa hidden"></p>
+            <p id="resend"></p>
+        </div>
+    </form>
+    <div class="row">
+        <div class="col-xs-6 col-sm-3 col-md-2 col-lg-2">
+            <p id="total_amount"></p>
+        </div>
+    </div>
+    <div class="row" data-widget-group="group1">
+        <div class="col-md-12">
+            <div style="text-align: right">
+                <button type="button" class="btn " data-toggle="modal" data-target="#column-toggle">Show/Hide Columns</button>
+                <button type="button" id="rev_btn" class="btn hidden">
+                    <a href="#/STran?status=R" ng-click="go_to_reverse()"><u id="coler_match">Reversed transaction listing</u></a>
+                </button>
+            </div>
+            <!-- Modal -->
+            <div class="modal fade " id="column-toggle" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog row" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <div class="row">
+                                <div class="col-sm-10 col-md-6 col-lg-6 col-lg-offset-1">
+                                    <span style="font-size: large;font-weight: 400;">Show/Hide Columns</span>
+                                </div>
+                                <div class="col-sm-2 col-md-2 col-lg-2 col-lg-offset-3">
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true" style="font-size: large;font-weight: 400;">&times;</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                    <input id="checkbox-1" class="checkbox-custom toggle-vis" name="checkbox-1" data-column="1" type="checkbox" checked>
+                                    <label for="checkbox-1" class="checkbox-custom-label" id="checkbox_l-1">Status</label>
+                                </div>
+                                <div class="col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                    <input id="checkbox-2" class="checkbox-custom toggle-vis" name="checkbox-2" data-column="2" type="checkbox" checked>
+                                    <label for="checkbox-2" class="checkbox-custom-label" id="checkbox_l-2">Status Date</label>
+                                </div>
+                                <div class="col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                    <input id="checkbox-3" class="checkbox-custom toggle-vis" name="checkbox-3" data-column="3" type="checkbox" checked>
+                                    <label for="checkbox-3" class="checkbox-custom-label" id="checkbox_l-3"> Adm. No. </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                    <input id="checkbox-4" class="checkbox-custom toggle-vis" name="checkbox-4" data-column="4" type="checkbox" checked>
+                                    <label for="checkbox-4" class="checkbox-custom-label" id="checkbox_l-4">Std.</label>
+                                </div>
+                                <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                    <input id="checkbox-5" class="checkbox-custom toggle-vis" name="checkbox-5" data-column="5" type="checkbox" checked>
+                                    <label for="checkbox-5" class="checkbox-custom-label" id="checkbox_l-5">Sect.</label>
+                                </div>
+                                <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                    <input id="checkbox-6" class="checkbox-custom toggle-vis" name="checkbox-6" data-column="6" type="checkbox" checked>
+                                    <label for="checkbox-6" class="checkbox-custom-label" id="checkbox_l-6">Fee Inv. ID </label>
+                                </div>
+                            </div>
+                            <div id="wo_revd">
+                                <div class="row">
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-7" class="checkbox-custom toggle-vis" name="checkbox-7" data-column="7" type="checkbox" checked>
+                                        <label for="checkbox-7" class="checkbox-custom-label" id="checkbox_l-7">Fee Date</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-8" class="checkbox-custom toggle-vis" name="checkbox-8" data-column="8" type="checkbox" checked>
+                                        <label for="checkbox-8" class="checkbox-custom-label" id="checkbox_l-8"> Fee Amt.</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-11" class="checkbox-custom toggle-vis" name="checkbox-11" data-column="11" type="checkbox" checked>
+                                        <label for="checkbox-11" class="checkbox-custom-label" id="checkbox_l-9">Payment Ref.</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4" id="checkbox_h-12">
+                                        <input id="checkbox-12" class="checkbox-custom toggle-vis" name="checkbox-12" data-column="12" type="checkbox" checked>
+                                        <label for="checkbox-12" class="checkbox-custom-label" id="checkbox_l-12">Fund. source</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4" id="checkbox_h-13">
+                                        <input id="checkbox-13" class="checkbox-custom toggle-vis" name="checkbox-13" data-column="13" type="checkbox" checked>
+                                        <label for="checkbox-13" class="checkbox-custom-label" id="checkbox_l-13">Name</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4" id="checkbox_h-14">
+                                        <input id="checkbox-14" class="checkbox-custom toggle-vis" name="checkbox-14" data-column="14" type="checkbox" checked>
+                                        <label for="checkbox-14" class="checkbox-custom-label" id="checkbox_l-14">Fee Details</label>
+                                    </div>
+                                    <div class="col-md-4 hidden" id="checkbox_h-15">
+                                        <input id="checkbox-15" class="checkbox-custom toggle-vis" name="checkbox-15" data-column="15" type="checkbox" checked>
+                                        <label for="checkbox-15" class="checkbox-custom-label" id="checkbox_l-15">Guardian Detail</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden" id="wi_revd">
+                                <div class="row">
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-7i" class="checkbox-custom toggle-vis" name="checkbox-7" data-column="7" type="checkbox" checked>
+                                        <label for="checkbox-7i" class="checkbox-custom-label" id="checkbox_l-7i">Fee Date</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-8i" class="checkbox-custom toggle-vis" name="checkbox-8" data-column="8" type="checkbox" checked>
+                                        <label for="checkbox-8i" class="checkbox-custom-label" id="checkbox_l-8i"> Fee Amt.</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4" id="checkbox_h-9">
+                                        <input id="checkbox-9i" class="checkbox-custom toggle-vis" name="checkbox-9" data-column="9" type="checkbox" checked>
+                                        <label for="checkbox-9i" class="checkbox-custom-label" id="checkbox_l-9i">Paid Amt.</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4" id="checkbox_h-10">
+                                        <input id="checkbox-10i" class="checkbox-custom toggle-vis" name="checkbox-10" data-column="10" type="checkbox" checked>
+                                        <label for="checkbox-10i" class="checkbox-custom-label" id="checkbox_l-10i">Revd. Amt.</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-11i" class="checkbox-custom toggle-vis" name="checkbox-11" data-column="11" type="checkbox" checked>
+                                        <label for="checkbox-11i" class="checkbox-custom-label" id="checkbox_l-9i">Payment Ref.</label>
+                                    </div>
+
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-12i" class="checkbox-custom toggle-vis" name="checkbox-12" data-column="12" type="checkbox" checked>
+                                        <label for="checkbox-12i" class="checkbox-custom-label" id="checkbox_l-10i">Fund. source</label>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-13i" class="checkbox-custom toggle-vis" name="checkbox-13" data-column="13" type="checkbox" checked>
+                                        <label for="checkbox-13i" class="checkbox-custom-label" id="checkbox_l-13i">Name</label>
+                                    </div>
+                                    <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4">
+                                        <input id="checkbox-14i" class="checkbox-custom toggle-vis" name="checkbox-14" data-column="14" type="checkbox" checked>
+                                        <label for="checkbox-14i" class="checkbox-custom-label" id="checkbox_l-14i">Fee Details</label>
+                                    </div>
+                                    <div class="col-md-4 hidden" id="checkbox_h-15">
+                                        <input id="checkbox-15i" class="checkbox-custom toggle-vis" name="checkbox-15" data-column="15" type="checkbox" checked>
+                                        <label for="checkbox-15i" class="checkbox-custom-label" id="checkbox_l-15i">Guardian Detail</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#column-toggle">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--  -->
+            <div class="panel panel-default" id="panel-tabletools" data-widget='{"draggable":"true"}' width="100%">
+                <div class="panel-heading">
+                    <div class="panel-ctrls" data-actions-container=""></div>
+                </div>
+                <div class="panel-editbox" data-widget-controls=""></div>
+                <div class="panel-body panel-no-padding">
+                    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered datatables dt-responsive" id="tabletoolsAll" width="100%">
+                        <thead class="thead">
+                            <tr>
+                                <th class="noExport">S/N</th>
+                                <th>Status</th>
+                                <th>Status Date</th>
+                                <th>Adm. No.</th>
+                                <th>Std.</th>
+                                <th>Sect.</th>
+                                <th>Fee Inv. ID</th>
+                                <th>Fee Date</th>
+                                <th class="feeAmt">Fee Amt(&#8377)</th>
+                                <th id="p_amt_row" class="noExport">Paid Amt(&#8377)</th>
+                                <th id="r_amt_row" class="noExport">Revd Amt(&#8377)</th>
+                                <th>Payment Ref.</th>
+                                <th>Fund Source</th>
+                                <th>Name</th>
+                                <th>Fee Details</th>
+                                <th>Guardian Detail</th>
+                                <th>Additional Detail</th>
+                                <th>Select</th>
+                                <th>Pay / Modify </th>
+                            </tr>
+                        </thead>
+                        <tbody class="tbody">
+                        </tbody>
+                        <tfoot class="hidden">
+                            <tr>
+                                <td></td>
+                                <td><span id="tbl_footer"></span></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <div class="panel-footer">
+                    <div>
+                        <div class="pull-right" ng-show="more_exists_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <div class="pull-right" ng-show="more_exists">
+                            <a><span ng-click="submitDate()">More>></span></a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4" ng-show="show_reverse_button">
+                            <button type="button" id="reverse_button" class="btn btn-primary pull-left" data-toggle="modal" data-target="#myModal">Reverse</button>
+                        </div>
+                        <div class=" col-xs-12  col-sm-12 col-md-6 col-md-4" ng-show="show_claim_button">
+                            <button class="pull-center	btn-success btn" ng-click="claimTxn()">
+                                Claim</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal -->
+                <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                                <h4 class="modal-title" id="myModalLabel">Supervisor Login</h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group row">
+                                    <label class="col-md-2 control-label">User Id</label>
+                                    <div class="col-md-8 col-md-6">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"> <i class="fa fa-user"></i>
+                                            </span> <input type="text" ng-maxlength="25" ng-model="pay_req.supId" name="supId" class="form-control" placeholder="User ID" required="required"> <span id="searchclear" class="fa fa-times" ng-click="clear('supId')"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-md-offset-4 has-error">
+                                        <p ng-show="payForm.reference.$invalid && payForm.reference.$dirty" class="help-block">Invalid User</p>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <label class="col-md-2 control-label">Password</label>
+                                    <div class="col-md-8 col-md-6">
+                                        <div class="input-group">
+                                            <span class="input-group-addon"> <i class="fa fa-lock"></i>
+                                            </span> <input type="password" name="password" ng-model="pay_req.password" maxlength="40" class="form-control" placeholder="Password" required>
+                                            <span id="searchclear" class="fa fa-times" ng-click="clear('password')"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 col-md-offset-4 has-error">
+                                        <p ng-show="payForm.invoice_amt.$invalid && payForm.invoice_amt.$dirty" class="help-block">Invalid Password</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary pull-left" data-toggle="modal" data-target="#myModal1">Approve</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--  -->
+                <!-- Modal -->
+                <div class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                                <h4 class="modal-title" id="myModalLabel">Reverse Payments status
+                                </h4>
+                            </div>
+                            <div class="modal-body">
+                                <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered">
+                                    <thead style="font-weight: 500">
+                                        <tr>
+                                            <th>Invoice Amount</th>
+                                            <th ng-hide=true>User ID</th>
+                                            <th>Payment Reference</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="odd gradeX" ng-repeat="cancelled in c_data">
+                                            <td align=right>{{cancelled.invoice_amt}}</td>
+                                            <td ng-hide=true>{{cancelled.fmt_operator_id}}</td>
+                                            <td>{{cancelled.payment_reference}}</td>
+                                            <td><i class="fa fa-circle-o-notch fa-spin fa-2x" ng-show="cancelled.flag"></i> <span ng-hide="cancelled.flag">{{cancelled.status}}</span></td>
+                                            <td><i class="fa fa-check fa-2x" ng-hide="cancelled.flag"></i></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="center">
+                                    <p id="errorbox2">
+                                        <p>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal" ng-click="clear_cdata()">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--  -->
+                <div class="hidden"><button id="resendData_modal_open" data-toggle="modal" data-target="#resendData"></button></div>
+                <!-- Modal -->
+                <div class="modal fade" id="resendData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button id="resendData_modal_close" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                                <h4 class="modal-title" id="myModalLabel">Resend Fee Req Data
+                                </h4>
+                            </div>
+                            <div class="modal-body">
+                                <div class="col-sm-12 col-md-8 col-lg-6 col-md-offset-2 col-lg-offset-2">
+                                    <!-- <strong>Status&nbsp&nbsp&nbsp</strong> --><span id="resend_status"></span>
+                                </div> <br><br>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-dismiss="modal" ng-click="clear_cdata()">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 has-success" style="text-align: center; margin: 1em">
+        <p style="font-size: 1.3; font-weight: 500" class="fa hidden" id="errorBox"></p>
+    </div>
+    <div class="modal fade" id="payWithOtherMethod" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button align="right" type="button" class="btn btn-danger pull-right" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">X</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">Pay Fee with one of the option
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6  center" style="margin-top:10px">Payment Mode *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <select class="form-control" ng-model="settlementMode" ng-change="settlChanged()">
+                                    <option value="">Select payment type</option>
+                                    <option value="ca">Cash</option>
+                                    <option value="cq">Cheque</option>
+                                    <option value="dd">Demand Draft</option>
+                                    <option value="ot">Other Payment Mode</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--<div class="form-group row">
+                          <div class="col-sm-6 col-md-4 col-lg-3">
+                               <label>Cash </label><input type="radio" ng-model="settlementMode" value="ca" ng-change="settlChanged()" />
+                          </div>
+						  <div class="col-sm-6 col-md-4 col-lg-3">
+                               <label>Cheque </label><input type="radio" ng-model="settlementMode" value="cq" ng-change="settlChanged()" />
+                          </div>
+						  <div class="col-sm-6 col-md-4 col-lg-3">
+                               <label>Demand Draft </label><input type="radio" ng-model="settlementMode" value="dd" ng-change="settlChanged()" />
+                          </div>
+						  <div class="col-sm-6 col-md-4 col-lg-3">
+                               <label>Other Pay Mode</label><input type="radio" ng-model="settlementMode" value="ot" ng-change="settlChanged()" />
+                          </div>
+                    </div>-->
+                    <div ng-show="dtlsBlk">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Number *</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div class="input-group">
+                                    <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                    <input class="form-control" type="text" maxlength="25" name="chq_no" placeholder="Number" ng-model="dtl.num" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Bank Name *</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div class="input-group">
+                                    <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                    <input class="form-control" type="text" maxlength="32" name="bank" placeholder="Bank Name" ng-model="dtl.bank" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Branch Name *</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div class="input-group">
+                                    <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                    <input class="form-control" type="text" maxlength="50" name="branch" placeholder="Branch Name" ng-model="dtl.branch" value="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Payment_date *</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div id="reportrange" id="datePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                                    <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                                    <input type="text" id="pay_date" name="pay_date" style="border: none" required readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="settlLoading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="settlErrorBox" class="fa hidden"></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-8 col-sm-6 col-md-4 col-lg-3 col-xs-offset-4 col-sm-offset-6 col-md-offset-8 col-lg-offset-9">
+                            <button type="button" ng-click="settlePayment()" ng-disabled="paymentSetteled" class="btn-success btn btn-secondary">Pay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="detail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button align="right" type="button" class="btn btn-danger pull-right" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">X</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">Partial Reversed Detail
+                    </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="pull-left" style="white-space: pre;">
+                        <span id="originalReference"></span>
+                    </div>
+                    <div class="pull-left" style="white-space: pre;">
+                        <span id="originalInvoiceAmt"></span>
+                    </div>
+                    <div class="pull-left" style="white-space: pre;">
+                        <span id="originalConvFee"></span>
+                    </div>
+                    </br>
+                    <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered" id="partial_detail">
+                        <thead class="thead">
+                            <tr>
+                                <th>Rev. Pay. Ref.</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Reversed Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody class="tbody">
+                        </tbody>
+                    </table>
+                    <div id="loading_partial_detail" align=center>
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x "></i>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal" ng-click="clear_cdata()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="feeDetail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">Fee Details
+                        <button align=right type="button" class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </h4>
+                </div>
+                <div class="modal-body" id="feeDetail">
+                    <br>
+                    <div id="merchImage" class="center hidden">
+                        <img src="logo.jpg">
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Name : <span>{{feeData.name}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Admission No : <span>{{feeData.admission_no}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Standard : <span>{{feeData.std_desc}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Section : <span>{{feeData.sect_desc}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Payment Ref. : <span>{{feeData.payment_reference}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Status : <span>{{feeData.status_msg}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Guardian Name : <span>{{feeData.guardian_name}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Guardian Phone No : <span>{{feeData.guardian_phone_no}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-8 col-lg-8">Guardian Email : <span>{{feeData.guardian_email}}</span></div>
+                        <div class="col-sm-12 col-md-4 col-lg-4">
+                            <button type="button" data-toggle="modal" data-target="#guardianUpdateDiv" ng-click="popualteDetailsForGuaUpdate()" style="background-color: #e0e0e0; border-color: #e0e0e0" class="btn">
+                                <i class="fa fa-edit"></i>
+                            </button>
+                        </div>
+                    </div><br>
+                    <table class="table table-striped table-bordered table-hover datatables" width="100%">
+                        <thead>
+                            <tr>
+                                <th>Fee Type </th>
+                                <th><span class="pull-right">Amount ( &#8377; )</span></th>
+                            </tr>
+                        </thead>
+                        <tr ng-repeat="feeslist in feesList">
+                            <td>{{ feeslist.fee_type_str }}</td>
+                            <td ng-bind-html="feeslist.formatted_fees"></td>
+                        </tr>
+                    </table><br>
+                    <div>
+                        <div class="col-sm-6 col-md-6 col-lg-6 "><span class="pull-left"><strong>In Words </strong><span ng-bind-html="feeData.inWords"></span></span>
+                        </div>
+                        <div class="col-sm-6 col-md-6 col-lg-6 "><span class="pull-right"><strong>Total</strong> : &#8377; <span ng-bind-html="feeData.totalForAmt"></span></span>
+                        </div>
+                    </div><br><br>
+                    <div>
+                        <div class="col-sm-6 col-md-6 col-lg-6 "><span class="pull-left"><strong>Payment Mode : </strong><span ng-bind-html="feeData.payMode"></span></span>
+                        </div>
+                    </div><br><br>
+
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="mainLoading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="mainErrorBox" class="fa hidden"></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3">
+                            <button type="button" ng-click="resend_receipt()" ng-show="successFeeData" class="btn-success btn btn-secondary">RESEND</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 col-lg-offset-6">
+                            <button type="button" ng-click="print_fee_data()" ng-show="successFeeData" class="btn-success btn btn-secondary">PRINT</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="pendFeeForAdm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog row" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row">
+                        <div class="col-sm-10 col-md-6 col-lg-6 col-lg-offset-1">
+                            <span style="font-size: large;font-weight: 400;">Pending Fees for matching</span>
+                        </div>
+                        <div class="col-sm-2 col-md-2 col-lg-2 col-lg-offset-3">
+                            <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close" id="settleClaim2">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Name : <span>{{stdInvData.name}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Admission No : <span>{{stdInvData.admission_no}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Standard : <span>{{stdInvData.std_desc}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Section : <span>{{stdInvData.sect_desc}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Payment Ref. : <span>{{stdInvData.pay_ref}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Invoice Amount : <span ng-bind-html="stdInvData.invAmtHTML"></span></div>
+                    </div><br>
+
+                    <table class="table table-striped table-bordered table-hover datatables" width="100%">
+                        <thead>
+                            <tr>
+                                <th>Sl. No </th>
+                                <th>Payment Reference</th>
+                                <th>Raised Date </th>
+                                <th><span class="pull-right">Amount ( &#8377; )</span></th>
+                                <th>Satisfy</th>
+                            </tr>
+                        </thead>
+                        <tr ng-repeat="pendList in pendListForClaim">
+                            <td>{{$index+1}}</td>
+                            <td>{{pendList.payment_reference}}</td>
+                            <td>{{pendList.created_at_str}}</td>
+                            <td ng-bind-html="pendList.formatted_fees"></td>
+                            <td><span ng-click="satisfyThisPayment($index)" data-toggle="modal" data-target="#pendFeeModify" ng-hide="paymentCalimed"><a>Satisfy</a></span></td>
+                        </tr>
+                    </table><br>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="claimFeeLoading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="feeClaimErrBox" class="fa hidden"></p>
+                            <p class="success-found" ng-show="paymentCalimed"><i class="fa fa-check"></i>This payment has been Calimed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="guardianUpdateDiv" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog row" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row">
+                        <div class="col-sm-10 col-md-6 col-lg-6 col-lg-offset-1">
+                            <span style="font-size: large;font-weight: 400;">Modify Guardian Details</span>
+                        </div>
+                        <div class="col-sm-2 col-md-2 col-lg-2 col-lg-offset-3">
+                            <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close" id="modifyGuaDone">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Name : <span>{{feeData.name}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Admission No : <span>{{feeData.admission_no}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Standard : <span>{{feeData.std_desc}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Section : <span>{{feeData.sect_desc}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Payment Ref. : <span>{{feeData.pay_ref}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Invoice Amount : <span ng-bind-html="feeData.invAmtHTML"></span></div>
+                    </div><br><br>
+
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Guardian Name *</label>
+                        <div class="col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                <input class="form-control" maxlength="64" type="text" name="guardian_name" placeholder="Guardian Name" ng-model="gu_upd_details.g_name" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Guardian Phone Number *</label>
+                        <div class="col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                <input class="form-control" maxlength="10" type="text" name="guardian_ph_no" placeholder="Guardian Phone Number" ng-model="gu_upd_details.g_ph_no" value="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Guardian Email *</label>
+                        <div class="col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                <input class="form-control" maxlength="128" type="text" name="guardian_email" placeholder="Guardian Email" ng-model="gu_upd_details.g_email" value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="guaUpdLoading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="guaUpdErrorBox" class="fa hidden"></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-8 col-sm-6 col-md-4 col-lg-3 col-xs-offset-4 col-sm-offset-6 col-md-offset-8 col-lg-offset-9">
+                            <button type="button" ng-click="guardian_update_details()" class="btn-success btn btn-secondary">MODFIY</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="pendFeeModify" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog row" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row">
+                        <div class="col-sm-10 col-md-6 col-lg-6 col-lg-offset-1">
+                            <span style="font-size: large;font-weight: 400;" ng-hide="satisfyFlag">Modify Fee Details</span>
+                            <span style="font-size: large;font-weight: 400;" ng-show="satisfyFlag">Satisfy Payment Reference: {{stdInvData.pay_ref}}</span>
+                        </div>
+                        <div class="col-sm-2 col-md-2 col-lg-2 col-lg-offset-3">
+                            <button type="button" class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close" id="settleClaim1">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body" id="feeDetail">
+                    <br>
+                    <div id="merchImage" class="center hidden">
+                        <img src="logo.jpg">
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Name : <span>{{feeData.name}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Admission No : <span>{{feeData.admission_no}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Standard : <span>{{feeData.std_desc}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6">Section : <span>{{feeData.sect_desc}}</span></div>
+                    </div><br>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-6 col-lg-6">Payment Ref. : <span>{{feeData.payment_reference}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6" ng-hide="satisfyFlag">Invoice Id : <span>{{feeData.invoice_id}}</span></div>
+                        <div class="col-sm-12 col-md-6 col-lg-6" ng-show="satisfyFlag">Invoice Amount To be satisfied : <span ng-bind-html="stdInvData.invAmtHTML"></span></div>
+                    </div><br><br><br>
+                    <div class="row" ng-hide="satisfyFlag">
+                        <div class="form-group">
+                            <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Expiry Date *</label>
+                            <div id="reportrange" id="datePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                                <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                                <input type="text" id="due_date" name="due_date" style="border: none" ng-model="due_date" required readonly />
+                            </div>
+                        </div>
+                    </div><br>
+                    <div class="row" ng-show="late_Fee_Appl" ng-hide="satisfyFlag">
+                        <div class="form-group">
+                            <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Late Fee Applicable Upto *</label>
+                            <div id="reportrange" id="overDueDatePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                                <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                                <input type="text" id="over_due_date" name="over_due_date" style="border: none" ng-model="over_due_date" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <br><br>
+                    <div class="row">
+                        <table class="table table-striped table-bordered table-hover datatables" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>Sl No</th>
+                                    <th>Fee Type </th>
+                                    <th>Amount ( &#8377; )</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tr ng-repeat="feeslist in feesList">
+                                <td>{{$index + 1}}</td>
+                                <td>
+                                    <select id="fee_req" name="remarks" class="form-control" ng-model="feeslist.fee_type" ng-change="feeTypeChanged($index)" style="margin-top:1px" ng-disabled="feeslist.disabled">
+                                        <option value="">Select Fee type</option>
+                                        <option ng-selected="Fee_type.fee == feeslist.fee_type" ng-repeat="Fee_type in all_Fee_types" value="{{Fee_type.fee}}">{{Fee_type.fee_desc}}</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="number" ng-change="TotFeeCalculate()" ng-model="feeslist.fees">
+                                </td>
+                                <td>
+                                    <div ng-hide="feeslist.disabled">
+                                        <button type="button" ng-click="removeTemp($index)" class="btn btn-danger" style="margin-top: 0px">
+                                            <i class="fa fa-trash-o"> </i>
+                                        </button>
+                                    </div>
+                                    <div ng-show="$last">
+                                        <button type="submit" ng-click="add_new_fee_type()" class="btn btn-success">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table><br>
+                    </div>
+                    <div>
+                        <div class="col-sm-offset-6 col-md-offset-6 col-lg-offset-6 col-sm-6 col-md-6 col-lg-6 "><span class="pull-right"><strong>Total</strong> : &#8377; <span ng-bind-html="feeData.totalForAmt"></span></span>
+                        </div>
+                    </div><br><br>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="pendFeeLoading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="pendFeeErrorBox" class="fa hidden"></p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-8 col-sm-6 col-md-4 col-lg-3 col-xs-offset-4 col-sm-offset-6 col-md-offset-8 col-lg-offset-9">
+                            <button type="button" ng-click="modify_fee_details()" class="btn-success btn btn-secondary" ng-hide="satisfyFlag">MODFIY</button>
+                            <button type="button" ng-click="modify_fee_details()" class="btn-success btn btn-secondary" ng-disabled="paymentCalimed" ng-show="satisfyFlag">Satisfy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

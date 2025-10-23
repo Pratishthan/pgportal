@@ -1,0 +1,17 @@
+[
+    "MERCHANT_ID",
+    "MERCHANT_NAME",
+    "FUND_SOURCE",
+    "VERSION",
+    "SRL_NUMBER",
+    "START_DATE",
+    "END_DATE",
+    "RANGE_START_VALUE",
+    "RANGE_END_VALUES",
+    "CALCULATION_TYPE",
+    "PERCENTAGE_VALUE",
+    "FIX_VALUE",
+    "TYPE_OF_CHARGE",
+    "PRODUCT",
+    "EVENT"
+  ]

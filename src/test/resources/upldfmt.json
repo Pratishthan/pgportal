@@ -1,0 +1,88 @@
+{
+  "file_format": {
+    "headers": [
+      "Merchant Id",
+      "Merchant name",
+      "Fund source",
+      "Fund source name",
+      "Version",
+      "Srl Number",
+      "Start Date",
+      "End Date",
+      "Range Start Value",
+      "Range End Values",
+      "Calculation Type",
+      "Percentage Value",
+      "Fix Value",
+      "Type of Charge",
+      "product",
+      "event"
+    ]
+  },
+  "fields": {
+    "merch_id": {
+      "field": "Merchant Id",
+      "type": "string"
+    },
+    "merchant_name": {
+      "field": "Merchant name",
+      "type": "string"
+    },
+    "calc_src": {
+      "field": "Fund source",
+      "type": "string"
+    },
+    "fund_source_name": {
+      "field": "Fund source name",
+      "type": "string"
+    },
+    "version": {
+      "field": "Version",
+      "type": "string"
+    },
+    "srl_num": {
+      "field": "Srl Number",
+      "type": "string"
+    },
+    "start_date": {
+      "field": "Start Date",
+      "type": "string"
+    },
+    "end_date": {
+      "field": "End Date",
+      "type": "string"
+    },
+    "range_start_value": {
+      "field": "Range Start Value",
+      "type": "amount"
+    },
+    "range_end_value": {
+      "field": "Range End Values",
+      "type": "amount"
+    },
+    "calculation_type": {
+      "field": "Calculation Type",
+      "type": "string"
+    },
+    "percentage_value": {
+      "field": "Percentage Value",
+      "type": "amount"
+    },
+    "fix_value": {
+      "field": "Fix Value",
+      "type": "amount"
+    },
+    "type_of_charge": {
+      "field": "Type of Charge",
+      "type": "string"
+    },
+    "product": {
+      "field": "product",
+      "type": "string"
+    },
+    "event": {
+      "field": "event",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<div class="page-heading">
+   <h1 class="col-sm-6">Process Multiple Payments</h1>
+</div>
+<div class="container-fluid" ng-controller="ProcessBulkPayment" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+				</div>
+				<div class="panel-body">
+					<form role="form" name="payForm" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+						<div class="form-group">
+							<label class="col-sm-4 control-label pull-left">Amount Lower Limit*</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-inr"></i>
+									</span>
+									<input type="tel" name="userCreditsLL" ng-model="proc_credits.userCreditsLL" ng-pattern="/^\d{1,8}(\.$|\.\d{1,2}$|$)$/" class="form-control" placeholder="Credit Lower Limit" required>
+									<span id="searchclear" class="fa fa-times" ng-click="clear('userCreditsLL')"></span>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-4 control-label pull-left">Amount Upper Limit*</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-inr"></i>
+									</span>
+									<input type="tel" name="userCreditsUL" ng-model="proc_credits.userCreditsUL" ng-pattern="/^\d{1,8}(\.$|\.\d{1,2}$|$)$/" class="form-control" placeholder="Credit Upper Limit" required>
+									<span id="searchclear" class="fa fa-times" ng-click="clear('userCreditsUL')"></span>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-4 control-label">Mobile Number</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">							
+									<span class="input-group-addon">
+										<i class="fa  fa-phone"></i>
+									</span>
+									<input type="tel" ng-model="proc_credits.developerId" ng-pattern="/^\d{10}$/" name="mobNum" class="form-control" placeholder="Customer Mobile">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('mobNum')"></span>
+								</div>
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.mobNum.$invalid && payForm.mobNum.$dirty" class="help-block">Invalid mobile number</p>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-4 control-label"></label>
+							<div class="col-sm-8 col-md-6 has-success" style="text-align:center;margin:1em">
+								<div  ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+								<p style="font-size:1.2em;font-weight:500" class="pull-left">
+									<span  ng-class="{'error-found' : errorFound, 'fa fa-success': !errorFound}"><span ng-class="{'fa fa-warning' : errorFound, 'fa fa-success': !errorFound}" id="errorBoxIcon" ></span></span>
+									<span  class="hidden " id="errorBox"></span>
+								</p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8 col-sm-offset-4">
+									<div class="col-sm-3"><input type="button" value="Clear" class="btn" ng-click="reloadCtrlr()"></div>
+									<div class="col-sm-6">
+										<input type="submit" value="Submit" class="btn-success btn pull-right" ng-disabled="payForm.$invalid"/>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> <!-- container-fluid -->

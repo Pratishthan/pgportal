@@ -1,0 +1,161 @@
+<div class="page-heading row">
+    <h1 class="col-xs-12 col-sm-12 col-md-6 col-lg-6 ">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="createLoanReqCtrl" ng-init="init()">
+    <div class="row" ng-show="inv_requested">
+        <div class="col-sm-12">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-heading">
+                    <div class="panel-ctrls">
+                        <div style="height:3em">
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                                <div class="img-green-tick center"></div>
+                                <div class="center"><h2>Submitted</h2></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12 center"><h4>Application is submitted Successfully</h4></div>
+                        </div>
+                        <br />
+                        <div class="row center">
+                        	<div class="col-xs-10 col-xs-offset-1 col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
+	                            <table cellpadding="0" cellspacing="0" border="0" class="table table-bordered" >
+	                                <thead class="thead">
+	                                    <tr>
+	                                        <th class="center">Ref Id</th>
+	                                        <th class="center">Loan Amount (&#8377)</th>
+	                                    </tr>
+	                                </thead>
+	                                <tbody class="tbody" id="bdetails">
+	                                    <td class="center">{{loanRespData.loan_appl_no}}</td>
+	                                    <td ng-bind-html="loanRespData.amount_for"></td>
+	
+	                                </tbody>
+	                            </table>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+                                    <a href="#/index"><input type="button" value="Home" class="btn-success btn" /></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-hide="inv_requested">
+        <div class="col-sm-12">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-heading">
+                    <div class="panel-ctrls">
+                        <div style="height:3em">
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <fieldset ng-disabled="isSaving">
+                        <form role="form" ng-model="createInvForm" id="createInvForm" name="createInvForm" class="form-horizontal" ng-submit="submit(createInvForm.$valid)" novalidate>
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">Name *</label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="text" name="name" class="form-control" placeholder="Name" ng-model="loanReqData.name" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+                                <div class="hidden-md hidden-lg">
+                                    <div class="col-xs-12 col-sm-12"><br></div>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">Mobile No *</label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="tel" name="mobile_num" class="form-control" placeholder="Mobile No" ng-model="loanReqData.mobile_num" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">Email ID </label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="tel" name="email_id" class="form-control" placeholder="Email Id" ng-model="loanReqData.email_id" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+                                <div class="hidden-md hidden-lg">
+                                    <div class="col-xs-12 col-sm-12"><br></div>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">Annual Turnover *</label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="tel" name="annual_turnover" class="form-control" placeholder="Annual Turnover" ng-model="loanReqData.annual_turnover" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">GSTIN *</label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="text" name="gstin" class="form-control" placeholder="GSTIN" ng-model="loanReqData.gstin" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+                                <div class="hidden-md hidden-lg">
+                                    <div class="col-xs-12 col-sm-12"><br></div>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">PAN *</label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="text" name="pan" class="form-control" placeholder="PAN" ng-model="loanReqData.pan" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">Loan Amount *</label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="tel" name="loan_amount" class="form-control" placeholder="Loan Amount" ng-model="loanReqData.amount" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+                                <div class="hidden-md hidden-lg">
+                                    <div class="col-xs-12 col-sm-12"><br></div>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                    <label class="col-xs-12 col-sm-12 col-md-4 col-lg-4">Tenure (1-60) *</label>
+                                    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+                                        <input type="tel" name="tenure" class="form-control" placeholder="Tenure" ng-model="loanReqData.tenure" ng-disabled="disabled_data">
+                                    </div>
+                                </div>
+                            </div>
+							<div class="row">
+	                            <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+	                                <div ng-show="loading">
+	                                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+	                                </div>
+	                                <p id="errorBox" class="hidden"></p>
+	                            </div>
+                            </div>
+                            <div class="form-group">
+					        	<div class="row">
+					                <div class="center">
+					            		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+					                		<input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="reloadCtrlr()" ng-disabled="loading"/>
+											
+					                		<input type="submit" id="submit" value="Create" ng-disabled="loading" class="btn-success btn primary-button" ng-click="sendReq()"/>
+					            		</div>
+					        		</div>
+					            </div>
+							</div>   
+                        </form>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

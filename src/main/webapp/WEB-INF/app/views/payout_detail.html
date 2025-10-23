@@ -1,0 +1,101 @@
+<div class="page-heading">
+	<h1 class="col-sm-6">Manual TDR Calculation</h1>
+</div>
+<div class="container-fluid" ng-controller="payoutDetailsController"
+	ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+				<span>Download unprocessed payout detail</span>
+					<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+				</div>
+				<div class="panel-body">
+				<form action="{{ projectName + '/download/payoutDetail' }}" method="post" target="payout_iframe" id="payout_download_form" class="form-horizontal">
+						<div class="form-group">
+							<label class="col-sm-4 control-label pull-left">Date range</label>
+							<div id="reportrange" class="pull-left">
+								<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+							    <span id="date_range"  ng-model="date_range"></span> <b class="caret"></b>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-4 control-label pull-left">Merchant Name/ID</label>
+							<div class="col-sm-8 col-md-4">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-user"></i>
+									</span>
+									<input type="text" id="auto" class="form-control" placeholder="enter merchant name/id" ng-keyup="SearchMerchant()" >
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-4 control-label pull-left">Include TDR calculated ?</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<input type="checkbox" name="mdr_calculated">
+								</div>
+							</div>
+						</div>
+						<input type="hidden" name="MerchantId"    value="{{Merchant_Id}}">
+						<input type="hidden" name="from_date"    value="{{submit_from_date}}">
+						<input type="hidden" name="to_date"      value="{{submit_to_date}}">
+						<input type="hidden" name="instn_id"     value="{{instnid_form}}">
+						<input type="hidden" name="user_id"      value="{{userid_form}}">
+						<input type="hidden" name="fmt_user_id"  value="{{fmtuserid_form}}">
+						<input type="hidden" name="device_id"    value="{{deviceid_form}}">
+						<input type="hidden" name="device_type"  value="{{devicetype_form}}">
+						<input type="hidden" name="token"        value="{{token_form}}">
+						
+					 <button type="button" ng-click="formSubmission_download()" class="btn btn-success">
+					 <i class="fa fa-download">Download</i></button>
+				 </form>
+				</div>
+				<iframe name="payout_iframe" id="payout_iframe" style="display:none">
+				</iframe>
+			</div>
+		</div>
+	</div>
+	
+<!-- 	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+				<span>Upload the processed file</span>
+					<div class="panel-ctrls" data-actions-container=""
+						data-action-collapse='{"target": ".panel-body"}'></div>
+				</div>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body">
+					<form name="bulkUpload" class="form-horizontal row-border"
+						novalidate>
+						<div class="col-sm-offset-3 form-group">
+							<span>Please Select CSV File</span> <label
+								class="btn btn-primary" for="my-file-selector"> <input
+								id="my-file-selector" type="file" style="display: none;"
+								onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+								Browse File
+							</label> <span class='label label-info' id="upload-file-info"></span> 
+							<div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+								<div ng-show="loading">
+									<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+								</div>
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8">
+									<input type="button" value="Reset"  ng-click="reset()"  class="btn-default btn pull-left" /> 
+									<input type="submit"value="Submit" ng-click="uploadFile()" class="btn-success btn pull-right" ng-disabled="submitDisabled" />
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div> -->
+
+</div>

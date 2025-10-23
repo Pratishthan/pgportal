@@ -1,0 +1,187 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="invReviewPymtController" ng-init="init()">
+	<div class="modal fade" id="alertBox" role="dialog">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content">
+				<div class="modal-body">
+					<p>{{alertBoxError}}</p>
+				</div>
+				<div class="modal-footer" style="padding: 6px">
+					<button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="verficationBox" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button align="right" type="button" class="btn btn-danger pull-right" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">X</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">{{modalPymtInstrData.action}} Payment
+                    </h4>
+                </div>
+                <div class="modal-body">
+					<form role="form" ng-model="reviewInvModalForm" id="reviewInvModalForm" name="reviewInvModalForm" class="form-horizontal" ng-submit="submit(reviewInvModalForm.$valid)" novalidate>
+                    <div ng-show="modalPymtInstrData.dtlsBlk">
+						<div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Payment Mode *</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" maxlength="25" name="pymtMode" placeholder="" ng-model="modalPymtInstrData.pymtMode" value="" disabled>
+                                </div>
+                            </div>
+                        </div>
+						<div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Received Amount *</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" maxlength="25" name="new_instr_amt" placeholder="Approved Amount" ng-model="modalPymtInstrData.fmt_instrAmt" value="" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Verified Amount *</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" maxlength="25" name="new_instr_amt" placeholder="Approved Amount" ng-model="modalPymtInstrData.verifiedInstrAmt" value="" ng-maxlength="21" ng-pattern="/^[0-9.]+$/">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+					
+					<div ng-show="modalPymtInstrData.remarksBlk">
+                        <div class="form-group row">
+                            <label class="col-sm-4 col-md-6 col-lg-6 control-label center">Verification Remarks</label>
+                            <div class="col-sm-8 col-md-6  col-lg-6">
+                                <div class="input-group">
+                                    <input class="form-control" type="text" maxlength="100" name="remarks" placeholder="Remarks" ng-model="modalPymtInstrData.verificationRemarks" value="">
+                                </div>
+                            </div>
+                        </div>
+					</div>
+					</form>
+                </div>
+				<div class="modal-footer">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="modalPymtInstrData.pymtInstrLoading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="pymtInstrErrorBox" class="fa hidden"></p>
+                        </div>
+                    </div>
+					<div class="row">
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+                            <button type="button" id="submitPymtInstr" ng-click="reviewPymtStr()" 
+								ng-disabled="modalPymtInstrData.disableSubmitBtn" 
+								class="btn-success btn btn-secondary">Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+    <div class="row">
+		<fieldset>
+			<form role="form" ng-model="reviewInvForm" id="reviewInvForm" name="reviewInvForm" class="form-horizontal" ng-submit="submit(reviewInvForm.$valid)" novalidate>
+				<div class="form-group">
+					<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+						<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4 custom-label">Buyer Name</label>
+						<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+							<input class="form-control" type="search" value="party_id" id="party_id"  ng-model="party_id" placeholder="Buyer Name" ng-disabled="party_disable_flag" >
+						</div>
+					</div>
+					
+					<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+						<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4 custom-label">Date Range</label>
+						<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+							<div id="reportrange" style="background: #fff;margin-top: 5px; display : inline-block; cursor: pointer;border: 1px solid #ccc;">
+							<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+							<span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+							</div>
+						</div>
+					</div>						  
+				</div>
+				
+				<div class="form-group">
+					<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+						<label class="col-xs-6 col-sm-6 col-md-4 col-lg-4 custom-label">Agent Name</label>
+						<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+							<input class="form-control" type="search" value="" id="agent_id" ng-model="agent_id" placeholder="Agent Name" ng-disabled="agent_disable_flag">
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+					<div ng-show="loading">
+						<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+					</div>
+					<p id="errorBox" class="hidden"></p>
+				</div>
+				
+				<div class="form-group">
+		        	<div class="row">
+		                <div class="center">
+		            		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+		                		<input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="clearForm()" ng-disabled="loading" />
+								
+		                		<input type="submit" id="submit" value="Search" ng-disabled="loading" class="btn-success btn primary-button" ng-click="searchPymtInstr()" />
+		            		</div>
+		        		</div>
+		            </div>
+				</div>
+			</form>
+		</fieldset>	
+	</div>
+	<br>
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+			<div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+				<div class="panel-body panel-no-padding angular-dataTB">
+					<table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+						<thead>
+							<tr>
+								<th>Sl. No</th>
+								<th>Instruction Date</th>
+								<th>Instruction Amount (&#8377)</th>
+								<th>Payment Mode</th>
+								<th ng-hide="hideBuyerNameDataColumn">Buyer Name</th>
+								<th ng-hide="hideAgentNameDataColumn">Agent Name</th>
+								<th>Remarks</th>
+								<th ng-hide="view_scr" data-priority="1">Approve</th>
+								<th ng-hide="view_scr" data-priority="2">Reject</th>
+								<th class="hidden">Instruction ID</th>
+							</tr>
+						</thead>
+						<tr ng-repeat="form_elements in pymt_instr_list" id="{{form_elements.instr_id}}">
+							<td>{{ $index+1 }}</td>
+							<td>{{ form_elements.fmt_instr_date }}</td>
+							<td class="text-right"><span ng-bind-html="form_elements.fmt_instr_amt">0.00</span></td>
+							<td>{{ form_elements.fmt_pymt_mode }}</td>
+							<td ng-hide="hideBuyerNameDataColumn">{{ form_elements.buyer_name }}</td>
+							<td ng-hide="hideAgentNameDataColumn">{{ form_elements.agent_id }}</td>
+							<td>{{ form_elements.ext_instr_ref }}</td>
+							<td ng-hide="view_scr">
+								<span ng-show="form_elements.showApprove">
+									<a ng-click="showDialog($index,'Approve')">Approve <i class='fa fa-check text-success'></i></a>
+								</span>
+							</td>
+							<td ng-hide="view_scr">
+								<span ng-show="form_elements.showReject">
+									<a ng-click="showDialog($index,'Reject')">Reject <i class='fa fa-times-circle text-danger'></i></a>
+								</span>
+							</td>
+							 <td class="hidden">{{ form_elements.instr_id }} </td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

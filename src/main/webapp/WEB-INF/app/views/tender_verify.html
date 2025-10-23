@@ -1,0 +1,108 @@
+<div class="page-heading">
+    <h1 class="col-md-3">Verify Tender</h1>
+</div>
+<div class="container-fluid" ng-controller="TenderVerifyCtrl" ng-init="init()">
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-body">
+					<fieldset ng-disabled="isSaving">
+						<form role="form" ng-model="tender" name="tender" class="form-horizontal" ng-submit="submit(tender.$valid)" novalidate>
+							<div class="form-group">
+								<label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Please Select Tender</label>
+								<div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+								   <div class="input-group">
+									  <select  class="form-control" ng-model="selected_tender" style="width: 489px; height:40px;margin-top: 0px;background: white;color: black"  ng-change="SearchTender(selected_tender)">
+										 <option value="" disabled style="width: 489px; margin-top: 0px;background: white;color: black">Please Select Tender</option>
+										 <option  ng-repeat="tender in tender_list" value="{{tender.tender_id}}" style="width: 489px; margin-top: 0px;background: white;color: black">{{tender.tender_id}}</option>
+									  </select>
+								   </div>
+								</div>
+							</div>
+							<div ng-show="tender_selected">
+								<div class="form-group">
+									<label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Name</label>
+									<div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+									   <div class="input-group">
+									   
+										  <input type="text" ng-maxlength="256" ng-pattern="/^[a-zA-Z0-9]+$/" ng-model="tender.name" name="reference" class="form-control" placeholder="Enter Invoice Number" disabled  style="width: 489px">
+									   </div>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Description</label>
+									<div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+									   <div class="input-group">
+									   	
+										  <textarea rows="4" name="tender_description" ng-maxlength="256" ng-model="tender.description" ng-pattern="/^[a-zA-Z0-9 \s \. \, \! \- ]+$/" class="form-control" placeholder="Enter Tender Description" readonly   style="width: 489px" />
+									   </div>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Start Date</label>
+									<div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+									   <div class="input-group">
+										  <input type="text" ng-maxlength="256" ng-pattern="/^[a-zA-Z0-9]+$/" ng-model="tender.start_date" name="reference" class="form-control" placeholder="Enter Invoice Number" disabled  style="width: 489px" />
+									   </div>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender End Date</label>
+									<div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+									   <div class="input-group">
+										  
+										  <input type="text" ng-maxlength="256" ng-pattern="/^[a-zA-Z0-9]+$/" ng-model="tender.end_date" name="reference" class="form-control" placeholder="Enter Invoice Number" disabled style="width: 489px">
+									   </div>
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Tender Fees</label>
+									<div class="col-xs-12 col-sm-8 col-md-5 col-lg-5">
+										<table cellpadding="0" cellspacing="0" border="0"
+												class="table table-striped table-bordered datatables dt-responsive width100"
+												id="tabletoolsAll" >
+												<!-- -->
+											<thead class="thead">
+												<tr>
+													<th>Fee Name</th>
+													<th>Default Amount(&#8377)</th>
+													<th>Fee Type</th>
+												</tr>
+											</thead>
+											<tbody class="tbody" >
+												<tr ng-repeat="indiv_fee in tender.fees">
+													<td>{{indiv_fee.name}}</td>
+													<td align=right>{{changeCurrencyFormat(indiv_fee.amount)}}</td>
+													<td>{{getDescription(indiv_fee.type)}}</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+							<div ng-show="tender_selected">
+								<div class="form-group">
+									<div class="row">
+									   <div class="col-xs-7 col-sm-7 col-md-7 col-lg-7 center">
+										  <input type="button" value="Verify" class="btn btn-success pull-right" ng-click="verify_template(tender)"/>
+									   </div>
+									 </div>
+								 </div>
+							</div>
+							<div class="form-group">
+								<div class="col-sm-12" style="text-align:center;margin:1em;">
+									<div  ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+									<p class="col-sm-offset-4 col-sm-8 col-md-6" id="errorBox1"></p>
+									<div class="col-sm-offset-4 col-sm-8 col-md-6">
+										<div  ng-show="loading1"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+									</div>
+								</div>
+							</div>
+						</form>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+

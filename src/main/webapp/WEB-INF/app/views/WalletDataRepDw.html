@@ -1,0 +1,122 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="WalletDataRepCtrl" ng-init="init()">
+    <div ng-hide="inact_scr || acct_bal_scr">
+        <div class="row">
+            <span class="title_weight">Download The Subsidy Utilization report for a date range</span>
+        </div>
+        <br>
+        <div class="row">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-xs-5 col-sm-4 col-md-2 col-lg-2 title_weight">Date Range*</div>
+                    <div id="reportrange" class="col-xs-7 col-sm-6 col-md-3 col-lg-3">
+                        <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span id="date_range" ng-model="date_range"></span><b class="caret"></b>
+                    </div>
+                </div>
+                <!--<div class="col-xs-3 col-sm-3 col-md-2 col-lg-1" >
+                        <input type="submit" id="submit" value="Submit" class="btn-success btn center merch_payout" ng-click="fetchUsers('D')" />
+                    </div>-->
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-6 col-md-2 col-lg-2 title_weight">Enter Farmer Reg. No.</div>
+                <div>
+                    <input class="col-xs-6 col-sm-6 col-md-3 col-lg-3" type="text" style="padding-top: 4px;padding-bottom: 4px;" id="farmer_id" placeholder="Enter farmer Reg. No.">
+                </div>
+                <div class="col-xs-10 col-sm-6 col-md-4 col-lg-2 center">
+                    <input type="submit" id="submit" value="Download" class="btn-success btn pull-right" ng-click="fetchStatment()" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br>
+    <form action="{{ projectName + '/wallet/tran/list?format=csv' }}" method="post" target="payout_iframe" id="tranDownload" class="form-horizontal">
+        <input type="hidden" name="entity_id" value="{{entity_id}}">
+        <input type="hidden" name="req_user_id" value="{{farmer_id}}">
+        <input type="hidden" name="evt_id_list" value="PMT,PMTR">
+        <input type="hidden" name="from_date" value="{{from_date}}">
+        <input type="hidden" name="end_date" value="{{end_date}}">
+    </form>
+    <div ng-hide="inact_scr || act_scr || acct_bal_scr">
+        <br>
+        <hr> 
+        <br>
+    </div>
+    <div class="row" ng-hide="act_scr || acct_bal_scr">
+        <form action="{{ projectName + '/inactive/wallet/list?format=csv' }}" method="post" target="payout_iframe" id="dataDownload" class="form-horizontal">
+            <input type="hidden" name="merchant_id" value="{{entity_id}}">
+            <span class="title_weight ">Download Non Transacting farmers<input type="submit" id="submit" value="Download" class="btn-success btn " /></span>
+        </form>
+    </div>
+    <div class="row" ng-hide="inact_scr || act_scr">
+		<div class="form-group row center hidden">
+            <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  title_weight text-right">Merchant ID
+				*</label>
+            <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Merchant ID" ng-model="entity_id" disabled style="margin-top:0px"> 
+                </div>
+            </div>
+            <div class="col-xs-4 col-sm-4 col-md-2 col-lg-2 center" style="margin-left: 30px;" ng-hide="inact_scr || act_scr || acct_bal_scr">
+                <input type="submit" id="submit" value="Submit" class="btn-success btn pull-right" ng-click="fetchStatus()" />
+            </div>
+         </div>
+        </br>
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class="hidden"></p>
+            </div>
+        </div>
+        </hr>
+		<div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Report generated time : </label>
+             <label class="col-sm-6 col-md-8 col-lg-6 title_weight text-left"   ng-bind="sub_status.date_time_of_status"></label>
+         </div>
+		 <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Merchant : </label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind="sub_status.merchant_id"></label>
+         </div>
+		<div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Account Number :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.account_num"></label>
+         </div>
+         <!-- <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Unallocated Subsidy (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.unallocated_subsidy_for"></label>
+         </div>
+         <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Unutilized Subsidy Balance (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"  ng-bind-html="sub_status.unutilized_subsidy_for"></label>
+         </div>  
+         <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Pending Merchant Payout For Today (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.pending_merchant_payout_for"></label>
+         </div>
+         <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Pending Merchant Payout For Future (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.pending_merchant_payout_for_fu_for"></label>
+         </div>
+         </hr>
+         <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Total (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.total_amt_for"></label> 
+         </div>  -->
+          <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Total Balance Added Till Now (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.wallet_tot_bal_for"></label>
+         </div>
+         <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Total Paid Out  (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.total_paid_out_for"></label>
+         </div>
+         <div class="form-group row center">
+             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Remaining Balance (&#8377) :</label>
+             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind-html="sub_status.diff_for"></label>
+         </div>
+         
+    </div>
+</div>

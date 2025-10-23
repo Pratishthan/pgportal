@@ -1,0 +1,100 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">Create multiple fee requests</h1>
+</div>
+<div class="container-fluid" ng-controller="schoolbulkFeeReqController" ng-init="init()">
+    <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+        <div class="panel-body">
+            <form action="{{ projectName + '/download/school_fees_list' }}" method="post" target="payout_iframe" id="school_bulk_feesDW" class="form-horizontal">
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Standard */Section </label>
+                        <div class="col-xs-4 col-sm-4 col-md-3 col-lg-3" >
+                            <select id="School_Standard" name="School_Standard" class="form-control"  ng-model="School_Standard"  required>
+					               <option value="">Standard</option>
+					               <option ng-repeat="std in all_standards" value="{{std.std}}">{{std.std_desc}}</option>
+					          </select>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-3 col-lg-3">
+                            <select id="School_Section" name="School_Section" class="form-control" ng-model="School_Section">
+								<option value="">Section</option>
+								<option ng-repeat="section in all_sections" value="{{section.sect}}">{{section.sect_desc}}</option>
+					        </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Fee Type *</label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <select id="fee_req"  class="form-control" ng-model="fee_req" ng-change="feeTypeChanged()">
+								<option value="">Select Fee type</option>
+								<option ng-repeat="Fee_type in all_Fee_types" value="{{Fee_type.fee}}">{{Fee_type.fee_desc}}</option>
+					        </select>
+                        </div>
+                    </div>
+					<div class="row">
+						<div class="angular-dataTB col-xs-offset-1 col-sm-offset-2 col-md-offset-3 col-lg-offset-4 col-xs-8 col-sm-8 col-md-6 col-lg-6 ">
+							<table datatable="ng" dt-options="dtOptions"
+								dt-column-defs="dtColumnDefs"
+								class="table table-striped table-bordered table-hover datatables" width="100%">
+								<thead>
+									<tr>
+										<th>Serial No</th>
+										<th>Fee Type</th>
+										<th>Amount</th>
+									</tr>
+								</thead>
+								<tr ng-repeat="temp_fee in temp_fees">
+									<td>{{ $index+1 }}</td>
+									<td>{{ temp_fee.fee_desc }}</td>
+									<td><input type="number" ng-model="temp_fee.fee_amt" ></td>
+								</tr>
+							</table>
+						</div>
+					</div><br><br>
+                    <div class="form-group">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Expiry Date *</label>
+                        <div id="reportrange"  id="datePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                            <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                            <input type="text" id="due_date" name="due_date" style="border: none" ng-model="due_date" required readonly/>
+                        </div>
+                    </div>
+                    <div class="form-group" ng-show="late_Fee_Appl">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Late Fee Applicable Upto *</label>
+                        <div id="reportrange"  id="overDueDatePickerSpan" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                            <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                            <input type="text" id="over_due_date" name="over_due_date" style="border: none" ng-model="over_due_date" readonly/>
+                        </div>
+                    </div>
+                    <div class="form-group hidden">
+                        <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label"></label>
+                        <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                            <div class="input-group">
+                                <strong>Note: Only fees and expiry date can be modified in the downloaded file . </strong>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="errorBox" class=""></p>
+                    </div>
+                <input type="hidden" name="device_id"   value="{{deviceid_form}}">
+                <input type="hidden" name="device_type" value="{{devicetype_form}}">
+				<input type="hidden" name="fee_list_json" value="{{fee_json}}">
+                <div class="panel-footer">
+                    <div class="row">
+                        <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                            <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+						</div>
+						<div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                            <!-- <input type="button" value="Download Fee" class="btn-success btn "  ng-click="GenerateFeeRecords()" /> -->
+						</div>
+						<div class="col-xs-4 col-sm-4 col-md-4 col-lg-4  center">
+                            <input type="button" value="Generate Fee" class="btn-success btn" ng-disabled="feeRaised" ng-click="GenerateFeeRecords()" />
+                        </div>
+                    </div>
+                </div>
+				<input type="submit" id="dwnld" class="hidden">
+            </form>
+        </div>
+    </div>
+</div>

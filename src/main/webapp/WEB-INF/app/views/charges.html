@@ -1,0 +1,845 @@
+<div  ng-controller="ChargesController" ng-init="init()">
+    <div class="flyover ng-scope" ng-hide="hideLoaderInfo">
+        <div class="mask"></div>
+        <div class="alert alert-info" style="visibility: visible">
+            <strong class="ng-binding">{{loader_info}}</strong>
+        </div>
+    </div>
+    <div class="page-heading row" style="margin-bottom:12px;padding-top:8px;padding-bottom:0px">
+        <div class="pull-left col-xs-6 col-sm-6 col-md-6 col-lg-6" ><h4><a ng-href="{{hist}}" ng-show="hist_aval"> <i class="fa fa-arrow-circle-left fa-pull-left" style="margin-top: 4px" aria-hidden="true"></i></a>Charges Setup</h4></div>
+        <div class="pull-right  col-xs-6 col-sm-6 col-md-6 col-lg-6  text-right" >
+            <button ng-show="showSaveButton" class="btn pointer" ng-click="showAllCharges()" style="background: currentColor"><i class="fa fa-eye" style="color: cornSilk"> VIEW</i></button>
+            <button ng-show="showSaveButton" class="btn pointer" ng-click="saveFormWrapper()" ng-disabled="binary_semaphore" style="background: currentColor" tooltip="Save Form(Maker)"><i class="fa fa-save" style="color: cornSilk"> SAVE</i></button>
+            <button ng-show="showVerifyButton" class="btn pointer" ng-click="verifyCharges()" style="background: currentColor" tooltip="Save Form(Maker)"><i class="fa fa-save" style="color: cornSilk"> VERIFY</i></button>
+        </div>
+    </div>
+    <div id="merchanCreatedModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p id="success_data"></p>
+                </div>
+                <div class="modal-footer">
+                    <a id="download_success_data" class="hidden" download=""></a>
+                   <button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-click="hideMerchantCreateModal()" ng-hide = "errorsinmerchant">Save Logs</button>
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-show = "errorsinmerchant">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="alertBox" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>{{errorMsg}}</p>
+                </div>
+                <div class="modal-footer" style="padding: 6px">
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-click="saveForm()" ng-disabled="binary_semaphore">YES</button>
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">NO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="noChargesSetup" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>{{errorMsgNoCharges}}</p>
+                </div>
+                <div class="modal-footer" style="padding: 6px">
+                    <button type="button" class="btn-primary btn btn-default pull-right" data-dismiss="modal" ng-click="goToOnbDash()">GO BACK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="useExistingCharges" role="dialog" tabindex='-1'>
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>{{errorMsg}}</p>
+                </div>
+                <div class="modal-footer" style="padding: 6px">
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-click="submitUseExisting()">YES</button>
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">NO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="alertBox2" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>{{alertBoxError}}</p>
+                </div>
+                <div class="modal-footer" style="padding: 6px">
+                    <button type="button" class="btn-primary btn btn-default" ng-click="navigateToInProgress()" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="alertBox3" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>{{alertBoxError}}</p>
+                </div>
+                <div class="modal-footer" style="padding: 6px">
+                    <button type="button" class="btn-primary btn btn-default" ng-click="goToVerifyList()" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="alertBox1" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>{{alertBoxError}}</p>
+                </div>
+                <div class="modal-footer" style="padding: 6px">
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="chargesSetupValidation" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-md">
+            <div class="modal-content" style="overflow:scroll;width: 125%;">
+                <div class="modal-body" style="height: 35em;">
+                    <legend class="text-danger">ERRORS [please fix] </legend>
+                    <pre style="height: 50%">{{chargesSetupErr}}</pre>
+                    <legend class="text-warning">Warning</legend>
+                    <pre style="height: 40%">{{chargesSetupWarn}}</pre>
+                    <button type="button" class="btn-primary btn btn-default pull-right" data-dismiss="modal">CLOSE</button>
+                    <button type="button" class="btn-primary btn btn-default pull-left" ng-show="err_warn.err_cnt <= 1 && err_warn.warn_cnt > 1 && showSaveButton" data-dismiss="modal" ng-click="saveFormWithWarning()">SAVE ANYWAY</button>
+                    <button type="button" class="btn-primary btn btn-default pull-left" ng-show="err_warn.err_cnt <= 1 && err_warn.warn_cnt > 1 && (!showSaveButton)" data-dismiss="modal" ng-click="submitVerifiedCharges()">VERIFY ANYWAY</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="chargesCheckBox" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-md">
+          <div class="modal-header" style="width:26em;">
+           <h4 class="modal-title">
+               <div ng-if="tmpArray[0].label == 'CREDIT CARD DEFAULT'">
+                 <span id="myModalLabel1">CREDIT CARD OPTIONS</span>
+                 <button align=right type="button"
+                   class="btn btn-primary pull-right" data-dismiss="modal"
+                   aria-label="Close">
+                   <span aria-hidden="true">&times;</span>
+                 </button>
+               </div>
+                <div ng-if="tmpArray[0].label == 'DEBIT CARD DEFAULT'">
+                 <span id="myModalLabel1">DEBIT CARD OPTIONS</span>
+                 <button align=right type="button"
+                   class="btn btn-primary pull-right" data-dismiss="modal"
+                   aria-label="Close">
+                   <span aria-hidden="true">&times;</span>
+                 </button>
+                </div>
+                 <div ng-if="tmpArray[0].label == 'NET BANKING'">
+                   <span id="myModalLabel1">NET BANKING OPTIONS</span>
+                   <button align=right type="button"
+                     class="btn btn-primary pull-right" data-dismiss="modal"
+                     aria-label="Close">
+                     <span aria-hidden="true">&times;</span>
+                   </button>
+                </div>
+                <div ng-if="tmpArray[0].label == 'SI CREDIT CARD DEFAULT'">
+                  <span id="myModalLabel1">SI CC OPTIONS</span>
+                  <button align=right type="button"
+                    class="btn btn-primary pull-right" data-dismiss="modal"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+               </div>
+               <div ng-if="tmpArray[0].label == 'SI DEBIT CARD DEFAULT'">
+                 <span id="myModalLabel1">SI DC OPTIONS</span>
+                 <button align=right type="button"
+                   class="btn btn-primary pull-right" data-dismiss="modal"
+                   aria-label="Close">
+                   <span aria-hidden="true">&times;</span>
+                 </button>
+              </div>
+           </h4>
+         </div>
+            <div class="modal-content" style="width:26em;">
+                <div class="modal-body" style="height: 30em;">
+                 <span id="S-all" ng-click="selectAllFunction(tmpArray)"><strong>Select All</strong> <i class="fa fa-2x fa-check" aria-hidden="true"></i></span> &nbsp &nbsp &nbsp &nbsp &nbsp
+                 <span id="D-all" ng-click="deSelectAllFunction(tmpArray)"><strong>Remove All</strong> <i class="fa fa-2x fa-window-close" aria-hidden="true"></i></span>
+                 <br><br>
+                 <div data-field-span="1" ng-repeat="xx in tmpArray " ng-hide="source.value == 'AA'">
+                                        <label class="control control--checkbox pull-left">
+                                            <input ng-class="{submitted:head_offc_form.submitted}" type="checkbox" ng-model="xx.selected" ng-change="reGenPmtTypesSupp()" ng-disabled="xx.value == 'AA'"/>
+                                            <div class="control__indicator"></div>
+                                        </label>
+                        <label style="margin-top:6px">  {{xx.label}} </label>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="delAlertBox" role="dialog"  tabindex='-1'>
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>You are about to delete this row.<br>Are you sure?</p>
+                    <br>
+                    <div class="head">
+                        <label class="control control--checkbox pull-left">
+                            <input type="checkbox" ng-model="dontshowagain" />
+                            <div class="control__indicator" style="top: 3px"></div>
+                        </label>
+                        <span style="font-size: 10px;letter-spacing: 1px;"> Don't ask again</span>
+                    </div>
+                </div>
+                <div class="modal-footer" style="padding: 6px">
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-click="removeRowConfirmation()">YES</button>
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">NO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="codeLinkedToMulMerchants" role="dialog"  tabindex='-1'>
+  			<div class="modal-dialog modal-sm">
+  					<div class="modal-content">
+  							<div class="modal-body">
+  									<p>{{errorMsg}}</p>
+  							</div>
+  							<div class="modal-footer" style="padding: 6px">
+  									<button type="button" class="btn-primary btn btn-default" data-dismiss="modal" >CONTINUE</button>
+  									<button type="button" class="btn-primary btn btn-default" data-dismiss="modal" ng-click="goToOnbDash()" >DISMISS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="allCharges" role="dialog">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-body panel-no-padding angular-dataTB" style="padding: 0">
+                    <table class="" datatable="ng" dt-options="dtOptions_1" dt-column-defs="dtColumnDefs_1" class="row-border hover">
+                        <div style="text-align: center">
+                            <label style="padding: 5px; font-weight: 600; font-size: 16px"> {{current_parent}}-{{current_child}} Charges for Merchant  {{charges_for_merchant}}</label>
+                        </div>
+                        <thead>
+                            <tr>
+                                <th>Fund Source</th>
+                                <th>Range Start</th>
+                                <th>Range End</th>
+                                <th>Calculation Method</th>
+                                <th>Percentage</th>
+                                <th>Fixed Charge</th>
+                                <th>Min Amt.</th>
+                                <th>Max Amt.</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="data in all_table_data">
+                                <td data-th="Calc SRC">{{data.Selected.desc}}</td>
+                                <td data-th="Range start value">{{data.range_start_value}}</td>
+                                <td data-th="Range end value">{{data.range_end_value}}</td>
+                                <td data-th="Calc Type">{{data.calc_type}}</td>
+                                <td data-th="PCT Value">{{data.pct_value | number : 3}}</td>
+                                <td data-th="Fix Value">{{data.fix_value | number : 2}}</td>
+                                <td data-th="Min Amt.">{{data.min_amt | number : 2}}</td>
+                                <td data-th="Max Amt.">{{data.max_amt | number : 2}}</td>
+                                <td data-th="Start Date">{{data.start_date}}</td>
+                                <td data-th="End Date">{{data.end_date}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer" style="padding: 6px;background: white;">
+                    <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<div class="row" ng-hide="trdsetupnotallowed || showFundSources">
+
+	   <div  class="col-xs-8 panel panel-primary" style="visibility: visible;margin-left: 17%;">
+         <div class="panel-heading" >
+           <h4>Set up charges for : {{charges_for_merchant}}</h4>
+         </div>
+         <div class="panel-body center">
+           <div class="row col-xs-8 center">
+             <table border="1" style="margin-left: 25%;width: 361px;height: 300px;">
+                    <tr>
+                     <th class="center">Products</th>
+                     <th class="center">Events</th>
+                    </tr>
+                    <tr ng-repeat="x in charge_code_json" ng-if="x.event == x.parent">
+                     <td>{{ x.label }}</td>
+                     <td >
+                        <table ng-repeat="y in charge_code_json" ng-if="x.event == y.parent && y.event != y.parent " >
+                         <td>{{y.label}}</td>
+                         <td> <input type="checkbox" ng-model="y.selected" ng-change="ShowchargesEvents(y.event,y.selected,y.parent)"></td>
+                        </table>
+                     </td>
+                    </tr>
+             </table>
+           </div>
+          <button class="row btn btn-primary pull-right"   ng-click="gotoSetupChargesPage()">SETUP</button>
+        </div>
+		 </div>
+	  <!-- <div class="col-sm-3 charges-sel-border" ng-hide="true">
+		  <div class="iln lft clearfix crdChDv ccCrdChDv">
+			 <input type="radio" id="CC" value="UE" class="iln lft crdRad" ng-model="charges_data[current_parent][current_child].create_new" />
+			 <label for='CC' class='crdLbl'>USE EXISTING</label>
+			 <div class="check"></div>
+		  </div>
+		  <div class="form-group" ng-show="charges_data[current_parent][current_child].create_new == 'UE'">
+			 <div class="grid-form">
+				<fieldset style="margin-bottom: 15px">
+				   <div data-row-span="1">
+					  <div data-field-span="1">
+						 <label>Apply convenience fee?</label>
+						 <div class="head">
+							<label class="control control--checkbox pull-left" style="height: 2em;">
+							   <input type="checkbox" ng-model="charges_data[current_parent][current_child].apply_conv_fee" ng-disabled="convenience_fee_available" />
+							   <div class="control__indicator" style="top: 2px"></div>
+							</label>
+						 </div>
+					  </div>
+				   </div>
+				   <div data-row-span="1">
+					  <div data-field-span="1" ng-show="charges_data[current_parent][current_child].apply_conv_fee">
+						 <label>On reversal, conv. fee applied to</label>
+						 <select ng-model="charges_data[current_parent][current_child].conv_fee_policy.SelectedOption"  ng-disabled="convenience_fee_available"
+							ng-options="choice.Name for choice in charges_data[current_parent][current_child].conv_fee_policy.Options track by choice.ID"></select>
+					  </div>
+				   </div>
+				</fieldset>
+			 </div>
+			 <input type="text" class="form-control" id="existingCharges" ng-model="charges_data[current_parent][current_child].existingChargesModel" placeholder="MERCHANT ID/NAME" ng-keyup="existingCharges()"/>
+			 <button class="btn btn-primary pull-right" ng-click="useExisting()">SUBMIT</button>
+		  </div>
+	   </div>
+	   <div class="col-sm-3 charges-sel-border" ng-hide="true">
+		  <div class="iln lft clearfix crdChDv dcCrdChDv" style="opacity: 0.5">
+			 <input type="radio" id="DC" value="CE" class="iln lft crdRad" ng-model="charges_data[current_parent][current_child].create_new" />
+			 <label for='DC' class='crdLbl'>COPY AND MODIFY EXISTING</label>
+			 <div class="check"></div>
+		  </div>
+		  <div class="form-group" ng-show="charges_data[current_parent][current_child].create_new == 'CE'">
+			 <input type="text" class="form-control" placeholder="MERCHANT ID/NAME" />
+			 <button class="btn btn-primary pull-right">FETCH CHARGES</button>
+		  </div>
+    </div> -->
+	</div>
+
+
+    <div class="container-fluid" ng-hide="showCharges_div" >
+
+      <div class="panel panel-default" id="chargesHeading" ng-show="charge_tab" style="margin-bottom:10px">
+
+             <h3 style="margin-top: 0px;margin-bottom: 0px;">
+        			  <ul class="nav nav-tabs" id="chartist-tab" style="border-bottom: 0px" >
+        				  <li  ng-repeat="charge_code in charge_code_json" ng-if="charge_code.event == charge_code.parent && charge_code.selected == true " style="zoom: 0.70;">
+        						<a
+        						data-toggle="tab" ng-click="show_sub_tab(charge_code.event)" ><i
+        						class="fa fa-bar-chart-o visible-xs"></i><span
+        						class="hidden-xs">{{charge_code.event}} </span><i class="fa fa-check" ng-show="charge_code.checked" tooltip="Visited Now" style="color:#3ef53e"></i>
+        						</a>
+        					</li>
+        				</ul>
+             </h3>
+        			<h3 ng-show="charge_sub_tab" style="margin-top: 0px;margin-bottom: 0px;">
+        				  <ul class="nav nav-tabs" style="border-bottom: 0px" id="chartist-tab" ng-repeat="charge_code in charge_code_json" ng-if="charge_code.event == charge_code.parent ">
+        						<li  ng-click="" ng-repeat="charge_code_sub in charge_code_json" ng-if="charge_code.event == charge_code_sub.parent && charge_code_sub.parent != charge_code_sub.event && charge_code_sub.selected == true && charge_code.checked == true " style="zoom: 0.60;">
+        							<a data-target="#select_fund_sources"
+        							data-toggle="tab" ng-click="setupForEvent(charge_code.event,charge_code_sub.event)"><i
+        							class="fa fa-bar-chart-o visible-xs"></i><span
+        							class="hidden-xs">{{charge_code_sub.event}}</span>    <i class="fa fa-check" ng-show="charge_code_sub.checked" tooltip="Visited Now" style="color:#3ef53e"></i>
+        							</a>
+        						</li>
+        					</ul>
+        			</h3>
+       </div>
+
+			<div id="select_fund_sources" class="tab-pane" ng-show="setup_charge_for_event">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<div class="panel-ctrls button-icon-bg"
+							data-action-refresh='{"type": "circular"}'>
+						</div>
+						<h2> {{current_parent}}-{{current_child}} Charges Setup For Merchant {{charges_for_merchant}}</h2>
+					</div>
+					<div class="panel-body" ng-show="enter_data">
+						<div class="tab-content">
+							<div class="row container">
+					<!--ng-show="showFundSources"-->
+						<div class="row" id="fundSources" >
+							<div class="grid-form">
+							<!--	<fieldset style="margin-bottom: 15px" ng-hide="charges_data[current_parent][current_child].action == 'update' || !showFeeSetupDiv ">
+									<legend>Fee Setup</legend>
+									<div data-row-span="4">
+										<div data-field-span="1" style="padding-left:20px;">
+											<label>Apply convenience fee?</label>
+											<div class="head">
+												<label class="control control--checkbox pull-left" style="height: 2em;">
+													<input type="checkbox" ng-model="charges_data[current_parent][current_child].apply_conv_fee" ng-disabled="convenience_fee_available || charges_data[current_parent][current_child].action == 'update'" />
+													<div class="control__indicator" style="top: 2px"></div>
+												  </div>
+												</label>
+										</div>
+										<div data-field-span="1" ng-show="charges_data[current_parent][current_child].apply_conv_fee" style="padding-left:20px;">
+											<label>On reversal, conv. fee applied to</label>
+											<select ng-model="charges_data[current_parent][current_child].conv_fee_policy.SelectedOption"  ng-disabled="convenience_fee_available || charges_data[current_parent][current_child].action == 'update'"
+												ng-options="choice.Name for choice in charges_data[current_parent][current_child].conv_fee_policy.Options track by choice.ID"></select>
+										</div>
+									</div>
+								</fieldset> -->
+              <fieldset   style="margin-bottom: 15px" ng-hide="charges_data[current_parent][current_child].action == 'update' || !showFeeSetupDiv ">
+                <div data-field-span="1" ng-show="charges_data[current_parent][current_child].apply_conv_fee && current_parent== 'PG' && current_child == 'CONVFEE'  " style="padding-left:20px;">
+                  <label>On reversal, conv. fee applied to</label>
+                  <select style="width:12%" ng-model="charges_data[current_parent][current_child].conv_fee_policy.SelectedOption"
+                    ng-options="choice.Name for choice in charges_data[current_parent][current_child].conv_fee_policy.Options track by choice.ID"></select>
+                </div>
+              </fieldset>
+								<fieldset>
+									<legend>Fund Sources</legend>
+									<div data-row-span="8">
+										<div data-field-span="2" ng-repeat="source in charges_data[current_parent][current_child].fund_sources | filter:criteria" ng-hide="source.value == 'AA'|| source.value == 'I'||source.value == 'N'||source.value == 'R' "  ng-switch on="source.label">
+											<label class="control control--checkbox pull-left" ng-hide="source.value == 'CC' || source.value == 'DC' || source.value == 'NB' || source.value == 'SC'|| source.value == 'SD' ">
+												<input ng-class="{submitted:head_offc_form.submitted}" type="checkbox" ng-model="source.selected" ng-change="reGenPmtTypesSupp()" ng-disabled="source.value == 'AA'"/>
+												<div class="control__indicator"></div>
+											</label>
+											<div  ng-click="checkClicked(source)" ng-switch-when="CREDIT CARD DEFAULT" >
+											  CREDIT CARD <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true" ng-show="source.value=='CC'|| source.value=='DC' "></i>
+											</div>
+                      <div  ng-click="checkClicked(source)" ng-switch-when="SI CREDIT CARD DEFAULT"  " >
+											  CREDIT CARD SI <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true" ></i>
+											</div>
+											<div  ng-click="checkClicked(source)" ng-switch-when="DEBIT CARD DEFAULT" >
+											 DEBIT CARD <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true" ng-show="source.value=='CC'|| source.value=='DC' "></i>
+											</div>
+
+                        <div  ng-click="checkClicked(source)" ng-switch-when="SI DEBIT CARD DEFAULT"  ">
+											 DEBIT CARD SI <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true"  ></i>
+											</div>
+
+											<div  ng-click="checkClicked(source)"  ng-switch-default >
+											  {{source.label}} <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true" ng-show="source.value=='CC'|| source.value=='DC' || source.value == 'NB' || source.value == 'SC'|| source.value == 'SD' "></i>
+										  </div>
+
+										</div>
+
+									</div>
+								</fieldset>
+  								<fieldset>
+  									<legend>Enabled Payment Types</legend>
+  									<div data-row-span="8">
+  										<div data-field-span="2" ng-repeat="source in charges_data[current_parent][current_child].applPaySources" >
+  											<label class="control control--checkbox pull-left">
+  												<input ng-class="{submitted:head_offc_form.submitted}" type="checkbox" ng-model="source.selected" />
+  												<div class="control__indicator"></div>
+  											</label>
+  											{{source.label}}
+  										</div>
+  									</div>
+  								</fieldset>
+								<button class="btn btn-primary pull-right" ng-click="enableCreateNew(current_parent,current_child)">CONTINUE</button>
+							</div>
+						</div>
+
+				<!--	<div class="row" ng-hide="trdsetupnotallowed || showFundSources">
+					  <div class="col-sm-2 charges-sel-border">
+							<p> Set up charges for <span style="color:orange">{{charges_for_merchant}}</span>
+							<table border="1">
+									  <tr>
+										 <th>Products</th>
+										 <th>Events</th>
+									   </tr>
+									<tr ng-repeat="x in charge_code_json" ng-if="x.event == x.parent">
+									   <td>{{ x.label }}</td>
+										<td >
+											<table ng-repeat="y in charge_code_json" ng-if="x.event == y.parent && y.event != y.parent " border="1">
+											 <td>{{y.label}}</td>
+											 <td> <input type="checkbox" ng-model="y.selected" ng-change="ShowchargesEvents(y.event,y.selected,y.parent)"></td>
+											</table>
+										</td>
+									 </tr>
+						   </table>
+						   <button class="btn btn-primary pull-right"   ng-click="enableCreateNew(1)">SETUP</button>
+					 </div>
+
+
+
+							<div class="col-sm-3 charges-sel-border" ng-hide="true">
+								<div class="iln lft clearfix crdChDv ccCrdChDv">
+									<input type="radio" id="CC" value="UE" class="iln lft crdRad" ng-model="main_object.create_new" />
+									<label for='CC' class='crdLbl'>USE EXISTING</label>
+									<div class="check"></div>
+								</div>
+								<div class="form-group" ng-show="main_object.create_new == 'UE'">
+									<div class="grid-form">
+										<fieldset style="margin-bottom: 15px">
+											<div data-row-span="1">
+												<div data-field-span="1">
+													<label>Apply convenience fee?</label>
+													<div class="head">
+														<label class="control control--checkbox pull-left" style="height: 2em;">
+															<input type="checkbox" ng-model="main_object.apply_conv_fee" ng-disabled="convenience_fee_available" />
+															<div class="control__indicator" style="top: 2px"></div>
+														</label>
+													</div>
+												</div>
+											</div>
+											<div data-row-span="1">
+												<div data-field-span="1" ng-show="main_object.apply_conv_fee">
+													<label>On reversal, conv. fee applied to</label>
+													<select ng-model="main_object.conv_fee_policy.SelectedOption"  ng-disabled="convenience_fee_available"
+														ng-options="choice.Name for choice in main_object.conv_fee_policy.Options track by choice.ID"></select>
+												</div>
+											</div>
+										</fieldset>
+									</div>
+									<input type="text" class="form-control" id="existingCharges" ng-model="main_object.existingChargesModel" placeholder="MERCHANT ID/NAME" ng-keyup="existingCharges()"/>
+									<button class="btn btn-primary pull-right" ng-click="useExisting()">SUBMIT</button>
+								</div>
+							</div>
+							<div class="col-sm-3 charges-sel-border" ng-hide="true">
+								<div class="iln lft clearfix crdChDv dcCrdChDv" style="opacity: 0.5">
+									<input type="radio" id="DC" value="CE" class="iln lft crdRad" ng-model="main_object.create_new" />
+									<label for='DC' class='crdLbl'>COPY AND MODIFY EXISTING</label>
+									<div class="check"></div>
+								</div>
+								<div class="form-group" ng-show="main_object.create_new == 'CE'">
+									<input type="text" class="form-control" placeholder="MERCHANT ID/NAME" />
+									<button class="btn btn-primary pull-right">FETCH CHARGES</button>
+								</div>
+							</div>
+						</div>   -->
+						<div class="row" ng-show="trdsetupnotallowed">
+							<div class="col-sm-6">
+								<span style="text-transform: uppercase;">Setting up convenience fee/ TDR is not permitted for this merchant.
+								<br>Do you still want to continue?</span><br>
+								<button class="btn btn-primary pull-right" ng-click="allowTDRSetup()">CONTINUE</button>
+								<button class="btn btn-primary">NO</button>
+							</div>
+						</div>
+					</div>
+						</div>
+					</div>
+
+
+					<div class="panel-body" ng-hide="enter_data">
+                <section class="container">
+                  <!--  <label class="charges-setup-type" style="margin-left:-12px"><span ng-show="main_object.apply_conv_fee">CONVENIENCE FEE</span><span ng-show="!main_object.apply_conv_fee">TDR</span> SETUP FOR {{main_object.instn_id}}</label> -->
+                    <div class="row" style="border: 1px solid #5f9ea0">
+                        <div class="col-sm-2 nav-side-menu" style="padding:0;border-top: 3px solid #5f9ea0;width:15%">
+                            <div class="menu-list">
+                                <ul class="menu-content collapse out" style="visibility: visible;">
+                                    <li ng-repeat="key in charges_data[current_parent][current_child].keys" ng-class="{active: activemenu == key}" ng-click="loadThisSection(charges_data[current_parent][current_child], key)">
+                                        <div class="ac">
+                                            <input class="ac-input" id="{{key}}" name="{{key}}" type="checkbox" />
+                                            <label class="ac-label-c" >{{charges_data[current_parent][current_child][key].label}} <i class="fa fa-check" ng-show="charges_data[current_parent][current_child].leftPanelVisited[key].visited" tooltip="Visited once." style="color:#3ef53e"></i></label>
+                                            <article class="ac-text">
+                                                <div class="ac-sub" ng-repeat="sub_key in charges_data[current_parent][current_child][key].keys" ng-click="$event.stopPropagation();loadThisSection(charges_data[current_parent][current_child], key)" ng-show="charges_data[current_parent][current_child][key].hasKeys">
+                                                    <input class="ac-input" id="{{sub_key}}" name="{{sub_key}}" type="checkbox" />
+                                                    <label class="ac-sub-label-c">{{charges_data[current_parent][current_child][key][sub_key].label}}</label>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-sm-10" style="padding:0">
+                            <table class="rwd-table" style="background: #5f9ea0">
+                                <tr>
+                                    <th>Fund Source</th>
+                                    <th>Range Start</th>
+                                    <th>Range End</th>
+                                    <th>Calculation Method</th>
+                                    <th>Percentage</th>
+                                    <th>Fixed Charge</th>
+                                    <th>Min Amt.</th>
+                                    <th>Max Amt.</th>
+                                    <th>Actions</th>
+                                </tr>
+                                <tr ng-repeat="data in table_data track by data.id" class="form-group">
+                                    <td data-th="Calc SRC"><select class="form-control input-sm" ng-model="data.Selected"
+                                        ng-options="option.desc for option in data.options track by option.value" ng-disabled="data.disable_slab || (!$last)" ng-change="calcSourceChanged($index)"></select></td>
+                                    <td data-th="Range start value">
+                                        <input type="number" min="0" ng-max="{{data.range_end_value - 1}}" max="999999998" class="form-control input-sm right-justified" ng-model="data.range_start_value"  />
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Range end value">
+                                        <input type="number" min="1" ng-min="{{data.range_start_value + 1}}" max="999999999" class="form-control input-sm right-justified" ng-model="data.range_end_value" style="width: 5pc"  />
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Calc Type"><select class="form-control input-sm" ng-model="data.calc_type"
+                                        ng-options="option for option in calc_type" ng-change="data.pct_value = (data.calc_type == 'FIXED')?0: data.pct_value; data.fix_value = (data.calc_type == 'PERCENTAGE')?0: data.fix_value"></select></td>
+                                    <td data-th="PCT Value">
+                                        <input type="number" class="form-control input-sm right-justified" ng-pattern="/^\d+\.?\d{0,2}$/" min="0" max="100" ng-disabled="data.calc_type == 'FIXED'" ng-model="data.pct_value" style="padding-right:16px"/>
+                                        <span class="fa icon-percent input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Fix Value">
+                                        <input type="number" class="form-control input-sm right-justified" ng-pattern="/^\d+\.?\d{0,2}$/" ng-disabled="data.calc_type == 'PERCENTAGE'" ng-model="data.fix_value"/>
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Min Amt.">
+                                        <input type="number" min="0" ng-max="{{data.max_amt}}" max="999999999" class="form-control input-sm right-justified" ng-model="data.min_amt"/>
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Max Amt.">
+                                        <input type="number" min="0" max="999999999" ng-min="{{data.min_amt}}" class="form-control input-sm right-justified" ng-model="data.max_amt"/>
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Actions">
+                                        <i class="fa fa-trash fa-2x" role="button" tooltip="Remove this row" style="color:tomato"  ng-click="removeRow($index)"></i>
+                                        <i class="fa fa-plus fa-2x" role="button" tooltip="Add new row"   ng-click="addNewRow($index)"></i>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+
+
+
+				</div>
+			</div>
+
+
+
+		<!-- <div id="CHARGE_1" class="tab-pane hidden">
+			<div class="panel panel-default">
+				<label class="charges-setup-type">
+					<span ng-show="main_object.apply_conv_fee">CONVENIENCE FEE</span>
+					<span ng-show="!main_object.apply_conv_fee">TDR</span>
+				SETUP FOR {{main_object.instn_id}}
+				</label>
+				<div class="panel-body">
+					<div class="row container">
+					<!--ng-show="showFundSources"-->
+					<!--	<div class="row" id="fundSources" >
+							<div class="grid-form">
+								<fieldset style="margin-bottom: 15px" ng-hide="main_object.action == 'update' || !showFeeSetupDiv ">
+									<legend>Fee Setup</legend>
+									<div data-row-span="4">
+										<div data-field-span="1" style="padding-left:20px;">
+											<label>Apply convenience fee?</label>
+											<div class="head">
+												<label class="control control--checkbox pull-left" style="height: 2em;">
+													<input type="checkbox" ng-model="main_object.apply_conv_fee" ng-disabled="convenience_fee_available || main_object.action == 'update'" />
+													<div class="control__indicator" style="top: 2px"></div>
+												  </div>
+												</label>
+										</div>
+										<div data-field-span="1" ng-show="main_object.apply_conv_fee" style="padding-left:20px;">
+											<label>On reversal, conv. fee applied to</label>
+											<select ng-model="main_object.conv_fee_policy.SelectedOption"  ng-disabled="convenience_fee_available || main_object.action == 'update'"
+												ng-options="choice.Name for choice in main_object.conv_fee_policy.Options track by choice.ID"></select>
+										</div>
+									</div>
+								</fieldset>
+								<fieldset>
+									<legend>Fund Sources</legend>
+									<div data-row-span="8">
+										<div data-field-span="2" ng-repeat="source in main_object.fund_sources | filter:criteria" ng-hide="source.value == 'AA'"  ng-switch on="source.label">
+											<label class="control control--checkbox pull-left" ng-hide="source.value == 'CC' || source.value == 'DC' || source.value == 'NB'  ">
+												<input ng-class="{submitted:head_offc_form.submitted}" type="checkbox" ng-model="source.selected" ng-change="reGenPmtTypesSupp()" ng-disabled="source.value == 'AA'"/>
+												<div class="control__indicator"></div>
+											</label>
+											<div  ng-click="checkClicked(source)" ng-switch-when="CREDIT CARD DEFAULT" >
+											  CREDIT CARD <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true" ng-show="source.value=='CC'|| source.value=='DC' "></i>
+											</div>
+											<div  ng-click="checkClicked(source)" ng-switch-when="DEBIT CARD DEFAULT" >
+											 DEBIT CARD <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true" ng-show="source.value=='CC'|| source.value=='DC' "></i>
+											</div>
+											<div  ng-click="checkClicked(source)"  ng-switch-default>
+											  {{source.label}} <i style="color:#5CA6D8;"class="fa fa-2x fa-plus-square" aria-hidden="true" ng-show="source.value=='CC'|| source.value=='DC' || source.value == 'NB' "></i>
+										  </div>
+
+										</div>
+
+									</div>
+								</fieldset>
+											  <fieldset>
+									<legend>Enabled Payment Types</legend>
+									<div data-row-span="8">
+										<div data-field-span="2" ng-repeat="source in main_object.applPaySources">
+											<label class="control control--checkbox pull-left">
+												<input ng-class="{submitted:head_offc_form.submitted}" type="checkbox" ng-model="source.selected" />
+												<div class="control__indicator"></div>
+											</label>
+											{{source.label}}
+										</div>
+									</div>
+								</fieldset>
+								<button class="btn btn-primary pull-right" ng-click="enableCreateNew(2)">CONTINUE</button>
+							</div>
+						</div>  -->
+					<!--
+					<div class="row" ng-hide="trdsetupnotallowed || showFundSources">
+					  <div class="col-sm-2 charges-sel-border">
+							<p> Set up charges for <span style="color:orange">{{charges_for_merchant}}</span>
+							<table border="1">
+									  <tr>
+										 <th>Products</th>
+										 <th>Events</th>
+									   </tr>
+									<tr ng-repeat="x in charge_code_json" ng-if="x.event == x.parent">
+									   <td>{{ x.label }}</td>
+										<td >
+											<table ng-repeat="y in charge_code_json" ng-if="x.event == y.parent && y.event != y.parent " border="1">
+											 <td>{{y.label}}</td>
+											 <td> <input type="checkbox" ng-model="y.selected" ng-change="ShowchargesEvents(y.event,y.selected,y.parent)"></td>
+											</table>
+										</td>
+									 </tr>
+						   </table>
+						   <button class="btn btn-primary pull-right"   ng-click="enableCreateNew(1)">SETUP</button>
+					 </div>
+
+
+
+							<div class="col-sm-3 charges-sel-border" ng-hide="true">
+								<div class="iln lft clearfix crdChDv ccCrdChDv">
+									<input type="radio" id="CC" value="UE" class="iln lft crdRad" ng-model="main_object.create_new" />
+									<label for='CC' class='crdLbl'>USE EXISTING</label>
+									<div class="check"></div>
+								</div>
+								<div class="form-group" ng-show="main_object.create_new == 'UE'">
+									<div class="grid-form">
+										<fieldset style="margin-bottom: 15px">
+											<div data-row-span="1">
+												<div data-field-span="1">
+													<label>Apply convenience fee?</label>
+													<div class="head">
+														<label class="control control--checkbox pull-left" style="height: 2em;">
+															<input type="checkbox" ng-model="main_object.apply_conv_fee" ng-disabled="convenience_fee_available" />
+															<div class="control__indicator" style="top: 2px"></div>
+														</label>
+													</div>
+												</div>
+											</div>
+											<div data-row-span="1">
+												<div data-field-span="1" ng-show="main_object.apply_conv_fee">
+													<label>On reversal, conv. fee applied to</label>
+													<select ng-model="main_object.conv_fee_policy.SelectedOption"  ng-disabled="convenience_fee_available"
+														ng-options="choice.Name for choice in main_object.conv_fee_policy.Options track by choice.ID"></select>
+												</div>
+											</div>
+										</fieldset>
+									</div>
+									<input type="text" class="form-control" id="existingCharges" ng-model="main_object.existingChargesModel" placeholder="MERCHANT ID/NAME" ng-keyup="existingCharges()"/>
+									<button class="btn btn-primary pull-right" ng-click="useExisting()">SUBMIT</button>
+								</div>
+							</div>
+							<div class="col-sm-3 charges-sel-border" ng-hide="true">
+								<div class="iln lft clearfix crdChDv dcCrdChDv" style="opacity: 0.5">
+									<input type="radio" id="DC" value="CE" class="iln lft crdRad" ng-model="main_object.create_new" />
+									<label for='DC' class='crdLbl'>COPY AND MODIFY EXISTING</label>
+									<div class="check"></div>
+								</div>
+								<div class="form-group" ng-show="main_object.create_new == 'CE'">
+									<input type="text" class="form-control" placeholder="MERCHANT ID/NAME" />
+									<button class="btn btn-primary pull-right">FETCH CHARGES</button>
+								</div>
+							</div>
+						</div>
+						-->
+						<div class="row" ng-show="trdsetupnotallowed">
+							<div class="col-sm-6">
+								<span style="text-transform: uppercase;">Setting up convenience fee/ TDR is not permitted for this merchant.
+								<br>Do you still want to continue?</span><br>
+								<button class="btn btn-primary pull-right" ng-click="allowTDRSetup()">CONTINUE</button>
+								<button class="btn btn-primary">NO</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+    </div>
+    <div class="container-fluid" ng-show="showCharges_div">
+        <xyz class="auto-saved">Auto Saved!</xyz>
+        <div class="row">
+			<!--
+            <div class="panel-body">
+                <section class="container">
+                    <label class="charges-setup-type" style="margin-left:-12px"><span ng-show="main_object.apply_conv_fee">CONVENIENCE FEE</span><span ng-show="!main_object.apply_conv_fee">TDR</span> SETUP FOR {{main_object.instn_id}}</label>
+                    <div class="row" style="border: 1px solid #5f9ea0">
+                        <div class="col-sm-2 nav-side-menu" style="padding:0;border-top: 3px solid #5f9ea0;">
+                            <div class="menu-list">
+                                <ul class="menu-content collapse out" style="visibility: visible;">
+                                    <li ng-repeat="key in main_object.keys" ng-class="{active: activemenu == key}" ng-click="loadThisSection(main_object, key)">
+                                        <div class="ac">
+                                            <input class="ac-input" id="{{key}}" name="{{key}}" type="checkbox" />
+                                            <label class="ac-label-c" >{{main_object[key].label}} <i class="fa fa-check" ng-show="main_object.leftPanelVisited[key].visited" tooltip="Visited once." style="color:#3ef53e"></i></label>
+                                            <article class="ac-text">
+                                                <div class="ac-sub" ng-repeat="sub_key in main_object[key].keys" ng-click="$event.stopPropagation();loadThisSection(main_object, key)" ng-show="main_object[key].hasKeys">
+                                                    <input class="ac-input" id="{{sub_key}}" name="{{sub_key}}" type="checkbox" />
+                                                    <label class="ac-sub-label-c">{{main_object[key][sub_key].label}}</label>
+                                                </div>
+                                            </article>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-sm-10" style="padding:0">
+                            <table class="rwd-table" style="background: #5f9ea0">
+                                <tr>
+                                    <th>Fund Source</th>
+                                    <th>Range Start</th>
+                                    <th>Range End</th>
+                                    <th>Calculation Method</th>
+                                    <th>Percentage</th>
+                                    <th>Fixed Charge</th>
+                                    <th>Min Amt.</th>
+                                    <th>Max Amt.</th>
+                                    <th>Actions</th>
+                                </tr>
+                                <tr ng-repeat="data in table_data track by data.id" class="form-group">
+                                    <td data-th="Calc SRC"><select class="form-control input-sm" ng-model="data.Selected"
+                                        ng-options="option.desc for option in data.options track by option.value" ng-disabled="data.disable_slab || (!$last)" ng-change="calcSourceChanged($index)"></select></td>
+                                    <td data-th="Range start value">
+                                        <input type="number" min="0" ng-max="{{data.range_end_value - 1}}" max="999999998" class="form-control input-sm right-justified" ng-model="data.range_start_value"  ng-disabled="data.disable_slab || true"/>
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Range end value">
+                                        <input type="number" min="1" ng-min="{{data.range_start_value + 1}}" max="999999999" class="form-control input-sm right-justified" ng-model="data.range_end_value" style="width: 5pc" ng-disabled="!$last" />
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Calc Type"><select class="form-control input-sm" ng-model="data.calc_type"
+                                        ng-options="option for option in calc_type" ng-change="data.pct_value = (data.calc_type == 'FIXED')?0: data.pct_value; data.fix_value = (data.calc_type == 'PERCENTAGE')?0: data.fix_value"></select></td>
+                                    <td data-th="PCT Value">
+                                        <input type="number" class="form-control input-sm right-justified" ng-pattern="/^\d+\.?\d{0,2}$/" min="0" max="100" ng-disabled="data.calc_type == 'FIXED'" ng-model="data.pct_value" style="padding-right:16px"/>
+                                        <span class="fa icon-percent input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Fix Value">
+                                        <input type="number" class="form-control input-sm right-justified" ng-pattern="/^\d+\.?\d{0,2}$/" ng-disabled="data.calc_type == 'PERCENTAGE'" ng-model="data.fix_value"/>
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Min Amt.">
+                                        <input type="number" min="0" ng-max="{{data.max_amt}}" max="999999999" class="form-control input-sm right-justified" ng-model="data.min_amt"/>
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Max Amt.">
+                                        <input type="number" min="0" max="999999999" ng-min="{{data.min_amt}}" class="form-control input-sm right-justified" ng-model="data.max_amt"/>
+                                        <span class="fa fa-inr input-right-icon"></span>
+                                    </td>
+                                    <td data-th="Actions">
+                                        <i class="fa fa-trash fa-2x" role="button" tooltip="Remove this row" style="color:tomato" ng-show="$last && $index != 0" ng-click="removeRow($index)"></i>
+                                        <i class="fa fa-plus fa-2x" role="button" tooltip="Add new row" ng-show="$last"  ng-click="addNewRow($index)"></i>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </div>
+			-->
+        </div>
+    </div>
+</div>

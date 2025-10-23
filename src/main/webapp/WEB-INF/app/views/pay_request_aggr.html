@@ -1,0 +1,166 @@
+<div class="page-heading row">
+   <h1 class="col-xs-12 col-sm-12 col-md-12 col-lg-12">Request Payment</h1>
+</div>
+<div class="container-fluid" ng-controller="CollectPayCtrlAggr" ng-init="init()">
+   <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+         <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <div class="panel-body">
+               <fieldset ng-disabled="isSaving">
+                  <form role="form" ng-model="payForm" name="payForm" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+                     <div class="form-group">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Merchant ID*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-user"></i>
+                              </span>
+                              <select ng-model="payForm.merchant_id" class="form-control" id="merchant_id" ng-options="x.value for x in merchant_id_name_list" ng-change="SearchStore()" style="margin-top: 0px;">
+                                 <option value="" disabled>Please Select Merchant ID</option>
+                              </select>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group" ng-show="show_store">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Store ID*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-home"></i>
+                              </span>
+                              <select ng-model="payForm.store_id" class="form-control" id="store_id" style="margin-top: 0px;">
+                                 <option value="" disabled>Please Select Store ID</option>
+                                 <option ng-selected="payForm.store_id == store.value"
+												ng-repeat="store in store_id_name_list"
+												value="{{store.id}}">{{store.value}}</option>
+                              </select>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Invoice Amount*</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-inr"></i>
+                              </span>
+                              <input type="tel" name="invoice_amt" ng-model="pay_req.invoice_amt" ng-pattern="/^\d{1,8}(\.$|\.\d{1,2}$|$)$/" class="form-control" placeholder="Enter Invoice Amount" required>
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('invoice_amt')"></span>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Mobile Number</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">							
+                              <span class="input-group-addon">
+                              <i class="fa  fa-phone"></i>
+                              </span>
+                              <input type="tel" ng-model="pay_req.mobNum" ng-pattern="/^[7-9][0-9]{9}$/" name="mobNum" class="form-control" placeholder="Customer Mobile">
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('mobNum')"></span>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Email Id</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">							
+                              <span class="input-group-addon">
+                              <i class="fa  fa-envelope"></i>
+                              </span>
+                              <input type="tel" ng-model="pay_req.emailId" maxlength="50" 
+                                 ng-pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i" 
+                                 name="emailId" class="form-control" placeholder="Customer Email Id">
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('emailId')"></span>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group row">
+						<div class="col-xs-offset-4 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+								<a ng-hide="advanceOptionEnabled">
+								<label for="addnl_info" class="control-label " ng-click="showAdvOpn()" style="margin-left:15px;"><span class="fa fa-caret-down fa-2x"></span> Advanced Options</label>
+								</a>
+						</div>
+						<div class="col-xs-offset-4 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+							<a ng-show="advanceOptionEnabled">
+							<label for="addnl_info" class="control-label" ng-click="showAdvOpn1()" style="margin-left:15px;"><span class="fa fa-caret-up fa-2x"></span> Advanced Options</label>
+							</a>
+						</div>
+                     </div>
+                     <div class="form-group" ng-show="advanceOptionEnabled">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Invoice Number</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-pencil"></i>
+                              </span>
+                              <input type="text" ng-maxlength="25" ng-pattern="/^[a-zA-Z0-9]+$/" ng-model="pay_req.reference" name="reference" class="form-control" placeholder="Enter Invoice Number">
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('reference')"></span>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group" ng-show="advanceOptionEnabled">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Expiry date</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">
+                              <span class="input-group-addon">
+                              <i class="fa fa-calendar"></i>
+                              </span>
+                              <input type="date" ng-model="pay_req.date" class="form-control"  id="datePicker">
+                           </div>
+                           <p id ="dateMessage">The default expiry is 23:59 hrs tomorrow.Please change if required.</p>
+                        </div>
+                     </div>
+                     <div class="form-group" ng-show="advanceOptionEnabled">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Agent Mobile Number</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">							
+                              <span class="input-group-addon">
+                              <i class="fa  fa-phone"></i>
+                              </span>
+                              <input type="tel" ng-model="pay_req.agMobNum" ng-pattern="/^[7-9][0-9]{9}$/" name="agMobNum" class="form-control" placeholder="Agent Mobile">
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('agMobNum')"></span>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group" ng-show="advanceOptionEnabled">
+                        <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Remarks</label>
+                        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                           <div class="input-group">							
+                              <span class="input-group-addon">
+                              <i class="fa fa-edit"></i>
+                              </span>
+                              <input type="text" ng-model="pay_req.remarks" ng-pattern="/^[a-zA-Z0-9\s]*$/" ng-maxlength="254" name="remarks" class="form-control" placeholder="Enter Remarks" >
+                              <span id="searchclear" class="fa fa-times" ng-click="clear('remarks')"></span>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group">
+                        <div class="col-sm-12" style="text-align:center;margin:1em;height:6em">
+                           <div  ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+                           <p class="col-sm-offset-4 col-sm-8 col-md-6" id="errorBox"></p>
+                           <div class="col-xs-offset-12 col-sm-offset-4 col-md-offset-4 col-lg-offset-4 col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                              <h5 id="enquire_status">{{enquireStatus}}</h5>
+                              <div  ng-show="loading1"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="form-group">
+                        <div class="row">
+                           <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 center">
+                              <input  id = "invoiceEnable" type="button" value="New Invoice" class="btn pull-right" ng-click="reloadCtrlr()"/>
+                           </div>
+                           <div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 center">
+                              <input type="submit" value="Collect" class="btn-success btn pull-right" ng-hide="paymentRequested" ng-disabled="submitDisabled"/>
+                              <input id = "checkStatus" type="button" value="Check Status" class="btn-success btn pull-right" ng-show="paymentRequested" ng-click="enquiryPayment()"/>
+                           </div>
+                        </div>
+                     </div>
+                  </form>
+               </fieldset>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<!-- container-fluid -->

@@ -1,0 +1,153 @@
+<div ng-controller="PgManagementController" ng-init="init()">
+    <div class="page-heading">
+        <h1 class="col-sm-6">Configure EPG</h1>
+    </div>
+    <div class="row" style="height:2.5em">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+            <div ng-show="loading">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="infoBox"></p>
+        </div>
+    </div>
+    <div id="PRE_PROCESS" class="container-fluid row">
+        <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <!--
+			<div class="panel-heading">
+				<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+			</div>
+			-->
+            <div class="panel-body">
+                <form name="Form" novalidate>
+                    <div class="row">
+                        <div class="col-xs-offset-3 col-xs-10 col-sm-10  col-md-2 col-lg-2 title_weight input_box_align">Merchant Name/ID*
+                        </div>
+                        <div class="col-xs-9 col-sm-9 col-md-3 col-lg-3">
+                            <div class="input-group">
+                                <span class="input-group-addon"> 
+									<i class="fa fa-pencil"></i>
+								</span>
+                                <input type="text" id="auto" ng-model="merchant_id" class="form-control" placeholder="Enter merchant name/id" ng-keyup="SearchMerchant(); check_prev_merc_id()">
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-xs-offset-3 col-xs-10 col-sm-10 col-md-2 col-lg-2 title_weight input_box_align">PG ID*
+                        </div>
+                        <div class="col-xs-9 col-sm-9 col-md-3 col-lg-3">
+                            <div class="input-group">
+                                <span class="input-group-addon"> 
+									<i class="fa fa-mouse-pointer"></i>
+								</span>
+                                <select class="form-control margin_top0" ng-model="pg_id">
+									<option value="" disabled >Please Select PG ID</option>
+									<option  ng-repeat="pg_id in PGIDList" value="{{pg_id}}">{{pg_id}}</option>
+								</select>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-xs-offset-1 col-sm-offset-3 col-md-offset-3 col-lg-offset-3">
+                            <div class="row">
+                                <div class="col-xs-offset-2 col-sm-offset-2 col-md-offset-2 col-lg-offset-2 col-xs-3 col-sm-3 col-md-3 col-lg-3 center">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal" ng-click="reload_ctrl()">Clear</button>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 margin_left20">
+                                    <button type="button" class="btn btn-success " ng-click="fetchMerchantPg()">Fetch</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="POST_PROCESS" class="container-fluid row">
+        <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <!--
+			<div class="panel-heading">
+				<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+			</div>
+			-->
+            <div class="panel-body">
+                <form name="Form" novalidate>
+                    <div class="row">
+                        <div class="col-xs-offset-3 col-xs-10 col-sm-10  col-md-2 col-lg-2 title_weight input_box_align">Relation/ Partner ID
+                        </div>
+                        <div class="col-xs-9 col-sm-9 col-md-3 col-lg-3">
+                            <div class="input-group">
+                                <span class="input-group-addon"> 
+									<i class="fa fa-pencil"></i>
+								</span>
+                                <input type="text" id="auto" ng-model="relation_id" class="form-control" placeholder="Enter Relation/ Partner ID" />
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-xs-offset-3 col-xs-10 col-sm-10  col-md-2 col-lg-2 title_weight input_box_align">Enable/ Disable PG*
+                        </div>
+                        <div class="col-xs-7">
+                            <div class="row">
+                                <div class="col-xs-2 col-sm-1 col-md-1 col-lg-1">
+                                    <input type="radio" name="disable_flag" value="0" checked>
+                                </div>
+                                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2 margin_top5">
+                                    Enable
+                                </div>
+                                <div class="col-xs-2 col-sm-1 col-md-1 col-lg-1 center">
+                                    <input type="radio" name="disable_flag" value="11">
+                                </div>
+                                <div class="col-xs-4 col-sm-2 col-md-2 col-lg-2 margin_top5">
+                                    Disable
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                    <div class="row">
+                        <div class="col-xs-offset-1 col-sm-offset-3 col-md-offset-3 col-lg-offset-3">
+                            <div class="row">
+                                <div class="col-xs-offset-2 col-sm-offset-2 col-md-offset-2 col-lg-offset-2 col-xs-3 col-sm-3 col-md-3 col-lg-3 center">
+                                    <button type="button" class="btn btn-secondary" data-toggle="modal" data-target="#berfore_cancel">Cancel</button>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 margin_left20">
+                                    <button type="button" class="btn btn-success " ng-click="save_or_update()">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="berfore_cancel" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content message_modal">
+                <div class="modal-header">
+                    <button class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">X</span>
+					</button>
+                    <h4 class="modal-title" id="myModalLabel">Message</h4>
+                </div>
+                <div class="modal-body center">
+                    <h5>Do you really want to cancel.</h5>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-xs-offset-1 col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                            <button class="btn btn-secondary" data-dismiss="modal">NO</button>
+                        </div>
+						<div class=" col-xs-4 col-sm-offset-1 col-sm-4 col-md-offset-1 col-md-4 col-lg-offset-1 col-lg-4">
+                            <button class="btn btn-success" ng-click="reload_ctrl()" data-dismiss="modal">YES</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

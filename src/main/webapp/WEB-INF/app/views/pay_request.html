@@ -1,0 +1,280 @@
+<div class="page-heading row">
+   <h1 class="col-xs-6 col-sm-6 col-md-3 col-lg-3 ">Request Payment</h1>
+</div>
+<div class="container-fluid" ng-controller="CollectPayController" ng-init="init()">
+  <div class="modal fade" id="alertBox1" role="dialog"  tabindex='-1'>
+      <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+              <div class="modal-body">
+                  <p>{{alertBoxError}}</p>
+              </div>
+              <div class="modal-footer" style="padding: 6px">
+                  <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+              </div>
+          </div>
+      </div>
+  </div>
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls">
+						<div style="height:3em">
+						</div>
+					</div>
+				</div>
+				<div class="panel-body">
+				<fieldset ng-disabled="isSaving">
+					<form role="form" ng-model="payForm" name="payForm" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+						<div class="form-group">
+							<label class="col-sm-4 control-label">Invoice Number</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-pencil"></i>
+									</span>
+									<input type="text" ng-maxlength="25" ng-pattern="/^[a-zA-Z0-9\/]+$/" ng-model="pay_req.reference" name="reference" class="form-control" placeholder="Enter Invoice Number">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('reference')"></span>
+								</div>
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.reference.$invalid && payForm.reference.$dirty && submitted" class="help-block">Invalid invoice number</p>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-4 control-label">Invoice Amount*</label>
+							<input type="hidden" ng-model="pay_req.store_name"/>
+							<input type="hidden" ng-model="pay_req.store_addr"/>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-inr"></i>
+									</span>
+									<input type="tel" name="invoice_amt" ng-model="pay_req.invoice_amt" ng-pattern="/^\d{1,8}(\.$|\.\d{1,2}$|$)$/" class="form-control" placeholder="Enter Invoice Amount" required>
+									<span id="searchclear" class="fa fa-times" ng-click="clear('invoice_amt')"></span>
+								</div>
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.invoice_amt.$invalid && payForm.invoice_amt.$dirty && submitted" class="help-block">Invalid invoice amount</p>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-sm-4 control-label">Mobile Number</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa  fa-phone"></i>
+									</span>
+									<input type="tel" ng-model="pay_req.mobNum" ng-pattern="/^\d{10}$/" name="mobNum" class="form-control" placeholder="Customer Mobile">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('mobNum')"></span>
+								</div>
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.mobNum.$invalid && payForm.mobNum.$dirty && submitted" class="help-block">Invalid mobile number</p>
+							</div>
+						</div>
+
+              <div class="form-group" >
+                 <label class="col-sm-4 control-label">Email Id</label>
+                 <div class="col-sm-8 col-md-6">
+                   <div class="input-group">
+                     <span class="input-group-addon">
+                       <i class="fa  fa-envelope"></i>
+                     </span>
+                     <input type="tel" ng-model="pay_req.emailId" maxlength="50"
+                     ng-pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i"
+                     name="emailId" class="form-control" placeholder="Customer Email Id">
+                     <span id="searchclear" class="fa fa-times" ng-click="clear('emailId')"></span>
+                   </div>
+                 </div>
+                 <div class="col-sm-3 col-sm-offset-4 has-error">
+                   <p ng-show="payForm.emailId.$invalid && payForm.emailId.$dirty && submitted" class="help-block">Invalid email id</p>
+                 </div>
+               </div>
+
+
+               <div ng-show="showProductField">
+                     <div class="form-group" >
+                        <label class="col-sm-4 control-label"> Product Offered</label>
+                        <div class="col-sm-8 col-md-6">
+                          <div class="input-group">
+                            <span class="input-group-addon">
+                               <i class="fa fa-delicious"></i>
+                            </span>
+                         <select ng-model="product" style="margin-top:0px;height:27px"  >
+                             <option value="" disabled>Select--</option>
+                             <option ng-repeat="x in productList" value="{{x.template_id}}"  >{{x.product_name}}</option>
+                         </select>
+                          </div>
+                       </div>
+                        <div class="col-sm-3 col-sm-offset-4 has-error">
+                          <p ng-show="payForm.reference.$invalid && payForm.reference.$dirty && submitted" class="help-block">Invalid </p>
+                        </div>
+                    </div>
+                  </div>
+
+
+               <div class="form-group" >
+                   <label class="col-sm-4 control-label">Remarks</label>
+                   <div class="col-sm-8 col-md-6">
+                     <div class="input-group">
+                       <span class="input-group-addon">
+                         <i class="fa fa-edit"></i>
+                       </span>
+                       <input type="text" ng-model="pay_req.remarks" ng-maxlength="254" name="remarks" class="form-control" placeholder="Enter Remarks" >
+                       <span id="searchclear" class="fa fa-times" ng-click="clear('remarks')"></span>
+                     </div>
+                   </div>
+                   <div class="col-sm-3 col-sm-offset-4 has-error">
+                     <p ng-show="payForm.remarks.$invalid && payForm.remarks.$dirty && submitted" class="help-block">Remarks can't be empty</p>
+                   </div>
+                 </div >
+
+						<div class="form-group row">
+							<div class="col-xs-offset-4">
+								<a ng-hide="advanceOptionEnabled">
+								<label for="addnl_info" class="control-label " ng-click="showAdvOpn()" style="margin-left:15px;"><span class="fa fa-caret-down fa-2x"></span> Advanced Options</label>
+								</a>
+							</div>
+							<div class="col-xs-offset-4">
+								<a ng-show="advanceOptionEnabled">
+								<label for="addnl_info" class="control-label" ng-click="showAdvOpn1()" style="margin-left:15px;"><span class="fa fa-caret-up fa-2x"></span> Advanced Options</label>
+								</a>
+							</div>
+						</div>
+						<div class="form-group" ng-show="advanceOptionEnabled">
+							<label class="col-sm-4 control-label"> Valid  For</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-calendar"></i>
+									</span>
+								 DAYS &nbsp &nbsp
+                <select ng-model="validDay" ng-options="x for x in days" ng-selected="x == validDay" style="margin-top:0px;height:27px">
+                </select>
+                 &nbsp &nbsp &nbsp  HOURS &nbsp &nbsp
+                <select ng-model="validHrs" ng-options="x for x in hours" style="margin-top:0px;height:27px">
+                </select>
+
+								</div>
+									<p id ="dateMessage" style="color:#455a64;">The default expiry is 23:59 hrs tomorrow.Please change if required.</p>
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.reference.$invalid && payForm.reference.$dirty && submitted" class="help-block">Invalid expiry date</p>
+							</div>
+						</div>
+      
+						<div class="form-group" ng-show="advanceOptionEnabled">
+							<label class="col-sm-4 control-label">Agent Mobile Number</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa  fa-phone"></i>
+									</span>
+									<input type="tel" ng-model="pay_req.agMobNum" ng-pattern="/^\d{10}$/" name="agMobNum" class="form-control" placeholder="Agent Mobile">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('agMobNum')"></span>
+								</div>
+							</div>
+							<div class="col-sm-3 col-sm-offset-4 has-error">
+								<p ng-show="payForm.agMobNum.$invalid && payForm.agMobNum.$dirty && submitted" class="help-block">Invalid mobile number</p>
+							</div>
+						</div>
+						<div class="form-group" ng-show="advanceOptionEnabled">
+                <label class="col-sm-4 control-label">Agent Email Id</label>
+                <div class="col-sm-8 col-md-6">
+                  <div class="input-group">
+                    <span class="input-group-addon">
+                      <i class="fa  fa-envelope"></i>
+                    </span>
+                    <input type="tel" ng-model="pay_req.agentEmailId" maxlength="50"
+                    ng-pattern="/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i"
+                    name="emailId" class="form-control" placeholder="Agent Email Id">
+                    <span id="searchclear" class="fa fa-times" ng-click="clear('agentEmailId')"></span>
+                  </div>
+                </div>
+                <div class="col-sm-3 col-sm-offset-4 has-error">
+                  <p ng-show="payForm.agentEmailId.$invalid && payForm.agentEmailId.$dirty && submitted" class="help-block">Invalid email id</p>
+                </div>
+              </div>
+
+						<div class="form-group" ng-show="advanceOptionEnabled">
+							<label class="col-sm-4 control-label" ng-show="subvent">Enable Zero Cost EMI</label>
+							<div class="col-sm-8 col-md-6">
+								<div class="input-group">
+									<input style="width: 18px;height: 18px;"
+									class="control-label" type="checkbox" ng-model="pay_req.subvention" id="Subvention" ng-show="subvent">
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<div class="col-sm-12" style="text-align:center;margin:1em;height:8em">
+								<div  ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+								<p class="col-sm-offset-4 col-sm-8 col-md-6" id="errorBox"></p>
+								<div class="col-sm-offset-4 col-sm-8 col-md-6">
+									<div  ng-show="loading1"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+									<p><h4>{{enquireStatus}}</h4></p>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<div class="row">
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 center">
+									<input  id = "invoiceEnable" type="button" value="New Invoice" class="btn pull-right" ng-click="reloadCtrlr()"/>
+								</div>
+								<!--
+								<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 center">
+									<input type='button' class='btn btn-success pull-right' value='Pay Now' ng-disabled="payable" ng-click="payNow()"/>
+									<a href='#/payment_iframe' id="openIframe" style="display:none"></a>
+								</div>
+								-->
+								<div class="col-xs-4 col-sm-4 col-md-3 col-lg-3 center">
+									<input type="submit" value="Collect" class="btn-success btn pull-right" ng-hide="paymentRequested" ng-disabled="submitDisabled"/>
+									<input id = "checkStatus" type="button" value="Check Status" class="btn-success btn pull-right" ng-show="paymentRequested" ng-click="enquiryPayment()"/>
+								</div>
+							</div>
+						</div>
+					</form>
+				</fieldset>
+				</div>
+			</div>
+			<button id="modalBtn"  type="button" class="hidden btn btn-primary pull-left"
+				data-toggle="modal" data-target="#myModal" ng-show="tranType == 'I'"></button>
+			<!-- Modal -->
+			<div class="row">
+				<div class="modal fade col-xs-12 col-xs-offset-0 col-sm-12 col-sm-offset-0 col-md-offset-4 col-md-6 col-lg-offset-4 col-lg-6 " id="myModal" tabindex="-1" role="dialog"
+				aria-labelledby="myModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content" style="width:70%">
+						<div class="modal-header">
+							<div class="pull-right ">
+								<button class="btn btn-primary pull-right" data-dismiss="modal"
+									aria-label="Close">
+									<span aria-hidden="true">X</span>
+								</button>
+							</div>
+							<h4 class="modal-title center title_weight" id="myModalLabel">Confirm</h4>
+						</div>
+						<div class="modal-body">
+							<div class="center">
+								<span>Email ID and mobile number both are empty.<br>Do you want to continue?</span>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<div>
+								<button type="button" class="col-xs-offset-3 col-xs-2 center btn btn-secondary"
+								data-dismiss="modal">No</button>
+							</div>
+							<div>
+								<button type="button" class="col-xs-offset-2 col-xs-2 center btn-success btn btn-secondary"
+								 data-dismiss="modal" ng-click="continueRequest()">Yes</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			</div>
+		</div>
+	</div>
+
+</div> <!-- container-fluid -->
+</div>

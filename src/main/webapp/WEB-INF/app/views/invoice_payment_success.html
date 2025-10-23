@@ -1,0 +1,139 @@
+<!--<div class="page-heading row">
+	<h1 class="col-xs-12 col-sm-12 col-md-12 col-lg-12" id="menuName"></h1>
+</div>-->
+<br>
+<div class="container-fluid" ng-controller="invoicePaymentSuccessCtrl" ng-init="init()">
+	<div class="row" id="divProcessMsg" ng-show="statusFlg === 'I' || statusFlg === ''">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+				</div>
+				<div class="panel-body">
+					<form class="form-horizontal">
+						<div class="form-group" ng-show="statusFlg === 'I'">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<h3 class="fp-blue-color center">Please wait while we re-direct you to payment gateway...</h3>
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+							<div ng-show="loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+							<p id="genericErrorBox" class="hidden"></p>
+						</div>
+						
+						<input type="button" class="hidden" id="androidEnquireBtn" ng-click="androidEnquireFun()">
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row" ng-show="statusFlg === 'S' || statusFlg === 'F'">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<!--
+					<div class="">
+						<div style="margin:3px" class="title_weight center"> 
+						</div>
+					</div>-->
+				</div>			
+				<div class="panel-body">
+					<form class="form-horizontal">
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<div class="img-green-tick center" ng-show="statusFlg === 'S'"></div>
+								<div class="img-red-cross center" ng-show="statusFlg === 'F'"></div>
+							</div>
+						</div>
+	
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<h3 class="fp-blue-color center" ng-show="statusFlg === 'S'">
+									Invoice Payment Successful!
+								</h3>
+								<h3 class="fp-blue-color center" ng-show="statusFlg === 'F'">
+									Invoice Payment Failed
+								</h3>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>No. of invoices</strong>
+								</label>
+								<div class="col-xs-12 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{invPaidCount}}
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Total Invoice Amount</strong>
+								</label>
+								<div class="col-xs-12 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									&#8377 <span ng-bind-html="fmtTotalAmt">0.00</span>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group" ng-show="statusFlg === 'S'">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Mode of Payment</strong>
+								</label>
+								<div class="col-xs-12 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{pymtModeDesc}}
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group" ng-show="partialPymtFlag">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Amount Collected</strong>
+								</label>
+								<div class="col-xs-12 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									&#8377 <span ng-bind-html="fmtPartialAmtPaid">0.00</span>
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group" ng-show="pgPymtFlag">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Payment Reference</strong>
+								</label>
+								<div class="col-xs-12 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{pymtReference}}
+								</div>
+							</div>
+						</div>
+						
+						<div class="form-group">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Account Balance</strong>
+								</label>
+								<div class="col-xs-12 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									&#8377 <span ng-bind-html="fmtWalBal">0.00</span>
+								</div>
+							</div>
+						</div>
+						
+						<div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+							<div ng-show="loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+							<p id="errorBox" class="hidden"></p>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,66 @@
+<div class="page-heading">
+   <h1 class="col-sm-6">Process Multiple Fee Requests</h1>
+</div>
+<div class="container-fluid" ng-controller="SchoolPBPayment" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+				</div>
+				<div class="panel-body">
+					<form role="form" name="payForm" class="form-horizontal" novalidate>
+						<!-- <div class="form-group">
+							<label class="col-sm-4 control-label pull-left">Date range</label>
+							<div id="reportrange" class="pull-left" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+								<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+							    <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+							</div>
+						</div> -->
+						<div class="form-group">
+							<label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label">Fee Lower Limit*</label>
+							<div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-inr"></i>
+									</span>
+									<input type="tel" name="userCreditsLL" ng-model="proc_credits.userCreditsLL" ng-pattern="/^\d{1,8}(\.$|\.\d{1,2}$|$)$/" class="form-control" placeholder="Fee Lower Limit" required>
+									<span id="searchclear" class="fa fa-times" ng-click="clear('userCreditsLL')"></span>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<label class="col-xs-4 col-sm-4 col-md-4 col-lg-4 control-label ">Fee Upper Limit*</label>
+							<div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+								<div class="input-group">
+									<span class="input-group-addon">
+										<i class="fa fa-inr"></i>
+									</span>
+									<input type="tel" name="userCreditsUL" ng-model="proc_credits.userCreditsUL" ng-pattern="/^\d{1,8}(\.$|\.\d{1,2}$|$)$/" class="form-control" placeholder="Fee Upper Limit" required>
+									<span id="searchclear" class="fa fa-times" ng-click="clear('userCreditsUL')"></span>
+								</div>
+							</div>
+						</div>
+						<div class="form-group">
+							<div class="col-sm-12 has-success" style="text-align:center;margin:1em">
+								<div  ng-show="loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"></i></div>
+								<p style="font-size:1.3em;font-weight:500" class="" id="errorBox"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8 col-sm-offset-4">
+									<div class="col-sm-3"><input type="button" value="Clear" class="btn" ng-click="reloadCtrlr()"></div>
+									<div class="col-sm-6">
+										<input type="submit" value="Submit" class="btn-success btn pull-right" ng-click="raiseReq()"/>
+									</div>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> <!-- container-fluid -->

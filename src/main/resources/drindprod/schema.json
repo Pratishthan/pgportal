@@ -1,0 +1,416 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"title": "Merchant Onboarding object",
+	"type": "object",
+	"properties": {
+		"instn_id": {
+			"description": "In institution ID special characters are not allowed",
+			"type": ["string", "null"],
+			"pattern": "^[a-zA-Z0-9]{1,16}$"
+		},
+		"app_number": {
+			"description": "In application number special characters are ",
+			"type": ["string", "null"],
+			"pattern": "^[a-zA-Z0-9]{1,20}$"
+		},
+		"agg_merch_id": {
+			"description": "In institution ID special characters are not allowed",
+			"type": ["string", "null"]
+		},
+		"legal_entity_name": {
+			"description": "In Legal Entity name special characters are not allowed",
+			"type": ["string", "null"],
+			"pattern": "^[a-zA-Z0-9 ]{1,128}$"
+		},
+		"merchant_class": {
+			"description": "In merchant class valid numerics are allowed",
+			"type": ["string", "null"],
+			"pattern": "^[0-9]{4}$"
+		},
+		"instn_class": {
+			"description": "In institution class valid numerics are allowed",
+			"type": ["string", "null"],
+			"pattern": "^[0-9]{2}$"
+		},
+		"b_entity_type": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of numeric type",
+							"type": "number"
+						}
+					}
+				}
+			}
+		},
+		"bc_gender_options": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of numeric type",
+							"type": "number"
+						}
+					}
+				}
+			}
+		},
+		"bc_first_name": {
+			"description": "In Business Contact First Name special characters are not allowed",
+			"type": ["string", "null"]
+		},
+		"bc_last_name": {
+			"description": "Business Contact Last Name special characters are not allowed",
+			"type": ["string", "null"]
+		},
+		"bc_mobile_number": {
+			"description": "Business Contact Mobile Number",
+			"type": ["string", "null"]
+		},
+		"bc_landline_number": {
+			"description": "Business Contact Landline Number",
+			"type": ["string", "null"]
+		},
+		"bc_email": {
+			"description": "Business Contact E-mail",
+			"type": ["string", "null"]
+		},
+		"dir_gender_options": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of numeric type",
+							"type": "number"
+						}
+					}
+				}
+			}
+		},
+		"dir_first_name": {
+			"description": "Director First Name",
+			"type": ["string", "null"]
+		},
+		"dir_last_name": {
+			"description": "Director Last Name",
+			"type": ["string", "null"]
+		},
+		"dir_addr_1": {
+			"description": "Director Address Line 1",
+			"type": ["string", "null"]
+		},
+		"dir_addr_2": {
+			"description": "Director Address Line 2",
+			"type": ["string", "null"]
+		},
+		"dir_pin_code": {
+			"description": "Director PIN Code",
+			"type": ["string", "null"]
+		},
+		"dir_email": {
+			"description": "Director E-mail ID must be in valid pattern",
+			"type": ["string", "null"]
+		},
+		"dir_pan": {
+			"description": "Director PAN",
+			"type": ["string", "null"]
+		},
+		"dir_country": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of numeric type",
+							"type": "number"
+						}
+					}
+				}
+			}
+		},
+		"le__addr_line1": {
+			"description": "Legal Entity Address Line 1",
+			"type": ["string", "null"]
+		},
+		"le_addr_line2": {
+			"description": "Legal Entity Address Line 2",
+			"type": ["string", "null"]
+		},
+		"le_pin": {
+			"description": "Legal Entity PIN Code",
+			"type": ["string", "null"]
+		},
+		"le_country": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of numeric type",
+							"type": "number"
+						}
+					}
+				}
+			}
+		},
+		"bd_ian": {
+			"description": "Institution Account Number",
+			"type": ["string", "null"],
+			"pattern": "^[A-Za-z0-9- ]{6,30}$"
+		},
+		"bd_ifsc": {
+			"description": "IFSC Code",
+			"type": ["string", "null"]
+		},
+		"bd_ban": {
+			"description": "Benificiary Account Name",
+			"type": ["string", "null"]
+		},
+		"bank_names": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Bank name should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						}
+					}
+				}
+			}
+		},
+		"settlement_freq": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Settlement frequency should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						}
+					}
+				}
+			}
+		},
+		"settlement_days": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+					"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Settlement days should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of numeric type",
+							"type": "number"
+						}
+					}
+				}
+			}
+		},
+		"settlement_term": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Settlement term should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of string type",
+							"type": ["string", "null"]
+						}
+					}
+				}
+			}
+		},
+		"channel_id": {
+			"type": "object",
+			"properties": {
+				"SelectedOption": {
+				"type": "object",
+					"properties": {
+						"Name": {
+							"description": "Channel ID should be of string type",
+							"type": ["string", "null"]
+						},
+						"ID": {
+							"description": "Should be of numeric type",
+							"type": "number"
+						}
+					}
+				}
+			}
+		},
+		
+		"thisStoreUsers": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"user_id": {
+						"description": "User ID should be of string type",
+						"type": ["string", "null"]
+					},
+					"user_role": {
+						"type": "object",
+						"properties": {
+							"Name": {
+								"description": "User role should be of string type",
+								"type": ["string", "null"]
+							},
+							"ID": {
+								"description": "Should be of string type",
+								"type": ["string", "null"]
+							}
+						}
+					}
+				}
+			}
+		},
+		"store_id": {
+			"type": "array",
+			"items": {
+				"description": "Store ID should be type string",
+				"type": ["string", "null"]
+			}
+		},
+		"store_name": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"store_address": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"store_locator": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"store_mobile": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"store_email": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"store_contact_name": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"store_country": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"SelectedOption": {
+						"properties": {
+							"Name": {
+								"type": ["string", "null"]
+							},
+							"ID": {
+								"type": "number"
+							}
+						}
+					}
+				}
+			}
+		},
+		"store_pin": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"delight_program": {
+			"type": "array",
+			"items": {
+				"type": ["string", "null"]
+			}
+		},
+		"kyc_tin":{
+			"description": "TIN",
+			"type": ["string", "null"]
+		},
+		"kyc_crn":{
+			"description": "Company registration number",
+			"type": ["string", "null"]
+		},
+		"kyc_pan":{
+			"description": "KYC PAN",
+			"type": ["string", "null"]
+		},
+		"kyc_stn":{
+			"description": "Sales Tax Number",
+			"type": ["string", "null"]
+		},
+		"kyc_vn":{
+			"description": "VAT Number",
+			"type": ["string", "null"]
+		},
+		"agent_id":{
+			"description": "Agent ID",
+			"type": ["string", "null"]
+		},
+		"empl_id":{
+			"description": "Employee ID",
+			"type": ["string", "null"]
+		}
+	}
+}

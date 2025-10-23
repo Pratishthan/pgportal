@@ -1,0 +1,90 @@
+<div class="page-heading row">
+	<h1 class="col-xs-6 col-sm-6 col-md-3 col-lg-3">Dashboard</h1>
+</div>
+<div class="container-fluid">
+	<div class="tab-content" ng-controller="aggr_dash_ctrl">
+		<div class="tab-pane active" id="dashboard-tab1">
+			<div data-widget-group="group-dynamictile">
+					<div class="row" container-fluid>
+						<div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 row-eq-height" ng-repeat="header in headers">
+							<a data-target="#tab{{$index + 1}}" data-toggle="tab">
+								<div class="amazo-tile tile-success "
+									style="visibility: visible" ng-click="itemClicked(header.id)"
+									ng-class="{ xyzt: header.id == selectedIndex, blurred:oneSelected != 'initial' && header.id != selectedIndex}">
+									<div class="tile-heading">
+										<div class="title dash-title">{{header.title}}</div>
+										<div class="secondary color_white">{{header.day}}</div>
+									</div>
+									<div class="tile-body">
+										<div class="content dash_head"
+											ng-hide="header.payout_count_view">
+											</br>
+										</div>
+										<div class="content dash_head"
+											ng-show="header.show_count">{{header.number}}
+										</div>
+										<div class="content dash_head"
+											ng-hide="header.show_count"></br>
+										</div>
+										<div class="content dash_head"
+											ng-show="header.show_amount">&#x20b9 {{header.amount}}
+										</div>
+										<div class="content dash_head"
+											ng-hide="header.show_amount"></br>
+										</div>
+									</div>
+								</div>
+							</a>
+						</div>
+					</div>
+				</div>
+				<div data-widget-group="group1">
+					<div class="row">
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+							<div ng-show="loader">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+						</div>
+					</div>
+					<div class="row" id="tab2" class="tab-panel">
+						<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 width100">
+							<div class="panel panel-default demo-dashboard-graph"
+								data-widget="">
+								<div class="panel-heading">
+									<div class="row">
+										<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+										<p align=center>Transaction Count</p>
+										</div>
+									</div>
+								</div>
+								<div class="panel-body ">
+									<div align=right">
+										<svg id="test1" class="mypiechart"></svg>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6 width100">
+							<div class="panel panel-default demo-dashboard-graph"
+								data-widget="">
+								<div class="panel-heading">
+									<div class="row">
+										<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+										<p align=center>Transaction Amount</p>
+										</div>
+									</div>
+								</div>
+								<div class="panel-body">
+									<div align=center>
+										<svg id="test2" class="mypiechart"></svg>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<!-- .container-fluid -->

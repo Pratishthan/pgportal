@@ -1,0 +1,104 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6 col-md-6 col-lg-6 ">DSA Search/Merchant Volume Info</h1>
+</div>
+<div class="container-fluid" ng-controller="AggSearchCtrl">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3 title_weight" style="margin-top:5px">Merchant ID / Aggregator ID :</div>
+                        <div>
+                            <input class="col-xs-3 col-sm-3 col-md-3 col-lg-3" type="text" id="merch" placeholder="Enter merchant name/id" style="padding-top: 4px;padding-bottom: 4px;" ng-model="merchant_name" ng-keyup="SearchMerchant()" autocomplete="off">
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3 col-lg-2" style="margin-top: 0px">
+                            <input type="submit" id="submit" value="Submit" class="btn-success btn pull-right" ng-click="merchantSearch()" />
+                        </div>
+                    </div></br></br>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center has-success">
+                            <p id="errorBox" class="hidden"></p>
+                            <div ng-show="loading">
+					            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+					        </div>
+                        </div>
+                    </div></br></br>
+                    <div class="form-group row">
+                    	<div class="form-group row center">
+							<div class="col-sm-6 col-md-4 col-lg-6">
+					             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Aggregator/Merchant ID : </label>
+					             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left" ><a ng-click="viewMerchantInfo(agg_data.merchant_id)"  ng-bind="agg_data.merchant_id"></a></label>
+					         </div>
+							 <div class="col-sm-6 col-md-4 col-lg-6">
+					             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Name : </label>
+					             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind="agg_data.name"></label>
+					         </div>
+				         </div>
+				         <div class="form-group row center">
+							 <div class="col-sm-6 col-md-4 col-lg-6">
+					             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Sales Person : </label>
+					             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind="agg_data.sales_person"></label>
+					         </div>
+					         <div class="col-sm-6 col-md-4 col-lg-6">
+					             <label class="col-sm-6 col-md-4 col-lg-6 title_weight text-right">Onboarding Date : </label>
+					             <label class="col-sm-6 col-md-6 col-lg-3 title_weight text-left"   ng-bind="agg_data.onboarding_date_for"></label>
+					         </div>				           
+				         </div>
+				         <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+					        <div class="panel-body panel-no-padding angular-dataTB">
+					            <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+					                <thead>
+					                    <tr>
+					                        <th rowspan="2" colspan="1" class="center">Sl. No</th>
+					                        <th rowspan="2" colspan="1" class="center">Merchant Id</th>
+					                        <th rowspan="2" colspan="1" class="center">Name</th>
+					                        <th rowspan="2" colspan="1" class="center">Agg ID</th>
+					                        <th rowspan="2" colspan="1" class="center">Product ID</th>
+					                        <th rowspan="2" colspan="1" class="center">Onboarding Date</th>
+					                        <th rowspan="2" colspan="1" class="center">Edit</th>
+					                        <th rowspan="1" colspan="5" class="center">Turnover</th>			
+					                    </tr>
+					                    <tr>
+					                    	<th colspan="1" class="center">Today</th>
+					                    	<th colspan="1" class="center">This Week</th>
+					                    	<th colspan="1" class="center">This Month</th>
+					                    	<th colspan="1" class="center">This Year</th>
+					                    	<th colspan="1" class="center">Till Date</th>
+					                    </tr>
+					                </thead>
+					                <tbody>
+						                <tr ng-repeat="form_elements in tran_list">
+						                    <td class="center">{{ $index+1 }} </td>
+						                    <td class="center"><a ng-click=viewMerchantInfo(form_elements.merchant_id)>{{form_elements.merchant_id}} </a></td>
+						                    <td class="center" ng-bind="form_elements.merchant_name"></td>
+						                    <td class="center" ng-bind="form_elements.agg_id"></td>
+						                    <td class="center" ng-bind="form_elements.product_id_for"></td>
+						                    <td class="center" ng-bind-html="form_elements.onboarding_date_for"></td>
+						                    <td class="center"><a ng-click="editMerchant(form_elements.merchant_id)">Details</a> / <a ng-click="editCharges(form_elements.merchant_id)">Charges</a></td>
+						                    <td class="center" ng-bind-html="form_elements.tot_vol_today_for"></td>
+						                    <td class="center" ng-bind-html="form_elements.tot_vol_week_for"></td>
+						                    <td class="center" ng-bind-html="form_elements.tot_vol_month_for"></td>
+						                    <td class="center" ng-bind-html="form_elements.tot_vol_year_for"></td>
+						                    <td class="center" ng-bind-html="form_elements.tot_vol_till_date_for"></td>
+						                </tr>
+					   				</tbody>
+					   				<tfoot>
+						   				<tr>
+						                	<th colspan="7" class="center">Total</th>
+						                    <td class="center" ng-bind-html="agg_data.ag_tot_vol_today_for"></td>
+						                    <td class="center" ng-bind-html="agg_data.ag_tot_vol_week_for"></td>
+						                    <td class="center" ng-bind-html="agg_data.ag_tot_vol_month_for"></td>
+						                    <td class="center" ng-bind-html="agg_data.ag_tot_vol_year_for"></td>
+						                    <td class="center" ng-bind-html="agg_data.ag_tot_vol_till_date_for"></td>
+						                </tr>
+					   				</tfoot>
+					   				
+					            </table>
+					        </div>
+					    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+[
+	{"type":"A","name":"Application Fee"},
+	{"type":"E","name":"EMD Fee"},
+	{"type":"S","name":"Security Deposit Fee"},
+	{"type":"O","name":"Other Fee"}
+]

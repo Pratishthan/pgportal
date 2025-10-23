@@ -1,0 +1,104 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Bulk Buyer Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="BulkPartyController as showCase" ng-init="init()">
+    <div class="row">
+        <div class="alert alert-info">
+            <h3>Instructions</h3>
+            <ol type="1">
+                <li>You can download sample file <a href="assets/bulk_party_upload.xlsx" target="_blank" download>here</a></li>
+                <li>The fields available are
+                    <ol type="a">
+                        <li>Name - Name of the party (Mandatory)</li>
+                        <li>Mobile No - Mobile number of the party. Please ensure that it is a valid 10 digit mobile number (Mandatory)</li>
+                        <li>Email ID - Email id of the party (Not Mandatory)</li>
+                        <li>Address Line1 - Address Line1 of the party (Not Mandatory)</li>
+                        <li>Address Line2 - Address Line2 of the party (Not Mandatory)</li>
+                        <li>City -	City of the party (Not Mandatory)</li>
+                        <li>State Code - State Code of party (Mandatory) <a data-toggle="modal" ng-click="displaydialog()" data-target="#detail_modal1" >check state code</a></li>
+                        <li>Pin Code - Pin Code of the party location(Not Mandatory)</li>
+                        <li>Party Code - Party Code of the party (Mandatory)</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <form name="bulkUpload" novalidate>
+        <div class="row">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="form-group">
+                            <label class="col-xs-4 col-sm-4 col-md-2 col-lg-2 control-label">Please Select a File</label>
+                            <div class="col-xs-6 col-sm-8 col-md-6 col-lg-6"> 
+	                            <label class="btn btn-primary " for="my-file-selector" ><input id="my-file-selector" 
+	                            type="file" style="display: none;" ng-disabled="eventFetching" 
+	                            onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+	                                Browse File
+	                            </label> <span class='label label-info' id="upload-file-info"></span>
+                            </div>
+                            <br>
+                            <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                                <div ng-show="B_loading">
+                                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                </div>
+                                <p id="B_errorBox" class="hidden"></p>
+                            </div>
+                            <br><br>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="panel-footer">
+                        <br>
+                         <div class="form-group">
+				        	<div class="row">
+				                <div class="center">
+				            		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+				                		<input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="reloadCtrlr()" ng-disabled="loading" />
+					
+				                		<input type="submit" id="submit" value="Upload" ng-disabled="submitDisabled" class="btn-success btn primary-button" ng-click="uploadFile()" />
+				            		</div>
+				        		</div>
+				            </div>
+						</div>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <br>
+    <br>
+    <br>
+    <div class="modal fade" id="detail_modal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                	 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title" id="myModalLabel">State Code List</h4>
+                </div>
+                <div class="modal-body">
+					<div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+                          <div class="panel-body panel-no-padding angular-dataTB">
+							    <table datatable="ng" dt-options="dtOptions1" dt-column-defs="dtColumnDefs1" class="table table-striped table-bordered table-hover datatables" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th>State</th>
+                                            <th>State code</th>
+                                        </tr>
+                                    </thead>
+                                    <tr ng-repeat="inv in arr_listx">
+                                        <td>{{inv.name}}</td>
+                                        <td>{{inv.code}}</td>
+                                    </tr>
+                                </table>
+						  </div>
+					</div>
+				</div>
+			</div>
+		</div>						
+    </div> 
+</div>

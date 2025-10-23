@@ -1,0 +1,14 @@
+{
+  "ignore_rules": [
+    {
+      "field": "registration_no",
+      "rule": "blank"
+    }
+  ],
+  "fields": {
+    "registration_no": {
+      "field": "Registration No",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">Request Multiple Payments</h1>
+</div>
+<div class="container-fluid" ng-controller="FundsTranBulkupldCtrl" ng-init="init()">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="alert alert-info">
+                <h3>Instructions</h3>
+                <ol type="1">
+                    <li>You can download sample file <a href="assets/funds_tran.xlsx" target="_blank" download>here</a></li>
+                    <li>The fields available are
+                        <ol type="a">
+                            <li>Request Id: a unique id for this request. Accepts only alpha-numeric and max 32 characters (Not mandatory)</li>
+                            <li>Acct Number: account number of the beneficiary. Accepts only alpha-numeric and max 24 characters (Mandatory)</li>
+                            <li>Acct Name: account name beneficiary. Accepts alpha-numeric space ,'&' and max 24 characters (Mandatory)</li>
+                            <li>IFSC Code: ifsc code of beneficiary bank. Accepts alpha-numeric and should be 11 characters (Mandatory)</li>
+                            <li>Amount: Amount to be transfered . Accepts only positive numbers upto 2 decimals (Mandatory)</li>
+                            <li>Transfer Type: Mode of transfer can be either I for IMPS or N for NEFT/RTGS (Not Mandator.By default will be IMPS)</li>
+                        </ol>
+                    </li>
+                </ol>
+            </div>
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-editbox" data-widget-controls=""></div>
+                <div class="panel-body">
+                    <form name="bulkUpload" class="form-horizontal row-border" novalidate>
+                    	<div class="form-group row ">
+			                <strong class="col-xs-offset-6 col-sm-offset-7 col-md-offset-8 col-lg-offset-9 col-xs-6 col-sm-6 col-md-4 col-lg-3  control-label">
+								Available Balance :  (&#8377) <span ng-bind-html="walBal">0.00</span>
+							</strong>
+			            </div>
+			            <div class="form-group row ">
+	                        <div class="col-xs-10 col-sm-8 col-md-6 col-lg-4">
+	                            <span>Please Select CSV File</span> 
+									<label class="btn btn-primary" for="my-file-selector"> 
+										<input id="my-file-selector" type="file" style="display: none;"
+											onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">								
+										Browse File
+									</label> 
+									<span class='label label-info' id="upload-file-info">
+									</span>
+	                            
+	                        </div>
+								 <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+									<div ng-show="loading">
+										<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+									</div>
+									<p id="errorBox" class=""></p>
+								</div>
+                        </div>
+                        <div class="panel-footer">
+                            <div class="row">
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <a href="#"><input type="button" value="Cancel" class="btn-default btn pull-left" /></a>
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                </div>
+                                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 center">
+                                    <input type="button" value="Submit" ng-click="fileCheck()" class="btn-success btn pull-right" ng-disabled="submitDisabled" />
+                                    <input type="button" id="warn" data-toggle="modal" data-target="#warnModal" class="btn-success btn hidden"/>
+                                    <input type="button" id="otp" data-toggle="modal" data-target="#detail_modal" class="btn-success btn hidden"/>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detail_modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+                    <h4 class="modal-title" ng-hide="modifyForm_data_flag" id="myModalLabel">Fund transfer Details </h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Bulk Upload details *</label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">File name :</label>
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="bulk_upld_data.file_name"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Total Records : </label>
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="bulk_upld_data.total_records"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Successful Records : </label>
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="bulk_upld_data.succ_records"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Failure Records : </label>
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label" ng-bind="bulk_upld_data.fail_records"></label>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">Enter OTP to validate*</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                <input class="form-control" ng-disabled="requested" maxlength="6" type="text" name="otp" placeholder="OTP" ng-model="bulk_upld_data.otp" value="">
+                                <span id="searchclear" class="fa fa-times" ng-click="clear('otp')"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <div class="col-sm-12 col-md-8 col-lg-10 pull-right">
+                            <button type="button" ng-disabled="resendBlocked" ng-click="OTPReq('R')" class="btn-success btn btn-secondary  pull-right">Regenerate</button>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+                        <div ng-show="M_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <p id="M_errorBox" class="hidden"></p>
+                    </div>
+                    <div class="modal-footer row">
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                            <button type="button" class="btn btn-secondary" id="close_mdl" data-dismiss="modal">Close</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="OTPReq('V')" class="btn-success btn btn-secondary ">Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="row" >
+        <div class="modal fade col-xs-12 col-xs-offset-0 col-sm-12 col-sm-offset-0 col-md-offset-4 col-md-6 col-lg-offset-4 col-lg-6 " id="warnModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content" style="width:70%">
+                    <div class="modal-header">
+                        <div class="pull-right ">
+                            <button class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close">
+									<span aria-hidden="true">X</span>
+								</button>
+                        </div>
+                        <h4 class="modal-title center title_weight" id="myModalLabel">Confirm</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="center">
+                            <span>Theres was a file already uploaded with this name do you want to re-upload?</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div>
+                            <button type="button" class="col-xs-offset-3 col-xs-2 center btn btn-secondary" data-dismiss="modal">No</button>
+                        </div>
+                        <div>
+                            <button type="button" class="col-xs-offset-2 col-xs-2 center btn-success btn btn-secondary" data-dismiss="modal" ng-click="uploadFile()">Yes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,92 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Bulk Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="BulkCollectPayController as showCase" ng-init="init()">
+    <div class="row">
+        <div class="alert alert-info">
+            <h3>Instructions</h3>
+            <ol type="1">
+                <li>You can download sample file <a href="assets/bulk_collect.xlsx" target="_blank" download>here</a></li>
+                <li>The fields available are
+                    <ol type="a">
+                        <li>Email id- Payer Email id (Not Mandatory)</li>
+                        <li>Amount- Amount to be collected(Mandatory)</li>
+                        <li>Payer Name - Payer name (Not Mandatory)</li>
+                        <li>Payer mobile - Payer mobile no where the payment link SMS is delivered. Please ensure that it is a valid 10 digit mobile number (Not Mandatory)</li>
+                        <li>Remarks - Extra information for this txn(Not Mandatory)</li>
+                        <li>Agent mobile no - Mobile no of the agent who is intimated of the payment. This is generally your business partner(Not Mandatory)</li>
+                        <li>Consumer Ref No - Virtual account no for paying through internet banking (Not Mandatory)</li>
+                        <li>Expiry date - Please enter a desired date of expiry. The payment link will expire at 23:59 hours on the Expiry date. If this field is blank, the payment link will expire next day at 23:59 hrs.(Not Mandatory)</li>
+                        <li>Invoice Id - Unique Id to be sent which can be later used for reference (Not Mandatory)</li>
+                        <li>Remarks : The following Addnl Dtls columns are just information which can be sent in email and wont be processed. Each column can take 100 characters (Not Mandatory)</li>
+                        <li>Addnl Dtl1 - Please enter Additional Information 1(Not Mandatory)</li>
+                        <li>Addnl Dtl2 - Please enter Additional Information 2(Not Mandatory)</li>
+                        <li>Addnl Dtl3 - Please enter Additional Information 3(Not Mandatory)</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+    </div>
+    <form name="bulkUpload" novalidate>
+        <div class="row">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="form-group" ng-show="p_instnClass=='01' || p_instnClass=='04'">
+                            <label class="col-xs-4 col-sm-4 col-md-2 col-lg-2 control-label">Merchant ID*</label>
+                            <div class="col-xs-6 col-sm-6 col-md-3 col-lg-3">
+                                <div class="input-group" ng-show="p_instnClass=='01'">
+                                    <span class="input-group-addon">
+                                        <i class="fa fa-user"></i>
+                                    </span>
+                                    <input class="form-control" type="text" id="auto" placeholder="Enter merchant  id" ng-model="merchant_name_opr" ng-keyup="SearchMerchant()">
+                                </div>
+                                <div ng-show="p_instnClass=='04'">
+                                    <select ng-model="merchant_id_agg" class="form-control" id="merchant_id_agg" ng-options="x.value for x in merchant_id_name_list" style="margin-top:0px">
+                                        <option value="" disabled>Please Select Merchant ID</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row">
+                        <div class="form-group">
+                            <label class="col-xs-4 col-sm-4 col-md-2 col-lg-2 control-label">Please Select a File</label>
+                            <div class="col-xs-6 col-sm-8 col-md-6 col-lg-6"> 
+	                            <label class="btn btn-primary " for="my-file-selector" ><input id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching" onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+	                                Browse File
+	                            </label> <span class='label label-info' id="upload-file-info"></span>
+                            </div>
+                            <br>
+                            <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                                <div ng-show="B_loading">
+                                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                                </div>
+                                <p id="B_errorBox" class="hidden"></p>
+                            </div>
+                            <br><br>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="panel-footer">
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                                <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+                            </div>
+                            <div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                                <!-- <input type="button" value="Download Fee" class="btn-success btn "  ng-click="GenerateFeeRecords()" /> -->
+                            </div>
+                            <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3  center">
+                                <input type="submit" value="Upload" ng-click="uploadFile()" class="btn-success btn " ng-disabled="submitDisabled" />
+                            </div>
+                        </div>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

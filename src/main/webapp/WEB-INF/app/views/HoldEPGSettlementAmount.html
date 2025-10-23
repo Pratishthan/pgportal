@@ -1,0 +1,274 @@
+<div class="page-heading">
+    <h1 class="col-xs-12 col-sm-8 col-md-8 col-lg-8" id="TranType">Hold/Release Payout Transaction </h1>
+</div>
+<div class="container-fluid" ng-controller="HoldEPGSettlementAmountCtrl" ng-init="init()">
+
+    <div class="row">
+        <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2" style="margin-top:8px">Merchant Name/ID</div>
+        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+            <input class="col-xs-12 col-sm-12 col-md-12 col-lg-10" type="text" id="auto" placeholder="Enter merchant name/id" style="padding-top: 4px;padding-bottom: 4px;" ng-model="merchant_name" ng-keyup="SearchMerchant()">
+        </div>
+
+        <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2  " style="margin-top:5px">Payment Reference</div>
+        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+            <input class="col-xs-12 col-sm-12 col-md-12 col-lg-10" type="text" placeholder="Enter payment reference" style="padding-top: 4px;padding-bottom: 4px;" ng-model="payment_reference">
+        </div>
+    </div>
+    </br>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2 " style="margin-top:5px">Date Range</div>
+        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+            <div id="reportrange" class="col-xs-12 col-sm-12 col-md-12 col-lg-10">
+                <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2 " style="margin-top:5px">Amount Above (&#8377;)</div>
+        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+            <input class="col-xs-12 col-sm-12 col-md-12 col-lg-10" type="number" placeholder="Enter amount" style="padding-top: 4px;padding-bottom: 4px;" ng-model="amount" />
+        </div>
+
+    </div>
+
+    </br>
+    <div class="row">
+        <div class="col-xs-12 col-sm-4 col-md-12 col-lg-2 " style="margin-top:8px">Action *</div>
+        <div class="col-xs-12 col-sm-8 col-md-6 col-lg-4">
+            <select id="" name="epg_id" class="col-xs-12 col-sm-12 col-md-12 col-lg-10" ng-model="action">
+                <option value="" selected ng-disabled="disable">--Select--</option>
+                <option value="H">Hold</option>
+                <option value="R">Release</option>
+            </select>
+        </div>
+    </div>
+    </br>
+    <div class="row">
+        <div class="center">
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+                <input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="clearForm()" ng-disabled="loading" />
+
+                <input type="submit" id="submit" value="Search" ng-disabled="loading" class="btn-success btn primary-button" ng-click="fetchRecord('U')" />
+
+            </div>
+        </div>
+    </div>
+
+
+    </br>
+    <div class="row">
+        <div class="form-group row" ng-hide="hide_hold_flag">
+            <strong class="col-xs-offset-6 col-sm-offset-7 col-md-offset-8 col-lg-offset-9 col-xs-6 col-sm-6 col-md-4 col-lg-3  control-label text-right">
+                Total Amount To Hold : &#8377 <span ng-bind-html="total_amt">0.00</span>
+            </strong>
+
+        </div>
+        <div class="form-group row" ng-hide="hide_release_flag">
+            <strong class="col-xs-offset-6 col-sm-offset-7 col-md-offset-8 col-lg-offset-9 col-xs-6 col-sm-6 col-md-4 col-lg-3  control-label text-right">
+                Total Amount To Release : &#8377 <span ng-bind-html="total_amt">0.00</span>
+            </strong>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+            <div ng-show="loading">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="errorBox" class="hidden"></p>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" dt-instance="dtInstanceCallback" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead>
+                        <tr>
+                            <th>S/N</th>
+                            <th>Merchant Id</th>
+                            <th>Payment Reference</th>
+                            <th>Transaction Date</th>
+                            <th>Amount</th>
+                            <th ng-hide="hold_rem_hide">Hold Remarks</th>
+                            <th ng-hide="rel_rem_hide">Release Remarks</th>
+
+
+                            <th data-priority="1" class="center"><input type="checkbox" ng-model="settings.selectAll" ng-change="clear_commentAll()"></th>
+                            <th data-priority="1">
+                                <div class="input-group">
+                                    <span class="input-group-addon">
+                                        <i class="fa fa-pencil"></i>
+                                    </span>
+                                    <input type="text" id="error_code_input1" class="form-control" placeholder="Remarks" ng-model="settings.commentAll" ng-disabled="!settings.selectAll">
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tr ng-repeat="payout_tran in tran_list">
+                        <td>{{ $index+1}}</td>
+                        <td>{{ payout_tran.merchant_id }}</td>
+                        <td>{{ payout_tran.payment_reference}}</td>
+                        <td>{{ payout_tran.payment_date_str}}</td>
+                        <td ng-bind-html="payout_tran.amount"></td>
+                        <td ng-hide="hold_rem_hide">{{payout_tran.hold_remark}}</td>
+                        <td ng-hide="rel_rem_hide">{{payout_tran.rel_remark}}</td>
+                        <td class="center">
+                            <input type="checkbox" ng-model="payout_tran.result" ng-change="modifyForm_Data_modal(payout_tran.result,$index)">
+                        </td>
+                        <td>
+                            <div class="input-group">
+                                <span class="input-group-addon">
+                                    <i class="fa fa-pencil"></i>
+                                </span>
+                                <input type="text" id="error_code_input1" class="form-control" placeholder="Remarks" ng-model="payout_tran.comment" ng-blur="addComment(payout_tran.result,payout_tran.comment,$index)" ng-disabled="!payout_tran.result">
+                            </div>
+                        </td>
+                    </tr>
+                    <tbody class="tbody">
+                    </tbody>
+                    <tfoot class="hidden">
+                        <tr>
+                            <td></td>
+                            <td><span id="tbl_footer"></span></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="panel-footer">
+                    <div>
+                        <div class="pull-right" ng-show="more_exists_loading">
+                            <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                        </div>
+                        <div class="pull-right" ng-show="more_exists">
+                            <a><span ng-click="fetchRecord()">More>></span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    </br>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <div class="pull-right">
+                <input type="submit" id="Hold" ng-click="displayHoldReleasetransaction()" value="Hold" ng-disabled="disable_update_flag" ng-hide="hide_hold_flag" style="margin-top: 7px;" class="btn-success btn pull-right" data-toggle="modal" data-target="#detail_modal1" style="background-color: #e0e0e0; border-color: #e0e0e0" class="btn" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 col-md-12 col-lg-12">
+            <div class="pull-right">
+                <input type="submit" id="Release" ng-click="displayHoldReleasetransaction()" value="Release" ng-disabled="disable_update_flag" ng-hide="hide_release_flag" style="margin-top: 7px;" class="btn-success btn pull-right" data-toggle="modal" data-target="#detail_modal1" style="background-color: #e0e0e0; border-color: #e0e0e0" class="btn" />
+            </div>
+        </div>
+    </div>
+    </br></br></br>
+    <div class="modal fade" id="detail_modal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+
+                    <h4 class="modal-title" id="myModalLabel" ng-hide="hide_hold_flag">Hold Transaction</h4>
+                    <h4 class="modal-title" id="myModalLabel" ng-hide="hide_release_flag">Release Transaction</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12">
+
+
+                            <table class="pull-right col-lg-5 title_weight" style="margin-left:5px;margin-top:8px" ng-hide="hide_hold_flag">
+                                <tr>
+                                    <td>Total Amount To Hold (&#8377;):</td>
+                                    <td ng-bind-html="modal_total_amt"></td>
+                                </tr>
+                            </table>
+                            <table class="pull-right col-lg-5 title_weight" style="margin-left:5px;margin-top:8px" ng-hide="hide_release_flag">
+                                <tr>
+                                    <td>Total Amount To Release (&#8377;):</td>
+                                    <td ng-bind-html="modal_total_amt"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+                            <div class="panel-body panel-no-padding angular-dataTB">
+                                <table datatable="ng" dt-options="dtOptions1" dt-column-defs="dtColumnDefs1" class="table table-striped table-bordered table-hover datatables" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th>S/N</th>
+                                            <th>Merch Id</th>
+                                            <th>Payment Reference</th>
+                                            <th>Tran Date</th>
+                                            <th>Amt</th>
+                                            <th>Remarks</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tr ng-repeat="payout_tran in arr_listx">
+                                        <td>{{ $index+1}}</td>
+                                        <td>{{ payout_tran.merchant_id }}</td>
+                                        <td>{{ payout_tran.payment_reference}}</td>
+                                        <td>{{ payout_tran.payment_date_str }}</td>
+                                        <td ng-bind-html="payout_tran.amount"></td>
+
+                                        <td>{{payout_tran.comment}}</td>
+
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12  has-success" style="text-align: center; margin: 1em">
+                            <div ng-show="M_loading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="M_errorBox" class="hidden"></p>
+                        </div>
+                    </div>
+                    <div class="modal-footer row">
+
+                        <div class="row" ng-hide="hide_error_table">
+                            <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+                                <div class="panel-body panel-no-padding angular-dataTB">
+                                    <table datatable="ng" dt-options="dtOptions2" dt-column-defs="dtColumnDefs2" class="table table-striped table-bordered table-hover datatables" width="100%">
+                                        <thead>
+                                            <tr>
+                                                <th>S/N</th>
+                                                <th>Payment Reference</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tr ng-repeat="error_detail in err_list">
+                                            <td>{{ $index+1}}</td>
+                                            <td>{{ error_detail.payment_reference}}</td>
+                                            <td>{{ error_detail.err_msg }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                            <button type="button" class="btn btn-secondary" ng-click="closeModal()" data-dismiss="modal">Close</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right" ng-hide="hide_hold_flag">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="holdTransaction()" ng-disabled="disable_flag" class="btn-success btn btn-secondary ">Hold</button>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right" ng-hide="hide_release_flag">
+                            <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                            <button type="button" ng-click="holdTransaction()" ng-disabled="disable_flag" class="btn-success btn btn-secondary ">Release</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,42 @@
+<div class="page-heading">
+    <h1 class="col-sm-3">Upload Multiple Fees Request</h1>
+</div>
+<div class="container-fluid" ng-controller="SchoolbulkUploadController" ng-init="init()">
+    <!-- <div class="alert alert-info">
+				<p>You can download sample file <a href="assets/Bulk_fees_request_smpl.csv" target="_blank" download>here</a>
+			</div> -->
+    <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+        <form name="bulkUpload" class="form-horizontal row-border" novalidate>
+            <div class="panel-body">
+                <div class="col-sm-offset-3 form-group">
+                    <span>Please Select CSV File</span>
+                    <label class="btn btn-primary" for="my-file-selector"> 
+                    	<input  id="my-file-selector" type="file" style="display: none;" onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">								
+                    	Browse File
+					</label>
+                    <span class='label label-info' id="upload-file-info"></span>
+                </div>
+                <input type="hidden" ng-model="merchId" />
+                <input type="hidden" ng-model="instnId" />
+                <input type="hidden" ng-model="eventId" />
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xs-12 has-success" style="text-align: center; margin: 1em">
+                    <div ng-show="loading">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                    </div>
+                    <p id="errorBox" class=""></p>
+                </div>
+            </div>
+            <div class="panel-footer">
+                <div class="row">
+                    <div class="col-xs-4 col-sm-4 col-md-3 col-lg-2  center">
+                        <input type="button" value="Reset" ng-click="reset()" class="btn-default btn " />
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-3 col-lg-2 col-xs-offset-2 col-sm-offset-2 col-md-offset-3 col-lg-offset-2 text-right">
+                        <input type="submit" value="Submit" ng-click="uploadFile()" class="btn-success btn pull-right" ng-disabled="submitDisabled" />
+                    </div>
+                </div>
+                <br>
+            </div>
+        </form>
+    </div>
+</div>

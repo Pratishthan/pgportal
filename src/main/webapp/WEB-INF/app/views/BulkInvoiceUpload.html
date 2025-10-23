@@ -1,0 +1,72 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Bulk Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="BulkInvoiceUploadCtrl as showCase" ng-init="init()">
+    <div class="row">
+        <div class="alert alert-info">
+           <h3>Instructions</h3>
+            <ol type="1">
+                <li>You can download sample file 
+                	<a ng-if="p_instnClass=='01'" href="assets/BulkInvoice.xlsx" target="_blank" download>here</a>
+                	<a ng-if="p_instnClass=='13'" href="assets/BulkInvoiceSS.xlsx" target="_blank" download>here</a>
+                	<a ng-if="p_instnClass=='15'" href="assets/BulkInvoiceBB.xlsx" target="_blank" download>here</a>
+                	<a ng-if="p_instnClass=='14' || p_instnClass== '16'" href="assets/BulkInvoiceSUB.xlsx" target="_blank" download>here</a>
+                </li>
+                <li>The fields available are
+                    <ol type="a">
+                        <li ng-if="p_instnClass=='01'">Buyer ID: Buyer/Dealer Institution id who has to pay this invoice. (Mandatory)</li>
+                        <li ng-if="p_instnClass=='01' || p_instnClass=='13'">Buyer Code: Buyer/Dealer code who has to pay this invoice. (Mandatory)</li>
+                        <li ng-if="p_instnClass=='01'">Seller ID: Seller/Distributor Institution to who is recipient . (Mandatory)</li>
+                        <li ng-if="p_instnClass=='01' || p_instnClass=='15'">Seller Code: Seller/Distributor code who is recipient . (Mandatory)</li>
+                        <li>Invoice ID: Id of the invoice raised. (Mandatory)</li>
+                        <li>Invoice Date: date on which the invoice raised.If Date is not passed todays date will be populated</li>
+                        <li>Due Date: date by when the invoice has to be paid.If Due Date is not passed due date will be calculated as 30 days + invoice date </li>
+                        <li>Amount: Amount to be paid .(Mandatory)</li>
+                        <li>Remarks: Any information related to the invoice. Maximum 200 characters.(Not Mandatory)</li>
+                    </ol>
+                </li>
+          	</ol>
+        </div>
+    </div>
+    <form name="bulkUpload" novalidate>
+        <div class="row">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-body">
+                	<div class="form-group row">
+                         <label class="col-xs-4 col-sm-4 col-md-2 col-lg-2 control-label">Please Select a File</label>
+                         <div class="col-xs-6 col-sm-8 col-md-6 col-lg-6"> 
+                          <label class="btn btn-primary " for="my-file-selector" ><input id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching" onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+                              Browse File
+                          </label> <span class='label label-info' id="upload-file-info"></span>
+                         </div>
+                         <br>
+                         <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                             <div ng-show="B_loading">
+                                 <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                             </div>
+                             <p id="B_errorBox" class="hidden"></p>
+                         </div>
+                         <br><br>
+                    </div>
+                </div>
+                <div>
+                    <div class="panel-footer">
+                        <br>
+                        <div class="form-group">
+				        	<div class="row">
+				                <div class="center">
+				            		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+				                		<input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="reloadCtrlr()" ng-disabled="loading" />
+					
+				                		<input type="submit" id="submit" value="Upload" ng-disabled="submitDisabled" class="btn-success btn primary-button" ng-click="uploadFile()" />
+				            		</div>
+				        		</div>
+				            </div>
+						</div>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

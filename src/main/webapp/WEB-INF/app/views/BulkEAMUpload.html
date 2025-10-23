@@ -1,0 +1,65 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Bulk Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="BulkEAMUploadCtrl as showCase" ng-init="init()">
+    <div class="row">
+        <div class="alert alert-info">
+           <h3>Instructions</h3>
+            <ol type="1">
+                <li>You can download sample file 
+                	<a ng-if="scr=='ADD'" href="assets/InvoiceEAMC.xlsx" target="_blank" download>here</a>
+                	<a ng-if="scr=='MODIFY'" href="assets/InvoiceEAMAD.xlsx" target="_blank" download>here</a>
+                </li>
+                <li>The fields available are
+                    <ol type="a">
+                        <li>User Id: Agent/Delivery personnel (FOS) user id (Mandatory)</li>
+                        <li class="hidden">Party Id: Buyer Institution id to whom this buyer is linked (Mandatory)</li>
+                        <li >Party Code: Buyer Party code to whom this buyer is linked (Mandatory)</li>
+                        <li ng-if="scr=='MODIFY'" >Action: Action to be performed For activate pass A for deactivate pass D(Mandatory)</li>
+                    </ol>
+                </li>
+          	</ol>
+        </div>
+    </div>
+    <form name="bulkUpload" novalidate>
+        <div class="row">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-body">
+                	<div class="form-group row">
+                         <label class="col-xs-4 col-sm-4 col-md-2 col-lg-2 control-label">Please Select a File</label>
+                         <div class="col-xs-6 col-sm-8 col-md-6 col-lg-6"> 
+                          <label class="btn btn-primary " for="my-file-selector" ><input id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching" onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+                              Browse File
+                          </label> <span class='label label-info' id="upload-file-info"></span>
+                         </div>
+                         <br>
+                         <div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+                             <div ng-show="B_loading">
+                                 <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                             </div>
+                             <p id="B_errorBox" class="hidden"></p>
+                         </div>
+                         <br><br>
+                    </div>
+                </div>
+                <div>
+                    <div class="panel-footer">
+                        <br>
+                        <div class="form-group">
+				        	<div class="row">
+				                <div class="center">
+				            		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center">
+				                		<input type="submit" value=" Clear " class="btn-default btn secondary-button" ng-click="reloadCtrlr()" ng-disabled="loading" />
+					
+				                		<input type="submit" id="submit" value="Upload" ng-disabled="submitDisabled" class="btn-success btn primary-button" ng-click="uploadFile()" />
+				            		</div>
+				        		</div>
+				            </div>
+						</div>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

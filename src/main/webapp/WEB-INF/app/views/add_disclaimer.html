@@ -1,0 +1,60 @@
+<div class="page-heading">
+    <h1 class="col-md-3">Add Disclaimer</h1>
+</div>
+
+
+<div class="container-fluid" ng-controller="AddDisclaimerCtrl" ng-init="init()">
+   <div class="row">
+      <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+         <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <div class="panel-body">
+               <fieldset ng-disabled="isSaving">
+                  <form role="form" ng-model="tender"  name="tender" class="form-horizontal" ng-submit="submit(payForm.$valid)" novalidate>
+
+
+                    <div class="form-group">
+                                   <label class="col-xs-12 col-sm-4 col-md-4 col-lg-4 control-label">Add Disclaimer</label>
+                                   <div class="col-xs-12 col-sm-8 col-md-6 col-lg-6">
+                                          <div class="input-group">
+                                             <span class="input-group-addon">
+                                             <i class="fa fa-pencil"></i>
+                                             </span>
+                                             <textarea rows="4" name="tender_description" ng-maxlength="2000" ng-model="disclaimer" ng-pattern="/^[a-zA-Z0-9 \s \. \, \! \- ]+$/" class="form-control" placeholder="Enter Merchant Disclaimer"  />
+
+                                          </div>
+                                        <div class="col-sm-4 col-sm-offset-4 has-error">
+                                         <p ng-show="errorFlag" class="help-block">Please enter data</p>
+                                        </div>
+                                   </div>
+                      </div>
+
+                      <div class="form-group">
+                        <div class="col-xs-7 col-sm-7 col-md-7 col-lg-7 center" >
+                           <input type="submit" value="Submit" class="btn pull-right" ng-click="add_Disclaimer()"/>
+                        </div>
+                      </div>
+
+
+
+
+                  </form>
+               </fieldset>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <div class="modal fade" id="alertBox1" role="dialog"  tabindex='-1'>
+       <div class="modal-dialog modal-md">
+           <div class="modal-content">
+               <div class="modal-body">
+                   <p>{{alertBoxError}}</p>
+               </div>
+               <div class="modal-footer" style="padding: 6px">
+                   <button type="button" class="btn-primary btn btn-default" data-dismiss="modal">OK</button>
+               </div>
+           </div>
+       </div>
+   </div>
+
+</div>

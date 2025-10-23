@@ -1,0 +1,67 @@
+<div class="page-heading">
+   <h1 class="col-sm-6">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="BulkTranCreditUploadController" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+		  <div class="alert alert-info">
+			<h3>Instructions</h3>
+				<ol type="1">
+					<li>You can <a href="assets/CreditFarmers.xlsx" target="_blank" download>click here</a> to download a sample</li>
+					<li>The fields available are
+						<ol type="a">
+                    	<li>Sr. No - Sequence Number </li>
+                        <li>Registration No - Unique Farmer Id (Mandatory)</li>
+                        <li>Name - Farmer's Name </li>
+                        <li>District Name - Farmer's District Name </li>
+                        <li>Block Name - Farmer's Block Name </li>
+                        <li>Mobile No - Farmer's Mobile Number</li>
+                        <li>Subsidy Approved - Farmer's Subsidy amount (Mandatory) </li>                         
+						<li>Purpose Code - Purpose for the Limit Allocation</li>
+						<li>remarks - Purpose for the Limit Allocation</li>
+						</ol>
+					</li>
+				</ol>
+			</div>
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body">
+					<form name="bulkUpload" class="form-horizontal row-border"
+						novalidate>
+						<div class="col-sm-offset-3 form-group">
+							<span>Please Select a File</span> <label
+								class="btn btn-primary" for="my-file-selector"> <input
+								id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching"
+								onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+								Browse File
+							</label> <span class='label label-info' id="upload-file-info"></span> <input
+								type="hidden" ng-mode="merchId" /> <input type="hidden"
+								ng-mode="instnId" /> <input type="hidden" ng-mode="eventId" />
+							<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+								<div ng-show="loading">
+									<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+								</div>
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-sm-8 ">
+									<input type="button" value="Cancel"
+										class="btn-default btn pull-left" ng-click="reloadCtrlr()" />
+									<input type="submit"
+										value="Upload" ng-click="uploadFile()"
+										class="btn-success btn pull-right"
+										ng-disabled="submitDisabled" 
+									/>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div> 

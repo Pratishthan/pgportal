@@ -1,0 +1,65 @@
+<div class="page-heading">
+    <h1 class="col-sm-4">Activate/Deactivate</h1>
+</div>
+<div class="container-fluid" ng-controller="farmerActOrDeactController" ng-init="init()">
+    <div class="row">
+        <div class="form-group">
+                <div class="row">
+                    <div class="col-xs-12 col-sm-6 col-md-6 col-lg-2 title_weight">Enter Farmer Reg. No.</div>
+                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+								</span> 
+								<input class="form-control" type="text" id="farmer_id" placeholder="Enter farmer Reg. No."> 
+                            </div>
+                    </div>
+                    <div class="col-xs-10 col-sm-6 col-md-4 col-lg-2 center" >
+                        <input type="submit" id="submit" value="Submit" class="btn-success btn pull-right" ng-click="fetchUsers()" />
+                    </div>
+                </div>
+        </div>
+    </div>
+	<br>
+	<div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center;">
+	    <div ng-show="loading">
+	        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+	    </div>
+	    <p id="errorBox" class="hidden"></p>
+	</div>
+	<br><br>
+	<div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+	    <div class="panel-body panel-no-padding angular-dataTB">
+	        <table class="table table-striped table-bordered table-hover" width="100%">
+				<thead>
+                    <tr>
+                    	<th>Sl. No</th>
+                    	<th>Farmer Reg. No.</th>
+                    	<th>Name</th>
+                    	<!--<th>Email</th>-->
+                    	<th>Mobile No</th>
+                    	<th>District Name</th>
+                    	<th>Block Name</th>
+						<th>Status</th>
+                    	<th>Balance</th>
+                    	<th>Activate</th>
+                    	<th>Deactivate</th>
+                    </tr>
+                </thead>
+                <tr ng-repeat="form_elements in tran_list">
+                    <td>{{ $index+1 }} </td>
+                    <td>{{ form_elements.aadhaar_no }} </td>
+                    <td>{{ form_elements.user_first_name }} </td>
+                    <!--<td>{{ form_elements.email_id }} </td>-->
+                    <td>{{ form_elements.mobile_num }} </td>
+                    <td>{{ form_elements.user_district }} </td>
+                    <td>{{ form_elements.block_name }} </td>
+					<td>{{ form_elements.status }} </td>
+                    <td>{{ form_elements.balance }} </td>
+                    <td><span ng-show="form_elements.activate"><a ng-click="switchStatus($index,'A')">Activate <i class='fa fa-check text-success'></i></a></span></td>
+					<td><span ng-show="form_elements.deactivate"><a ng-click="switchStatus($index,'D')">Deactivate <i class='fa fa-times-circle text-danger'></i></a></span></td>
+                </tr>
+	        </table>
+	    </div>
+	</div>
+<br><br>
+</div>

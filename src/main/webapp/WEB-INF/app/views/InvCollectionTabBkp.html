@@ -1,0 +1,183 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6">Payout Details Upload</h1>
+</div>
+<div class="container-fluid" ng-controller="InvCollectionCtrl" ng-init="init()">
+    <div class="row">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+                <div class="panel-editbox" data-widget-controls=""></div>
+                <tabset class="panel-body">
+					<tab heading="Total Summation">
+                    	<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Total Payments Collected</strong>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{cons_amts.total_pymt_amt_for}}
+								</div>
+							</div>
+						</div>
+                    	<div class="row hidden" ng-if="showSplitUps">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4 ">
+									<div class="hidden">6238</div>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									<div data-toggle="modal" data-target="#detail_modal"><a>Invoice Split Up</a></div> 
+								</div>
+							</div>
+							<br><br>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Cash Collected</strong>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{cons_amts.total_cash_amt_for}}
+								</div>
+							</div>
+						</div>
+                    	<div class="row hidden" ng-if="showSplitUps">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4 ">
+									<div class="hidden">6238</div>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									<div data-toggle="modal" data-target="#cash_modal"><a>Denomination</a></div> 
+								</div>
+							</div>
+							<br><br>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Cheque Amount Collected</strong>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{cons_amts.total_cheque_amt_for}}
+								</div>
+							</div>
+						</div>	
+						<div class="row hidden" ng-show="showSplitUps">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4 ">
+									<div class="hidden">6238</div>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									<div data-toggle="modal" data-target="#cheque_modal"><a>List</a></div> 
+								</div>
+							</div>
+							 <br><br>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Amount Paid through PG</strong>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{cons_amts.total_pg_amt_for}}
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-3 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Amount Paid through Account</strong>
+								</label>
+								<div class="col-xs-6 col-sm-5 col-md-6 col-lg-6" style="text-align:left">
+									{{cons_amts.total_account_amt_for}}
+								</div>
+							</div>
+						</div>
+				 </tab>
+				<tab heading="Invoice Split up ">
+			    	<div>
+				    	 <table class="table table-striped table-bordered table-hover datatables">
+		                    <thead>
+		                        <tr>
+		                            <th>Invoice Id</th>
+		                            <th>Buyer Name</th>
+		                            <th>Instruction Amount</th>
+		                        </tr>
+		                    </thead>
+		                    <tr ng-repeat="inv_instr in inv_instr_list">
+		                        <td>{{ inv_instr.inv_id }}</td>
+		                        <td>{{ inv_instr.buyer_name }}</td>
+		                        <td ng-bind-html="inv_instr.inv_instr_amt_for"></td>
+		                    </tr>
+		                </table>
+			    	</div>
+				</tab>
+				<tab heading="Cash Denominations">
+			   		<div>
+			    		<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-6 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Cash Collected</strong>
+								</label>
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="text-align:left">
+									{{cons_amts.total_cash_amt_for}}
+								</div>
+							</div>
+						</div>
+						<br><br>
+			    		<div class="row">
+			    			<div class="col-xs-6 col-sm-6 col-md-4 col-md-4" ng-repeat="denom in denominatons">
+			    				<div class="col-xs-6 col-sm-6 col-md-6 col-md-6">
+			    					{{denom.denom}}
+			    				</div>
+			    				<div class="col-xs-6 col-sm-6 col-md-6 col-md-6">
+			    					<input class="form-control" onkeypress="return allowNumeric(event)" type="tel" name="denom" placeholder="{{denom.denom}}" ng-model="denom.value" value="" ng-blur ="recalc()">
+			    				</div>
+			    				<div class="hidden-md hidden-lg" ng-if="$index%2 == 1">
+				                	<div class="col-xs-12 col-sm-12 "><br></div>
+				              	</div>
+			    			</div>
+			    		</div>
+			    		<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+								<label class="col-xs-6 col-sm-6 col-md-2 col-lg-2 col-sm-offset-4 col-md-offset-4 col-lg-offset-4">
+									<strong>Cash Denomination</strong>
+								</label>
+								<div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="text-align:left">
+									{{tot_cash_denom}}
+								</div>
+							</div>
+						</div>
+			    	</div>
+		    </tab>
+		    <tab heading="Chequest Collected">
+		    	<div>
+		    		<div class="row">
+	    				<table class="table table-striped table-bordered table-hover datatables">
+		                    <thead>
+		                        <tr>
+		                            <th>Buyer Name</th>
+		                            <th>Cheque Amount</th>
+		                            <th>Cheque No</th>
+		                        </tr>
+		                    </thead>
+		                    <tr ng-repeat="req in chq_instr_list" >
+			                    <td>{{ req.buyer_name }}</td>
+			                    <td ng-bind-html="req.pmt_instr_orig_amt_for"></td>
+		                        <td>{{ req.addnl_info_for.cheque_no }}</td>
+		                    </tr>
+		                </table>
+	    			</div>
+		    	</div>
+		    </tab>
+		</tabset>
+    <div class="row">
+	      <div class="col-lg-4 col-lg-offset-7 col-md-4 col-md-offset-6 col-sm-6 col-sm-offset-4">
+	          <input type="submit" id="submit" value="Submit" style="margin-left: 2%; margin-right: 2%" class="btn-success btn pull-right" ng-click="updateCollectioinData()" />
+	      </div>
+	  </div>
+	  <div class="col-sm-12 col-md-12 col-lg-12 has-success" style="text-align: center; margin: 1em">
+	      <div ng-show="loading">
+	          <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+	      </div>
+	      <p id="errorBox" class="hidden"></p>
+	  </div>
+</div>

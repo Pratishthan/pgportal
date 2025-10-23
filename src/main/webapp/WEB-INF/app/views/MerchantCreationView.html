@@ -1,0 +1,239 @@
+<div class="page-heading">
+   <h1 class="col-sm-4">Merchants</h1>
+</div>
+<div class="container-fluid" ng-controller="MerchantCreationController as showCase" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-body">
+					<form name="user_create" novalidate>
+						<!--<div>
+							<label class="bold-text" >Single user creation</label>
+						</div>-->
+						<div class="row">
+							 <div class="form-group">
+								<label class="col-sm-4 control-label pull-left bold-text">Add Single Merchant</label> 
+								<div class="col-sm-3 center">
+									<input type="submit" value="Add Merchant" style="margin-right: 10%,margin-left: 10%;;"
+																class="btn-success btn" data-toggle="modal" data-target="#detail_modal" ng-click="clear_form()" />
+								</div>
+							 </div>
+						</div>
+					</form>
+					<br><br>
+					<hr>
+					<form name="bulkUpload"	novalidate>
+							<div class="form-group">
+							<br>
+							<div class="row">
+									<label class="col-sm-4 control-label pull-left bold-text">Add Multiple Merchants</label> 
+									<div class="col-sm-3 center">
+										<label
+											class="btn btn-primary" for="my-file-selector"> <input
+											id="my-file-selector" type="file" style="display: none;"
+											onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+											Browse File
+										</label>
+									</div>
+									<span class='label label-info' id="upload-file-info"></span> 
+									<div class="col-sm-12 has-success" style="text-align: center; margin: 1em">
+										<div ng-show="B_loading">
+											<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+										</div>
+										<p id="B_errorBox" class="hidden"></p>
+									</div>
+								</div>
+								<div class="row">
+									<h3>Instructions</h3>
+									<ol type="1">
+										<li>You can <a href="assets/createMerch.csv" target="_blank" download> click here</a> to download a sample</li>
+										<li>The fields available are
+											<ol type="a">
+											<li>ID - Please enter the merchant id. </li>
+											<li>Name - Merchants' name</li>
+											<li>Email - Merchants' email address</li>
+											<li>Mobile no - Merchants' mobile number </li>
+											<li>Account no - Merchants' bank account number </li>
+											<li>IFSC code - Merchants' bank IFSC code </li>
+											</ol>
+										</li>
+									</ol>
+								</div>								<!--<div class="row">
+									<div class="col-sm-12  pull-left">Roles Supported<br> 
+										<ul>
+										<li>Operator - O</li>
+										<li>Supervisor - S</li>
+										<li>Administrator - A</li>
+										</ul>
+									</div> 
+								</div>-->
+							</div>
+							<div>
+								<div class="row">
+									<div class="col-sm-8">
+										<input type="button" value="Reset"  ng-click="reset()"  class="btn-default btn pull-left" /> 
+										<input type="submit" value="Upload" ng-click="uploadFile()" class="btn-success btn pull-right" ng-disabled="submitDisabled" />
+									</div>
+								</div>
+							</div>
+						</form>
+					<br><br>
+					<br>
+				</div>
+			</div>
+		</div>
+	</div>
+		<div class="modal fade" id="detail_modal" tabindex="-1" role="dialog"
+			aria-labelledby="myModalLabel" aria-hidden="true">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-label="Close">
+							<span aria-hidden="true">&times;</span>
+						</button>
+						<h4 class="modal-title"  id="myModalLabel">Add New Merchant</h4>
+					</div>
+					<div class="modal-body">
+						<div class="form-group row" ng-show="fpoper_tab">
+						   <label class="col-sm-4 control-label">Merchant ID *</label>
+						   <div class="col-sm-8 col-md-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-user"></i>
+									</span>
+									<input type="text" id="auto" name="MerchantId"
+										ng-model="createUser.merchant_id" class="form-control"
+										placeholder="enter merchant name/id"
+										ng-keyup="SearchMerchant()"> 
+									<span id="searchclear" class="fa fa-times" ng-click="clear('MerchantId')"></span>
+							  </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 control-label">Merchant ID *</label>
+						   <div class="col-sm-8 col-md-6">
+							 <div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-info"></i>
+									</span>
+									<input class="form-control" type="text" name="user_id" placeholder="Merchant ID" ng-model="createUser.user_id" value="">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('user_id')"></span>
+							  </div>
+						  </div>
+					  	</div>
+					  	<!--<div class="form-group row">
+						   <label class="col-sm-4 control-label">Select Role *</label>
+						   <div class="col-sm-8 col-md-6">
+							<div class="input-group">
+									<select class="form-control" id="role" ng-model="createUser.role" >
+											<option value="">Select Role</option>
+											<option value="003">Operator</option>
+											<option value="002">Supervisor</option>
+											<option value="004">Admin</option>
+									</select>
+							 </div>
+						  </div>
+					  	</div>-->
+						<div class="form-group row">
+						   <label class="col-sm-4 control-label">Name</label>
+						   <div class="col-sm-8 col-md-6">
+							<div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+									<input type="text" class="form-control" name="Name" placeholder="Name" ng-model="createUser.name" value="">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('Name')"></span>
+							 </div>
+						  </div>
+					  	</div>
+						<div class="form-group row">
+						   <label class="col-sm-4 control-label">Email</label>
+						   <div class="col-sm-8 col-md-6">
+							<div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+									<input type="text" class="form-control" name="Email" placeholder="Email" ng-model="createUser.email" value="">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('Email')"></span>
+							 </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 control-label">Mobile No.*</label>
+						   <div class="col-sm-8 col-md-6">
+							<div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+									<input type="text" class="form-control" name="Mobile" placeholder="Mobile No." ng-model="createUser.mobile_no" value="">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('Mobile')"></span>
+							 </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row ">
+			                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Account Number *</label>
+			                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+			                    <div class="input-group">
+			                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+			                        <input type="text" ng-disabled="requested" maxlength="24" ng-model="createUser.acct_number" name="acct_number"
+									id="acct_number" class="form-control" placeholder="Account Number"> 
+			                        <span id="searchclear" class="fa fa-times" ng-click="clear('acct_number')"></span>
+			                    </div>
+			                </div>
+			            </div>
+			            <div class="form-group row ">
+			                <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">IFSC Code *</label>
+			                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+			                    <div class="input-group">
+			                        <span class="input-group-addon"><i class="fa fa-user"></i></span>
+			                        <input type="text" ng-disabled="requested" maxlength="11" ng-model="createUser.ifsc_code" name="ifsc_code"
+									id="ifsc_code" class="form-control" placeholder="IFSC Code"> 
+			                        <span id="searchclear" class="fa fa-times" ng-click="clear('ifsc_code')"></span>
+			                    </div>
+			                </div>
+			            </div>
+					  	
+						<!--<div class="form-group row">
+						   <label class="col-sm-4 control-label">Enter a Password *</label>
+						   <div class="col-sm-8 col-md-6">
+							<div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+									<input type="password" class="form-control" name="Password" placeholder="Password" ng-model="createUser.password" value="">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('Password')"></span>
+							 </div>
+						  </div>
+					  	</div>
+					  	<div class="form-group row">
+						   <label class="col-sm-4 control-label">Re-Enter The Password *</label>
+						   <div class="col-sm-8 col-md-6">
+							<div class="input-group">
+									<span class="input-group-addon">
+									<i class="fa fa-pencil"></i>
+									</span>
+									<input type="password" class="form-control" name="Re_Password" placeholder="Re_Password" ng-model="createUser.re_password" value="">
+									<span id="searchclear" class="fa fa-times" ng-click="clear('Password')"></span>
+							 </div>
+						  </div>
+					  	</div>-->
+					  	<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+							<div ng-show="M_loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+							<p id="M_errorBox" class="hidden"></p>
+						</div>
+						<br><br>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary pull-left"
+							data-dismiss="modal">Close</button>
+						<button type="button" ng-click="addForm_Data_modal()" class="btn-success btn btn-secondary pull-right">Add</button>
+						<button style ="display:none" id="data_model_close" data-dismiss="modal"></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>

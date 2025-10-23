@@ -1,0 +1,48 @@
+<div class="page-heading row">
+    <h1 class="col-sm-12">Download Invoice</h1>
+</div>
+<div class="container-fluid" ng-controller="downloadGSTInvController"
+    ng-init="init()">
+    <form action="" method="post" target="payout_iframe" id="fetchGSTInvFile" class="form-horizontal">
+        <div class="row">
+            <div class="form-group col-lg-12 col-md-12 col-sm-12">
+                <label class="col-xs-2 col-sm-2 col-md-2 col-lg-2 control-label">Select a Month</label>
+                <div id="reportrange" id="datePickerSpan" class="pull-left col-lg-4 col-md-4 col-sm-4 col-xs-4" style="background: #fff; cursor: pointer; padding: 5px 10px; margin-left:1em;border: 1px solid #ccc;">
+                    <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp;
+                    <input type="text" id="due_date" name="due_date" style="border: none" ng-model="due_date" readonly/>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4" ng-show="p_instnClass=='01'">
+                    <input class="form-control ng-pristine ng-untouched ng-valid" type="text" id="viewMerchID" ng-model="viewMerchID" ng-keyup="SearchMerchant2()" placeholder="Merchant ID/ Name">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2 col-md-2 col-lg-2" ng-hide="p_instnClass=='01'">
+                <input type="button" value="Submit" style="margin-left: 2%;margin-right: 2%;padding-left: 24px;padding-right: 25px;" class="btn-success btn center" ng-click="submitClicked()" />
+            </div>
+            <div class="col-sm-2 col-md-2 col-lg-2" ng-show="p_instnClass=='01'">
+                <input type="button" value="Send" style="margin-left: 2%;margin-right: 2%;padding-left: 24px;padding-right: 25px;" class="btn-success btn center" ng-click="sendClicked()" />
+            </div>
+        </div>
+
+    </form>
+         <div class="row"><div class="col-md-12" id="available_invoice_desc">Available invoices:</div></div>
+         <div class="row" ng-repeat="file in fileArray">
+           <div id="invoices" class="col-sm-12">
+           <form action="{{ projectName+'/download/merchant/gst/invoice'}}" method="post">
+            <input type="hidden" name="instn_id" value="{{file_instn_id}}">
+            <input type="hidden" name="fmt_user_id" value="{{file_user_id}}">
+            <input type="hidden" name="token" value="{{file_token}}">
+            <input type="hidden" name="merchant_id" value="{{file_merchant_id}}">
+            <input type="hidden" name="filePath" value="{{file}}">
+            <input type="hidden" name="sendFlg" value="Y">
+              <a onclick="$(this).closest('form').submit();" >{{file.substring(file.lastIndexOf("/")+1)}}</a>
+              &nbsp; <i class="fa fa-file-pdf-o"></i>
+           </form>
+           </div>
+         </div>
+         <div class="row">
+            <div class="col-lg-12 col-md-12 coll-sm-12" id="no_invoices">
+            </div>
+         </div>
+</div>

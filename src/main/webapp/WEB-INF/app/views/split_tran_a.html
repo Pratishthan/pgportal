@@ -1,0 +1,220 @@
+<div class="page-heading">
+    <h1 class="col-md-3" id="TranType">Split Instruction</h1>
+</div>
+<div class="container-fluid" ng-controller="split_transaction_ctrl" ng-init="init()">
+	<form  name="dateForm" novalidate>
+		<div class="row">
+			<div class="form-group">
+				<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label bold-text" style="margin-top: 3px;">Date Range</label>
+				<div id="reportrange" class="col-xs-8 col-sm-4 col-md-3 col-lg-3 ">
+					<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span
+						id="date_range"></span> <b class="caret"></b>
+				</div>
+				<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label bold-text" style="margin-left: 20px;margin-top: 3px;" ng-if=" (p_instnClass =='01')">Merchant Inclusion IDs</label>
+				<div class="col-xs-8 col-sm-4 col-md-3 col-lg-3" ng-if=" (p_instnClass =='01')">
+					<div class="input-group">
+						<span class="input-group-addon"> <i class="fa fa-users"></i>&nbsp;</span> 
+						<input type="text" placeholder="Comma Separated Merchant Ids" ng-model="merchant_list.id" style="width: 100%;height:32px">
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-6 col-md-3 col-lg-3 center"  ng-if="(p_instnClass =='02'|| p_instnClass =='03')">
+				  <label><input type="checkbox" id="checkbox-ex" style="bottom: -3px;position: relative;"/><span class="bold-text">exclude merchant?  </span></label>
+				 </div>
+				<div class="col-xs-6 col-sm-6 col-md-3 col-lg-3" ng-if="(p_instnClass =='02'|| p_instnClass =='03')">
+					<input id="submit" type="submit" value="Submit" class="btn-success btn center merch_payout" ng-click="submitDate()" />
+				</div>
+			</div>
+		</div>
+		</br>
+		<div class="row" ng-if="(p_instnClass !='02')">
+			<div class="form-group" >
+				<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label bold-text" ng-if="(p_instnClass =='04')">Merchant Inclusion IDs</label>
+				<div class="col-xs-8 col-sm-4 col-md-3 col-lg-3" ng-if="(p_instnClass =='04')">
+					<div class="input-group" style="margin-left: -14px;width: 317px;">
+						<span class="input-group-addon"> <i class="fa fa-users"></i>&nbsp;</span> 
+						<input type="text" placeholder="Comma Separated Merchant Ids" ng-model="merchant_list.id" style="width: 100%;height:32px">
+					</div>
+				</div>
+				<label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 control-label bold-text" ng-if="(p_instnClass =='01')">Merchant/Aggregator
+					Name/ID</label>
+				<div class="col-xs-8 col-sm-4 col-md-3 col-lg-3" ng-if="(p_instnClass =='01')">
+					<div class="input-group margin10">
+						<span class="input-group-addon"> <i class="fa fa-user"></i>&nbsp;
+						</span> <input type="text" name="MerchantId"
+							id="auto" ng-model="merchant_id" class="form-control"
+							placeholder="Enter merchant name/id" ng-keyup="SearchMerchant()">
+					</div>
+				</div>
+				<div class="col-xs-6 col-sm-6 col-md-3 col-lg-3" style="margin-left: 7px;" ng-if="(p_instnClass =='01'|| p_instnClass =='04')">
+				  <label><input type="checkbox" id="checkbox-ex" style="bottom: -3px;position: relative;"/><span class="bold-text">exclude merchant?  </span></label>
+				 </div>
+				<div class="col-xs-12 col-sm-5 col-md-3 col-lg-3" ng-if="(p_instnClass =='01'|| p_instnClass =='04')">
+					<input id="submit" type="submit" value="Submit" class="btn-success btn center merch_payout" ng-click="submitDate()" />
+				</div>
+			</div>
+		</div>
+		</br>
+		<div class="row">
+			<div class="col-xs-12 col-sm-12  col-md-12 col-lg-12 has-success center">
+				<div ng-show="loading">
+					<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+				</div>
+				<p id="errorBox" class="hidden"></p>
+			</div>
+		</div>
+	</form>
+	<div class="row">
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 width100">
+			<a><button class="btn" data-toggle="modal" data-target="#column-toggle"
+				id="coler_match">Show/Hide Columns</button></a>
+			<a ng-hide=true><button class="btn" id="split"data-toggle="modal" data-target="#split_allowed"
+			id="coler_match">split</button></a>
+			<!-- Modal -->
+			<div class="modal fade " id="column-toggle" tabindex="-1"
+				role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content col-lg-10 noMargin">
+						<div class="modal-header">
+							<h4 class="modal-title">
+								Show/Hide Columns
+								<button align=right type="button"
+									class="btn btn-primary pull-right" data-dismiss="modal"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</h4>
+						</div>
+						<div class="modal-body">
+							<div class="row">
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-1" class="checkbox-custom toggle-vis"
+										name="checkbox-1" data-column="1" type="checkbox" checked>
+									<label for="checkbox-1" class="checkbox-custom-label">Invoice ID</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-2" class="checkbox-custom toggle-vis"
+										name="checkbox-2" data-column="2" type="checkbox" checked>
+									<label for="checkbox-2" class="checkbox-custom-label">Payment Ref.</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-9" class="checkbox-custom toggle-vis"
+										name="checkbox-9" data-column="10" type="checkbox" checked >
+									<label for="checkbox-9" class="checkbox-custom-label">Payment Date</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-10" class="checkbox-custom toggle-vis"
+										name="checkbox-10" data-column="11" type="checkbox"  checked>
+									<label for="checkbox-10" class="checkbox-custom-label">Instruction Date</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-5" class="checkbox-custom toggle-vis"
+										name="checkbox-5" data-column="5" type="checkbox" checked>
+									<label for="checkbox-5" class="checkbox-custom-label">Bene ID</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-6" class="checkbox-custom toggle-vis"
+										name="checkbox-6" data-column="6" type="checkbox" checked>
+									<label for="checkbox-6" class="checkbox-custom-label">Bene Name</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-7" class="checkbox-custom toggle-vis"
+										name="checkbox-7" data-column="7" type="checkbox" checked>
+									<label for="checkbox-7" class="checkbox-custom-label">Bene. Split Amt</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-8" class="checkbox-custom toggle-vis"
+										name="checkbox-8" data-column="9" type="checkbox" checked>
+									<label for="checkbox-8" class="checkbox-custom-label">Cr./ Dr.
+									</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4" id="merchant_id">
+									<input id="checkbox-3" class="checkbox-custom toggle-vis"
+										name="checkbox-3" data-column="3" type="checkbox" checked>
+									<label for="checkbox-3" class="checkbox-custom-label">Merchant ID</label>
+								</div>
+							</div>
+							<div class="row" >
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4" id="merchant_name">
+									<input id="checkbox-4" class="checkbox-custom toggle-vis"
+										name="checkbox-4" data-column="4" type="checkbox" checked> <label
+										for="checkbox-4" class="checkbox-custom-label"
+										id="fund_source">Merchant Name</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4" id="total_inv_amount">
+									<input id="checkbox-4" class="checkbox-custom toggle-vis"
+										name="checkbox-4" data-column="8" type="checkbox" checked> <label
+										for="checkbox-4" class="checkbox-custom-label"
+										id="fund_source">Total Inv. Amount</label>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button class="btn btn-primary" data-toggle="modal"
+								data-target="#column-toggle">Apply</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--  -->
+			<div class="panel panel-default" id="panel-tabletools"
+				data-widget='{"draggable":"true"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls"></div>
+				</div>
+				<div class="panel-editbox"></div>
+				<div class="panel-body panel-no-padding">
+					<table cellpadding="0" cellspacing="0" border="0"
+						class="table table-striped table-bordered datatables dt-responsive width100"
+						id="tabletoolsAll" style="width:100%">
+						<!-- -->
+						<thead class="thead">
+							<tr>
+								<th class="noExport">S/N</th>
+								<th>Invoice ID</th>
+								<th>Payment Reference</th>
+								<th>Merchant ID</th>
+								<th>Merchant Name</th>
+								<th>Bene ID</th>
+								<th>Bene Name</th>
+								<th>Bene. Split Amt(&#8377)</th>
+								<th>Total Inv. Amt(&#8377)</th>
+								<th>Cr./ Dr.</th>
+								<th>Payment Date</th>
+								<th>Instruction Date</th>
+							</tr>
+						</thead>
+						<tbody class="tbody">
+						</tbody>
+					</table>
+					<div class="panel-footer"></div>
+				</div>
+			</div>
+		</div>
+	</div><!-- Modal -->
+	<div class="modal fade" id="split_allowed" tabindex="-1" role="dialog"
+		aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content" style="width: 50%;margin-left: 25%;">
+				<div class="modal-header">
+					<button
+						class="btn btn-primary pull-right" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">X</span>
+					</button>
+					<h4 class="modal-title" id="myModalLabel">Message</h4>
+				</div>
+				<div class="modal-body">
+				<p>Looks like split payout is not enabled for you</p>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-primary"  data-dismiss="modal">Close
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

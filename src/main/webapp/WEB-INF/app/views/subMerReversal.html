@@ -1,0 +1,126 @@
+<div class="page-heading row">
+    <h1 class="col-sm-6">Refund Requests status</h1>
+</div>
+<div class="container-fluid" ng-controller="SubReversalMerCtrl" ng-init="init()">
+    <form name="dateForm" novalidate>
+        <div class="row">
+            <div class="col-xs-3 col-sm-3 col-md-2 col-lg-2 title_weight" style="margin-left:5px;margin-top:5px"> Date range</div>
+            <div id="reportrange" class="col-xs-8 col-sm-8 col-md-3 col-lg-3  notranslate" style="width: 215px;">
+                <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+            </div>
+        </div>
+        </br>
+        <div class="row">
+            <div class="col-xs-3 col-sm-3 col-md-2 col-lg-2 title_weight" style="margin-left:5px;margin-top:8px">Status</div>
+            <div class="col-xs-8 col-sm-8 col-md-3 col-lg-3" style="margin-left:-12px;">
+                <select style="width: 215px;" id="STATUS" name="cars">
+					<option value="Z" >All </option>
+					<option value="A">Approved </option>
+					<option value="D">Deleted </option>
+					<option value="F">Failed </option>
+					<option value="I">Open </option>
+					<option value="H">On Hold</option>
+					<option value="O">pending FP approval</option>
+					<option value="R">Reversed </option>
+				</select>
+            </div>
+			<div class="hidden-md hidden-lg">
+				<div class="col-xs-12 col-sm-12 "><br></div>
+			</div>
+            <div class="col-xs-8 col-sm-8 col-md-3 col-lg-2 pull-center">
+                <input type="submit" id="submit" value="Submit" style="margin-left: 2%;margin-right: 2%" class="btn-success btn pull-right" ng-click="submitClicked()" />
+            </div>
+        </div>
+        </br>
+        <div class="col-sm-6 col-md-12 col-lg-12 has-success center">
+            <div ng-show="loader">
+                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+            </div>
+            <p id="errorBox" class="hidden"></p>
+        </div>
+		<br>
+    </form>
+    <div class="row">
+        <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+            <div class="panel-body panel-no-padding angular-dataTB">
+                <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                    <thead class="thead">
+                        <tr>
+                            <th>Rev. Pay. Ref.</th>
+                            <th>Orig. Pay. Ref.</th>
+                            <th>Status</th>
+                            <th>Amount(&#8377)</th>
+                            <th>Rev. Amt(&#8377)</th>
+                            <th>Rev. Date</th>
+                            <th class="hidden">Select</th>
+                        </tr>
+                    </thead>
+                    <tbody class="tbody">
+                        <tr ng-repeat="form_elements in tran_list">
+                            <td class="center" ng-bind-html="form_elements.rev_pay_ref_for"></td>
+                            <td class="center" ng-bind-html="form_elements.orig_pay_ref_for"></td>
+                            <td class="center" ng-bind-html="form_elements.status_for"></td>
+                            <td class="center" ng-bind-html="form_elements.invoice_amt_for"></td>
+                            <td class="center" ng-bind-html="form_elements.reverse_amt_for"></td>
+                            <td class="center" ng-bind-html="form_elements.req_date_for"></td>
+                            <td class="center hidden"><span ng-show="opr"><input type="checkbox" onclick="setSelectInfo($index)" class="checkbox" name="Checkbox{{$index}}"></input></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Button trigger modal -->
+                <!-- 
+						<div class="col-sm-2 col-md-2 col-lg-2">
+						<button type="button" class="btn btn-primary pull-left" data-toggle="modal" ng-click="setAction('I')" data-target="#myModal">
+						Retry
+						</button>
+						</div>
+						 -->
+                <div class="col-sm-2 col-md-2 col-lg-2 hidden" style="margin-bottom:5px">
+                    <button type="button" class="btn btn-primary pull-left" data-toggle="modal" ng-click="setAction('D')" data-target="#myModal">
+						Delete
+						</button>
+                </div>
+            </div>
+            <!-- Modal -->
+            <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+                            <h4 class="modal-title" id="myModalLabel">Reverse Payments status</h4>
+                        </div>
+                        <div class="modal-body">
+                            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped table-bordered">
+                                <thead style="font-weight:500">
+                                    <tr>
+                                        <th>Rev. Pay. Ref.</th>
+                                        <th>Orig. pay. ref.</th>
+                                        <th>Invoice Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="odd gradeX" ng-repeat="approve_data in c_data">
+                                        <td>{{approve_data.rev_pay_ref}}</td>
+                                        <td>{{approve_data.orig_pay_ref}}</td>
+                                        <td align="right">{{changeCurrencyFormat(approve_data.invoice_amt)}}</td>
+                                        <td>
+                                            <i class="fa fa-circle-o-notch fa-spin fa-2x" ng-show="approve_data.flag"></i>
+                                            <span ng-hide="approve_data.flag">{{approve_data.status}}</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--  -->
+        </div>
+    </div>
+</div>

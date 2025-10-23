@@ -1,0 +1,83 @@
+<div class="page-heading">
+   <h1 class="col-sm-4">Failed Bulk Requests</h1>
+</div>
+<div class="container-fluid" ng-controller="FailedMerBulkCollect as showCase" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-heading">
+					<span ng-hide="Form_modify">Failed Requests</span>
+					<div class="panel-ctrls">
+						<div style="height:3em">
+							
+						</div>
+					</div>
+				</div>
+				<div class="panel-body">
+					<div class="row">
+						<div class="col-sm-3" style="font-weight: 600;">Please select date range</div>
+						<div id="reportrange" class="pull-left col-sm-2.5"
+							style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc;">
+							<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span
+									id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+			            </div>
+			            <div class="col-sm-3">
+			                 <input type="submit" id="submit" value="Submit" style="margin-left: 2%;margin-right: 2%" class="btn-success btn pull-right" ng-click="fetchFailedReq()" />
+						</div>
+				 	</div>
+					<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+							<div ng-show="loading">
+								<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+							</div>
+							<p id="errorBox" class="hidden"></p>
+					</div>
+					<div class=" angular-dataTB">
+						<table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="row-border hover" width="100%">
+						<thead>
+							<tr>
+								<th>Ser No</th>
+								<th>email id</th>
+								<th>amount</th>
+								<th>payer name</th>
+								<th>payer mobile</th>
+								<th>due date</th>
+								<th>remarks</th>
+								<th>agent mobile</th>
+								<th>consumer reference number</th>
+								<th>expiry date</th>
+								<th>Invoice ID</th>
+								<th>Failure Reason</th>
+								<th>addnl Dtl1</th>
+								<th>addnl Dtl2</th>
+								<th>addnl Dtl3</th>
+								
+							</tr>
+						</thead>
+							<tr ng-repeat="form_elements in failedList" >
+								<td>{{$index + 1}}  </td>
+								<td>{{ form_elements.emailId }} </td>
+								<td>{{ form_elements.amount }} </td>
+								<td>{{ form_elements.payerName }} </td>
+								<td>{{ form_elements.payerMobNo }} </td>
+								<td>{{ form_elements.due_date }} </td>
+								<td>{{ form_elements.remarks }} </td>
+								<td>{{ form_elements.agentMobile }} </td>
+								<td>{{ form_elements.consumerReference }} </td>
+								<td>{{ form_elements.exp_date }} </td>
+								<td>{{ form_elements.invoiceID }} </td>
+								<td>{{ form_elements.failure_reason }} </td>
+								<td>{{ form_elements.addnl_dtl1}} </td>
+								<td>{{ form_elements.addnl_dtl2}} </td>
+								<td>{{ form_elements.addnl_dtl3}} </td>
+								
+							</tr>
+						</table>
+					</div>
+					<br><br>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+</div>

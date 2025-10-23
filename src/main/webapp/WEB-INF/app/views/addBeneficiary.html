@@ -1,0 +1,196 @@
+<div class="page-heading">
+    <h1 class="col-sm-6">Add Beneficiary</h1>
+</div>
+<div class="container-fluid" ng-controller="addBeneController" ng-init="init()">
+    <div class="row">
+        <div class="alert alert-info">
+            <h3>Instructions</h3>
+            <ol type="1">
+                <li> Add The beneficiary Details here and send the account proof photocopy to operations@fonepaisa.com<br></li>
+            </ol>
+        </div>
+        <div class="panel panel-default" data-widget='{"draggable": "false"}'>
+            <div class="panel-body">
+            	<a ng-hide=true><button class="btn" id="split"data-toggle="modal" data-target="#split_allowed">split</button></a>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary ID*</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text"  ng-disabled="requested" ng-maxlength="16" ng-model="add_bene.bene_id" name="bene_id" id="bene_id" class="form-control" placeholder="Beneficiary ID">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('bene_id')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Name*</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested"  ng-maxlength="16" ng-model="add_bene.bene_name" name="bene_name" id="bene_name" class="form-control" placeholder="Beneficiary Name">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('bene_name')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Account Name *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="100" ng-model="add_bene.account_name" name="account_name" id="account_name" class="form-control" placeholder="Account Name">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('account_name')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Account Number *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="24" ng-model="add_bene.account_no" name="account_no" id="account_no" class="form-control" placeholder="Account Number">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('account_no')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary IFSC Code *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="11" ng-model="add_bene.ifsc_code" name="ifsc_code" id="ifsc_code" class="form-control" placeholder="IFSC Code">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('ifsc_code')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Pin Code *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="number" ng-disabled="requested" maxlength="6" ng-model="add_bene.pin_code" name="pin_code" id="pin_code" class="form-control" placeholder="Pin Code">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('pin_code')"></span>
+                        </div>
+                    </div>
+                </div>
+               	<div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary GSTIN *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="16" ng-model="add_bene.gstin" name="gstin" id="gstin" class="form-control" placeholder="GSTIN">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('gstin')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Email *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="64" ng-model="add_bene.bene_email" name="bene_email" id="bene_email" class="form-control" placeholder="Email">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('bene_email')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Address 1*</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="128" ng-model="add_bene.bene_address1" name="address" id="bene_address1" class="form-control" placeholder="Address1">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('bene_address1')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Address 2</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="6" ng-model="add_bene.bene_address2" name="bene_address2" id="bene_address2" class="form-control" placeholder="Address2">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('bene_address2')"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Pan No. *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="128" ng-model="add_bene.pan_no" name="pan_no" id="pan_no" class="form-control" placeholder="PAN No.">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('pan_no')"></span>
+                        </div>
+                    </div>
+                </div>    
+                <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary City*</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="64" ng-model="add_bene.bene_city" name="city" id="bene_city" class="form-control" placeholder="City">
+                            <span id="searchclear" class="fa fa-times" ng-click="clear('bene_city')"></span>
+                        </div>
+                    </div>
+                </div>                
+                
+               <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary State *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                       <select class="form-control" ng-model="add_bene.bene_state" ng-disabled="requested"  required>
+							<option value="" disabled>Select State</option>
+							<option ng-repeat="states in states"
+								value="{{states.name}}">{{states.name}}</option>
+					   </select>
+                    </div>
+                </div>                
+               <div class="form-group row ">
+                    <label class="col-xs-4 col-sm-4 col-md-4 col-lg-4  control-label">Beneficiary Country *</label>
+                    <div class="col-xs-8 col-sm-8 col-md-6 col-lg-6">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" ng-disabled="requested" maxlength="64" ng-model="add_bene.bene_country" name="bene_country" id="bene_country" class="form-control" placeholder="Country" value="India">
+                        </div>
+                    </div>
+                </div>                
+                            
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12  has-success" style="text-align: center; margin: 1em">
+                    <div ng-show="loading">
+                        <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                    </div>
+                    <p id="errorBox" class=""></p>
+                </div>
+                <div class="panel-footer">
+                    <div class="row">
+                        <div class="col-xs-2 col-sm-3 col-md-3 col-lg-3 center">
+                            <input type="button" value="Clear" class="btn-default btn" ng-click="reloadCtrlr()" />
+                        </div>
+                        <div class="col-xs-6 col-sm-5 col-md-5 col-lg-5 center">
+                            <!-- <input type="button" value="Download Fee" class="btn-success btn "  ng-click="GenerateFeeRecords()" /> -->
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-3  center">
+                            <input type="button" value="Add Beneficiary" class="btn-success btn"  ng-click="add_beneficiary()" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="split_allowed" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog" role="document">
+			<div class="modal-content" style="width: 50%;margin-left: 25%;">
+				<div class="modal-header">
+					<button class="btn btn-primary pull-right" data-dismiss="modal"	aria-label="Close">
+						<span aria-hidden="true">X</span>
+					</button>
+					<h4 class="modal-title" id="myModalLabel">Message</h4>
+				</div>
+				<div class="modal-body">
+					<p>Looks like split payout is not enabled for you</p>
+				</div>
+				<div class="modal-footer">
+					<button class="btn btn-primary"  data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

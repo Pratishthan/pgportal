@@ -1,0 +1,615 @@
+			/***************************For Laptops*****************************/
+@media screen 
+  and (min-device-width: 1024px) 
+  { 
+  
+  #web_mainDivContainer{display: block;}
+	#mobile_maincontainer{display: none;}
+}
+
+		/*************************For *****************************/
+@media only screen 
+and (min-device-width : 320px) 
+and (max-device-width : 600px) {
+  #web_mainDivContainer{display: none;}
+	#mobile_maincontainer{display: block;}
+
+}
+input[type="checkbox"]:before{
+	background-color: white;
+}
+body{
+	margin: 0px;
+}
+	#desktop_maincontainer
+	{
+		z-index: -2;
+		opacity:0.4;
+		
+	}
+	#mdot_maincontainer
+	{
+		z-index: -2;
+		opacity:0.4;
+		
+	}
+.font-family
+{
+	font-family: Source Sans Pro;
+	font-size: 1em;
+}
+.font20{
+	font-size: 1.2em
+}
+.logo-desktop
+{
+	margin-top:1.2em;
+	margin-left: 8em;
+	height: 2em;
+}
+.fl
+{
+	height:2.5em
+}
+.logo-container
+{
+	height:1.5em;
+}
+.mob-logo-container
+{
+	height:1.2em;
+}
+.logo
+{
+	background-image: url("../images/fonePaisa-Logo.png");
+	background-repeat: no-repeat;
+	background-size:contain; 
+	margin-left: 15.5%;
+}
+.height-logo-login
+{
+	height: 1.5em;
+}
+.mob-height-logo-login
+{
+	height: 1.2em;
+	background-image: url("../images/fonePaisa-Logo.png");
+}
+.plus-sign{
+	height: 1.5em;
+	width: 1.5em;
+	float: right;
+	margin-top: -0.1em;
+}
+.minus-sign{
+	height: 0.4em;
+    width: 0.9em;
+    margin-right: 0.2em;
+    margin-top: 0.3em;
+    float: right;
+}
+.active
+{
+	color: white;
+	background-color:#0090c5;
+	border-right: 1px solid #0090c5 !important;
+}
+.notActive
+{
+	border-color: 1px solid black;
+}
+
+body
+{
+	font-family: 'Source Sans Pro',sans-serif !important;
+	overflow:visible;
+	font-size: 1em !important;
+	line-height: 1.3 !important;
+	
+}
+.logo-style
+{
+	display:inline-block;
+	float:right;
+	width: 7em;
+	height: 2em;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	margin-right: 0.6em;
+}
+.logo-div
+{
+	border: 1px solid grey;
+	display: inline-block;
+	width: 9em;
+	height: 2em;
+	
+}
+.ui-li-div
+{
+	border: none;
+	border-right:1.5px solid #BFBCBC;
+	margin-bottom: 0.7em;
+	width: 6.5em;
+}
+
+input::-webkit-input-placeholder { font-family: 'Source Sans Pro',sans-serif !important;font-size: 1em !important;}
+::-moz-placeholder { font-family: 'Source Sans Pro',sans-serif !important;font-size: 1em !important;}
+:-ms-input-placeholder { font-family: 'Source Sans Pro',sans-serif !important;font-size: 1em !important;}
+input:-moz-placeholder { font-family: 'Source Sans Pro',sans-serif !important;font-size: 1em !important;}
+input:-webkit-input-placeholder { font-family: 'Source Sans Pro',sans-serif !important;font-size: 1em !important;}
+
+.emi_detail_section
+{
+	overflow-y:scroll;
+	height: 7em 
+}
+
+.margin-bottom
+{
+	margin-bottom:0.75em;
+}
+.margin-input-top
+{
+	margin-top: 0.4em;
+}
+.bgcolor
+{
+	background-color: white;
+}
+.bg-color-orange
+{
+	background-color: #0090c5;
+}
+.bold-font
+{
+	font-weight: 300;
+}
+.margin-top-em
+{
+	margin-top: 0.6em;
+}
+.mob-other-pay-margin-top
+{
+	margin-top: 1em;
+}
+.left-float
+{
+	float: left;
+}
+.display-inline
+{
+	display: inline-block;
+}
+.margin-top
+{
+	margin-top: 0.35em;
+}
+.width65
+{
+	width: 14.5em;
+}
+.ab_position
+{
+	position: absolute;
+}
+.margin-left
+{
+	margin-left: 0.5em;
+}
+.margin-left2
+{
+	margin-left: 2em;
+}
+.margin-left-mob-bal
+{
+	margin-left: 2.3em;
+}
+.margin-left-mob-fp-wallet
+{
+	margin-left: 7.3em;
+}
+.margin-left-mob-amt-due
+{
+	margin-left: 26%;
+}
+.padding-left
+{
+	padding-left: 18em;
+}
+.padding-top
+{
+	padding-top: 0.7em;
+}
+
+.hidden-section
+{
+	display: none;
+}
+
+
+.color
+{
+	color: white;
+}
+.card-logo
+{
+	
+	margin-top:1em;
+	
+}
+
+.errorMessage
+{
+	display: none;
+}
+
+.error-div-align
+{
+	text-align:center
+}
+.error-span-color
+{
+	color: red;
+}
+.div-body
+{
+	left: 7.6em;
+	position: absolute;
+	/*border: 1px solid #FF9955;*/
+	width:75em;
+}
+.div-tabs-list
+{
+	border-left: 1px solid black;
+}
+.div-lefttab
+{
+	float:left;left: 3.1em;
+	position: relative;
+	width: 9em;
+	border-right: 1px solid #BFBCBC;
+	height: 16em
+}
+.uitab
+{
+	outline: none;border: none;list-style: none;left: auto;cursor: default;
+}
+
+.div-righttab
+{
+	width: auto;
+	position: relative;
+	margin-left: 7.5em;
+	
+}
+.submit
+{
+	margin-top:0.8em;
+}
+.pay-now-button
+{
+	font-size:1.2em;
+	font-family: 'Source Sans Pro', sans-serif;
+	color:white;
+	background-color:#66CD00;
+	border-color:transparent;
+	outline:none !important;
+	width: 7em;
+    height: 2em;
+    border-radius: 0.2em;
+}
+.cancel-button
+{
+	font-size:1.2em;
+	font-family: 'Source Sans Pro', sans-serif;
+	color:white;
+	background-color:#66CD00;
+	border-color:transparent;
+	outline:none !important;
+	width: 7em;
+    height: 2em;
+    border-radius: 0.2em;
+}
+#fp_wallet_money
+{
+	font-size: 1em;
+}
+#Fp_wallet_div
+{
+	width:71em;
+	color:#0090c5;
+	margin-left: 7%;
+}
+.cardcvv
+{
+	margin-left:0.5em;
+	font-size: 1em;
+	line-height: 1.3;
+	width: 4em;	
+	height: 2em;
+}
+.mob_logo
+{
+	height: 30px;
+	margin: 1.5em 0em 0.4em 1.2em;
+}
+.hr-style
+{
+	background-color: #0090c5;
+	height:0.2em;
+}
+.order_summary
+{
+	background-color: #db812d;
+	color:white;
+	padding-top: 4%;
+    padding-left: 6%;
+}
+.select_payment_method
+{
+	color: #0090c5;
+	text-align:center;
+	font-size: 22px;
+	margin-bottom: 3%;
+}
+.mob_cardcvv
+{
+	margin-left:0.5em;
+	font-size: 1em;
+	line-height: 1.3;
+	width: 3.5em;	
+	height: 1.8em;
+	padding-left: 9px;
+}
+.emi-combobox
+{
+	width: 20em;
+}
+.combobox_height
+{
+	height: 2.45em;
+}
+.mob_combobox_height
+{
+	height: 2.15em;
+}
+.standard-input-style
+{
+	width:20em;
+	font-size: 1em;
+	line-height: 1.3;
+	height: 2em;
+}
+.mob_standard-input-style
+{
+	width:83%;
+	font-size: 1em;
+	line-height: 1.3;
+	height: 1.7em;
+	margin-left: 2em;
+	padding-left: 9px;
+}
+.mob_exp-marg_left
+{
+	margin-left: 2em;
+}
+.save_card_marg_left
+{
+	margin-left:1.7em
+}
+.payNow-marg-left
+{
+	margin-left: 1.6em;
+}
+.width48
+{
+	width:8.8em;
+}
+
+/*fonePiasa Wallet Details Section*/
+.fp_wallet_details
+{
+	background-color: white;
+	
+	border: 1px solid black;
+	margin-left: 0.7em;
+	height: 3.5em;
+	float: left;
+	width: 19.5em;
+	
+}
+
+.fp_wallet_detail_div
+{
+	display: block;
+	margin-left: 1.5em;
+	margin-top: 0.7em;
+}
+
+.border-text-spacing
+{
+	margin-left: 0.7em;
+	margin-top: 0.5em;
+}
+.sign
+{
+	float: left;
+    text-align: center;
+    height: 3.5em;
+    margin-left:1em;
+    margin-right:0.5em;
+    margin-top: -0.4em;
+    font-weight: 300;
+}
+.minus
+{
+	font-size: 3em
+}
+.equal
+{
+	font-size: 3em;
+}
+.fpWallet-button
+{
+	margin-top: 0.65em;
+	width: 9em;
+	margin-left: 6em;
+}
+.fp_wallet_pay_amt
+{
+	background-color:#0090c5;
+	padding:13px 13px 18px 13px;
+	
+	
+}
+.fp_walllet_input
+{
+	width: 3.5em;
+	border: none;
+}
+.wallet-only
+{
+	display: none;
+	height: 6em
+}
+
+.wallet-other
+{
+	display: none;
+	height: 6em
+}
+.remaining_bal
+{
+	float: left;
+	position: absolute;
+	margin-top: 0.7em;
+	font-size: 12px
+	
+}
+.fp_wallet_unchecked
+{
+	display: none;
+}
+
+.float
+{
+	float: right;
+}
+.margin-right
+{
+	margin-right: 0.5em
+}
+.transaction-id
+{
+	margin-right: 5em
+}
+/*
+*For Mobile Addtional css
+*/
+
+.mob_pay_option_section
+{
+	display: none;
+	margin-top: 0.9em;
+
+}
+.title-heading
+{
+	background-color: #0090c5;
+	padding: 0.2em 0em 0.2em 2em;
+	color: white;
+}
+.margin-left-input-box
+{
+	margin-left: 2em;
+}
+/* for the login to the fonepaisa if not logged in*/
+.login_container
+{
+	margin-top:7em;
+	width: 35em;
+	margin-left: 30%;
+	position: fixed;
+	z-index: 2;
+	height: 17em;
+	border: 1px solid #1c1c1f;
+	box-shadow: 18px 18px 5px #888888;
+	padding: 1em;
+}
+.mob_login_container
+{
+	margin-top:2em;
+	width:100%;
+	position: fixed;
+	z-index: 2;
+	height: 28em;
+	border: 1px solid #FF9955;
+}
+.mob-tab-section
+{
+	width:100%;
+}
+.mob_pay_now_button
+{
+	
+	font-size:1.2em;
+	font-family: 'Source Sans Pro', sans-serif;
+	color:white;
+	background-color:#66CD00;
+	border-color:transparent;
+	outline:none !important;
+	margin-top: 0.55em;
+	width: 6.8em;
+	border-radius:0.2em;
+	padding: 0.2em 0em 0.2em 0em;
+	
+}
+.mob_cancel_button
+{
+	font-size:1.2em;
+	font-family: 'Source Sans Pro', sans-serif;
+	color:white;
+	background-color:#66CD00;
+	border-color:transparent;
+	outline:none !important;
+	margin-top: 0.55em;
+	width: 6.8em;
+	border-radius:0.2em;
+	padding: 0.2em 0em 0.2em 0em;
+	margin-left: 0.6em
+}
+.uname-pwd-container
+{
+	height: 11.9em;
+}
+.small-height
+{
+	height: 8em;
+}
+
+/*
+*the following code is for changing the color of the placeholder in case of error or when there is no error
+*/
+
+/*************************************************************************************/
+.red-placeholder::-moz-placeholder {
+   color:    #ff0000;
+   opacity:  1;
+}
+.red-placeholder:-ms-input-placeholder {
+   color:    #ff0000;
+}
+.red-placeholder::-webkit-input-placeholder {
+    color: #ff0000;
+}
+
+/*code for styling the redirecting page*/
+
+
+#redirectingPage .redirectMessage {
+	font-size: 2em;
+	color: #db812d;
+	margin-left: -8%
+}

@@ -1,0 +1,76 @@
+<div class="page-heading">
+	<div class=row>
+		<div class="col-sm-6">
+			<h1 >Upload Accounts Verify File</h1>
+		</div>
+		<div class="col-sm-6" ng-if="(p_instnClass=='14')">
+			<p class="pull-right" style="font-size: 14px;"><strong>Balance : (&#8377){{p_instnBalance}}</strong></p>
+		</div>
+	</div>
+</div>
+<div class="container-fluid" ng-controller="UploadAccountVerifyCtrl" ng-init="init()">
+	<div class="row">
+		<div class="col-sm-12">
+		  <div class="alert alert-info">
+			<h3>Instructions</h3>
+			<ol type="1">
+				<li>You can <a href="assets/AccountsVerify.xlsx" target="_blank" download>click here</a> to download a sample</li>
+				<li>The fields available are
+					<ol type="a">
+						<li><strong>RRN</strong>   - Unique request reference number(Mandatory)</li>
+						<li><strong>HOLDER_NAME</strong>	- Account holder name(Non-Mandatory)</li>
+						<li><strong>ACCT_NO</strong>   	- Account number of account holder(Mandatory)</li>
+						<li><strong>IFSC_CODE</strong>   - IFSC code of account holder(Mandatory)</li>
+					</ol>
+				</li>
+			</ol>
+		</div>
+			<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-head"></div>
+				<div class="panel-body">
+					<form name="bulkUpload" class="form-horizontal row-border"
+						novalidate>
+						<div class="row form-group" style="margin-top: 2em;">
+							<div class="pull-center col-xs-10">
+								<span style="padding-right: 30px;">Please Select CSV or XLSX File</span> <label
+									class="btn btn-primary" for="my-file-selector"> <input
+									id="my-file-selector" type="file" style="display: none;" ng-disabled="eventFetching"
+									onchange="$('#upload-file-info').html($(this).val().replace(/C:\\fakepath\\/i, ''));angular.element(this).scope().setFiles(this)">
+									Browse File
+								</label> <span class='label label-info' id="upload-file-info"></span> <input
+									type="hidden" ng-mode="merchId" /> <input type="hidden"
+									ng-mode="instnId" /> <input type="hidden" ng-mode="eventId" />
+							</div>
+							<div class="col-sm-12 has-success"
+								style="text-align: center; margin: 1em">
+								<div ng-show="loading">
+									<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+								</div>
+								<p id="batchId" class="hidden"></p>
+								</br>
+								<p id="errorBox" class="hidden"></p>
+							</div>
+						</div>
+						<div class="panel-footer">
+							<div class="row">
+								<div class="col-xs-5 pull-right">
+									<input type="submit"
+										value="Submit" ng-click="uploadFile()"
+										class="btn-success btn pull-left"
+										ng-disabled="submitDisabled" 
+									/>
+								</div>
+								<div class="col-xs-5 center">
+									<a href="#/index"><input type="button" value="Cancel"
+										class="btn-default btn pull-right" />
+									</a>
+								</div>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div> 

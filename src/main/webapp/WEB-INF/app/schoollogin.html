@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+    <link href="./assets/css/login.css" rel="stylesheet" type="text/css">
+    <script src=
+    "https://ajax.googleapis.com/ajax/libs/jquery/2.2.2/jquery.min.js">
+    </script>
+    <title></title>
+</head>
+<body bgcolor="#B8BFB5">
+    <div class="login-page">
+        <div class="form">
+            <div class="login-form" id="merchantLogin">
+                <div class="center" style="margin-bottom:1em"><img alt="LOGO"
+                height="25" src=
+                "assets/img/fp-logo.png"></div><input autocomplete="off" id=
+                "MerchId" placeholder="Merchant/Institution" type="text">
+                <input autocomplete="off" id="Username" placeholder="Username"
+                type="text"> <input autocomplete="off" placeholder="Password"
+                type="password"> <button name="submit" onclick=
+                "submitLogin()">login</button>
+                <div class="top-buffer" style="text-align:center">
+                    <span id="errorBox"></span>
+                </div>
+                <div>
+                    <a href="forgot_Password.html">
+                    <p class="forgot">Forgot Password?</p></a>
+                </div>
+            </div>
+        </div>
+    </div><button id="myBtn" style="display:none"></button>
+    <div class="modal" id="myModal">
+        <!-- Modal content -->
+        <div align="center" class="modal-content" style="width:270px">
+            <div class="modal-header">
+                <span class="close">×</span>
+                <h2>Invalid credential</h2>
+            </div>
+            <div class="modal-body">
+                <p>Your password is invalid<br>
+                <a href="forgot_Password.html">click here to login</a></p>
+            </div>
+            <div class="modal-footer">
+                <h3 class="" style="text-align:right;"><a href=
+                ""><button>OK</button></a></h3>
+            </div>
+        </div>
+    </div>
+    <script>
+    $(document).ready(function(){
+        var pairs = document.cookie.split(";");
+        //console.log(pairs[4].split("=")[1]);      
+        for(var i = 0; i<pairs.length;i++){
+         //console.log(pairs[i].split("=")[0] + " " + pairs[i].split("=")[1]);
+         if((pairs[i].split("=")[0] == " xinstn_id") || (pairs[i].split("=")[0] == "xinstn_id"))
+         {
+             console.log("pass");
+             $("#MerchId").attr("value",pairs[i].split("=")[1]);
+         }
+        }
+    });
+
+
+    var modal = document.getElementById('myModal');
+    var btn = document.getElementById("myBtn");
+    var span = document.getElementsByClassName("close")[0];
+    btn.onclick = function() {
+        modal.style.display = "block";
+    }
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+
+        $('body').keypress(function (e) {
+             var key = e.which;
+             if(key == 13)  // the enter key code
+              {
+                 submitLogin();
+              }
+        });
+        sessionStorage.clear();
+        var form;
+        
+        submitLogin = function () {
+        var data = {}, temp = [];
+        $('input').each(function(){
+            temp.push(this.value);
+        });
+        data["instnId"]   = temp[0];
+        data["userId"]   = temp[1];
+        data["password"] = temp[2];
+        if(data["instnId"].length == 0 || data["userId"].length == 0 || data["password"].length == 0) {
+            $("#errorBox").html("Please check entered data");
+            return;
+        }
+        console.log(JSON.stringify(data));
+        var arr=window.location.pathname.split('/');
+        var path='/'+arr[1];
+        $("#errorBox").html("Please wait...");
+        $.ajax({
+        type: "POST",
+        url: path+"/submitLogin",
+        data: JSON.stringify(data),
+        dataType: 'json'
+        }).done(function(resData){
+        console.log(JSON.stringify(resData));
+        if(resData.response_code == "0000") {
+            document.cookie = "xinstn_id="+resData.instn_id;
+            document.cookie = "xfmt_user_id="+resData.fmt_user_id;
+            if(resData.nextUrl != "" && resData.nextUrl != null){
+                document.location.replace(resData.nextUrl);
+            }
+        }
+        else if(resData.response_code == "1000") {
+            var modal = document.getElementById('myModal');
+            $("#errorBox").html("");
+            $("#myBtn").click();
+        }else if(resData.response_code == "0002") {
+            $("#errorBox").html("Invalid Merchant ID/User ID/Password combination. Please try again.");
+        }
+        else {
+            $("#errorBox").html(resData.response_display_message);
+        }
+        }).fail(function(resData){
+            $("#errorBox").html("Internal Server Error!");
+            console.log("fail " + JSON.stringify(resData));
+        });
+        };
+    </script> 
+</body>
+</html>

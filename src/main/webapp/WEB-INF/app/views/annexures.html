@@ -1,0 +1,38 @@
+ <div class="page-heading">
+   <h1 class="col-sm-3">Annexures</h1>
+</div>
+ <div class="container-fluid">
+	<div data-widget-group="group1">
+		<div class="row">
+			<div class="col-md-6 col-sm-6 col-xs-12 col-lg-4 anex-shadow">
+				<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+					<div class="panel-heading">
+						<h2>Branch Referral</h2>
+						<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+					</div>
+					<div class="panel-body" style="height: 148px">
+						Click <a href="assets/branch.pdf" target="_blank" download>here</a> to download/view attached PDF, which contains detailed information.
+					</div>
+				</div>
+			</div>
+			<div class="col-md-6 col-sm-6 col-xs-12 col-lg-4 anex-shadow">
+				<div class="panel panel-default" data-widget='{"draggable": "false"}'>
+					<div class="panel-heading">
+						<h2>CSV Format for Promo In</h2>
+						<div class="panel-ctrls" data-actions-container="" data-action-collapse='{"target": ".panel-body, .panel-footer"}'></div>
+					</div>
+					<div class="panel-body" style="height: 148px">
+						Click <a href="assets/branch_io.csv" target="_blank" download>here</a> to download sample CSV file.
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	// small demo so it's not been angularized :p
+	$(".panel-color-list>li>span").click(function(e) {
+		$(".panel").attr('class','panel').addClass($(this).attr('data-style'));
+	});
+</script>

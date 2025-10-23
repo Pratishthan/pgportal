@@ -1,0 +1,45 @@
+{
+  "list":"requests.requests",
+  "resp_level": "group",
+  "fields": [
+    {
+      "file": "MERCHANT_ID",
+      "record": "merch_id",
+      "type": "string"
+    },
+    {
+      "file": "EVENT",
+      "record": "event",
+      "type": "string"
+    },
+    {
+      "file": "FUND_SOURCE",
+      "record": "calc_src",
+      "type": "string"
+    },
+    {
+      "file": "START_DATE",
+      "record": "start_date",
+      "type": "date",
+      "file_date": "dd/MM/yyyy",
+      "record_date": "dd/MM/yyyy"
+    },
+    {
+      "file": "END_DATE",
+      "record": "end_date",
+      "type": "date",
+      "file_date": "dd/MM/yyyy",
+      "record_date": "dd/MM/yyyy"
+    },
+    {
+      "file": "RANGE_START_VALUE",
+      "record": "range_start_value",
+      "type": "amount"
+    },
+    {
+      "file": "RANGE_END_VALUES",
+      "record": "range_end_value",
+      "type": "amount"
+    }
+  ]
+}

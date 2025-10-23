@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <title>fonePaisa Portal</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <meta name="description" content="fonePaisa"/>
+		<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE"/>
+		<META HTTP-EQUIV="EXPIRES" CONTENT="-1"/>
+		<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE"/>
+        <!-- The following CSS are included as plugins and can be removed if unused-->
+        <!-- build:css assets/css/vendor.css -->
+        <!-- bower:css -->
+        <link rel="stylesheet" href="bower_components/chartist/dist/chartist.min.css?v=0.0.0" />
+        <link rel="stylesheet" href="bower_components/angular-meditor/dist/meditor.min.css?v=0.0.0" />
+        <link rel="stylesheet" href="bower_components/angular-ui-tree/dist/angular-ui-tree.min.css?v=0.0.0" />
+        <link rel="stylesheet" href="bower_components/angular-xeditable/dist/css/xeditable.css?v=0.0.0" />
+        <link rel="stylesheet" href="bower_components/animate.css/animate.css?v=0.0.0" />
+        <link rel="stylesheet" href="bower_components/bootstrap-daterangepicker/daterangepicker-bs3.css?v=0.0.0" />
+        <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.css?v=0.0.0" />
+		<link href="assets/img/favicon.ico" rel="shortcut icon" type="image/vnd.microsoft.icon">
+    	<link rel="stylesheet" href="bower_components/pnotify/pnotify.core.css?v=0.0.0" />
+   	 	<link rel="stylesheet" href="bower_components/pnotify/pnotify.buttons.css?v=0.0.0" />
+   	 	<link rel="stylesheet" href="bower_components/pnotify/pnotify.history.css?v=0.0.0" />
+	    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/nvd3/1.8.2/nv.d3.min.css?v=0.0.0"/>    
+        <!-- endbower -->
+        <!-- endbuild -->
+        <!-- Odd that bootstrap css main is included, jquery is not included but component level base is included, not bootstrap -->
+        <!-- New includes for DataTables Inner Pages -->
+        <link type="text/css" href="assets/plugins/DataTables/datatables.css?v=0.0.0" rel="stylesheet">
+        <link type="text/css" href="assets/plugins/DataTables/dataTables.fontAwesome.css?v=0.0.0" rel="stylesheet">
+        <!-- FontAwesome Support for Datatables -->
+        <link type="text/css" href="assets/plugins/DataTables/Buttons-1.1.2/css/buttons.dataTables.css?v=0.0.0" rel="stylesheet">
+        <link type="text/css" href="assets/plugins/DataTables/ColReorder-1.3.1/css/colReorder.dataTables.css?v=0.0.0" rel="stylesheet">
+        <link type="text/css" href="assets/plugins/DataTables/FixedHeader-3.1.1/css/fixedHeader.dataTables.css?v=0.0.0" rel="stylesheet">
+        <link type="text/css" href="assets/plugins/DataTables/KeyTable-2.1.1/css/keyTable.dataTables.css?v=0.0.0" rel="stylesheet">
+        <link type="text/css" href="assets/plugins/DataTables/Responsive-2.0.2/css/responsive.dataTables.css?v=0.0.0" rel="stylesheet">
+        <link type="text/css" href="assets/plugins/DataTables/DataTables-1.10.11/css/dataTables.bootstrap.css?v=0.0.0" rel="stylesheet">
+        <!-- build:css({.tmp,app}) assets/css/main.css?v=0.0.0 -->
+        <link rel="stylesheet" href="assets/css/styles.css?v=0.0.0">
+        <!-- COMMENTED THIS as it was causing a white banner on login page. 
+            Earlier in the less mode of compilation, this path was not having a bootstrap.css file
+            <link rel="stylesheet" href="assets/css/bootstrap.css">
+            -->
+        <!-- endbuild -->
+        <!--[if lt IE 10]>
+        {{ "js/media.match.min.js?v=0.0.0" | asset_url | script_tag }}
+        {{ "js/respond.min.js?v=0.0.0" | asset_url | script_tag }}
+        {{ "js/placeholder.min.js?v=0.0.0" | asset_url | script_tag }}
+        <![endif]-->
+        <!-- prochtml:remove:dist -->
+        <!-- <script type="text/javascript">less = { env: 'development'};</script>
+            <script type="text/javascript" src="assets/plugins/misc/less.js?v=0.0.0"></script> -->
+        <!-- /prochtml -->
+    </head>
+    <body
+        data-ng-app="themesApp"
+        data-ng-controller="MainController"
+        data-ng-class="{
+        'static-header': !getLayoutOption('fixedHeader'),
+        'focused-form': getLayoutOption('fullscreen'),
+        'horizontal-nav': getLayoutOption('layoutHorizontal'),
+        'extrabar-show': getLayoutOption('extraBarShown'),
+        'sidebar-collapsed': getLayoutOption('leftbarCollapsed') && !getLayoutOption('leftbarShown'),
+        'show-sidebar': getLayoutOption('leftbarShown'),
+        }"
+        class="animated-content "
+        to-top-on-load
+        faux-offcanvas
+        wijets
+        >
+        <div style="display: none" id="hideAll">&nbsp;
+        	<img alt="Loading..." src="assets/css/ajax-loader.gif" height="60" class="main-loader">
+        </div>
+        <script type="text/javascript">
+		   document.getElementById("hideAll").style.display = "block";
+		 </script> 
+        <!-- HEADER -->
+        <header
+            class="navbar ng-hide clearfix {{getLayoutOption('topNavThemeClass')}}"
+            data-ng-class="{'navbar-fixed-top': getLayoutOption('fixedHeader'), 'navbar-static-top': !getLayoutOption('fixedHeader')}"
+            role="banner"
+            data-ng-show="!layoutLoading"
+            data-ng-cloak
+            id="topnav">
+            <span id="trigger-sidebar" class="toolbar-trigger toolbar-icon-bg" data-ng-click="toggleLeftBar()" data-ng-show="!getLayoutOption('layoutHorizontal')">
+            <a data-toggle="tooltips" data-placement="right" title="Toggle Sidebar"><span class="icon-bg"><i class="fa fa-fw fa-bars"></i></span></a>
+            </span>
+
+		    <div class="col-sm-8" style="display: inline-block;margin-top: 15px;width:10%">
+				<span class="" style="color: gainsboro;font-size: 1.2em;padding: 0.2em;text-transform: uppercase;font-family: monospace;letter-spacing: 1px;">{{institution}}</span>
+			</div>
+			<div class="col-sm-8" style="display: inline-block;margin-top: 15px;width:20%">
+				<span class="" style="color: gainsboro;font-size: 1.2em;padding: 0.2em;text-transform: uppercase;font-family: monospace;letter-spacing: 1px;">{{institutionName}}</span>
+			</div>
+			<div ng-show="loading" class="" style="position: fixed;top: 35%;left: 55%;">
+				<i class="fa fa-circle-o-notch fa-spin fa-3x"></i>
+			</div>
+
+            <ul class="nav navbar-nav toolbar pull-right">
+                <li class="dropdown toolbar-icon-bg" autocollapse>
+                    <a id="navbar-links-toggle" data-toggle="collapse" data-target="header>.navbar-collapse">
+                    <span class="icon-bg">
+                    <i class="fa fa-fw fa-ellipsis-h"></i>
+                    </span>
+                    </a>
+                </li>
+                <li class="dropdown toolbar-icon-bg">
+                    <select id="myStore" ng-model="myStore" ng-init="mystore = options[1]" style="background: #eb6e00;">
+                    	<option selected ng-repeat="store in all_stores" value="{{store.id}}">{{store.name}}</option>
+                    </select>
+                </li>
+				<li align="left">
+					<div class="tabular-row">
+						<div class="tabular-cell welcome-options">
+							<span style="color:white" class="welcome-text">Welcome,</span></br>
+							<span style="color:white" class="name">{{merchant_name}}</span>
+	                   </div>
+					</div>
+			   </li>
+                <li align = "left" style="float: right">
+	               <div class="tabular-row col-sm-6">
+					<div class="btn-toolbar">
+						<div class="btn-group">
+							<p href='#' class="dropdown-toggle" ng-click="$event.preventDefault()" data-toggle='dropdown'>
+								<i class="fa fa-user fa-2x" style="padding-top:10px;padding-bottom:10px;padding-left:10px;padding-right:10px;"></i>
+							</p>
+							<ul class="dropdown-menu" style="left:auto">
+									<li>
+										<a ng-click="logoutUser()">
+											<span class="fa fa-fw fa-sign-out">
+											</span>Logout
+										</a>
+									</li>
+									<li>
+										<a href="#/change_pwd">
+											<span class = "fa fa-lock">
+											</span> Change password
+										</a>
+									</li>
+							</ul>
+						</div>
+					</div>
+					</div>
+               </li>
+            </ul>
+        </header>
+        <!-- /HEADER -->
+        <div id="wrapper">
+            <nav id="headernav" class="navbar data-ng-hide {{getLayoutOption('sidebarThemeClass').replace('sidebar', 'navbar')}}" role="navigation" data-ng-show="getLayoutOption('layoutHorizontal') && !layoutLoading">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
+                    <i class="fa fa-reorder"></i>
+                    </button>
+                </div>
+                <div class="collapse navbar-collapse navbar-ex1-collapse" data-ng-class="{'large-icons-nav': getLayoutOption('layoutHorizontalLargeIcons')}" id="horizontal-navbar">
+                    <ul data-ng-controller="NavigationController" class="nav navbar-nav">
+                        <li data-ng-repeat="item in menu"
+                            data-ng-if="!(item.hideOnHorizontal||item.separator)"
+                            data-ng-class="{ hasChild: (item.children!==undefined),
+                            active: item.selected,
+                            open: (item.children!==undefined) && item.open,
+                            'nav-separator': item.separator==true }"
+                            data-ng-include="'templates/nav_renderer_horizontal.html'"
+                            ></li>
+                    </ul>
+                </div>
+            </nav>
+            <div id="layout-static">
+                <div class="static-sidebar-wrapper {{getLayoutOption('sidebarThemeClass')}}" data-ng-show="!layoutLoading">
+                    <div class="static-sidebar" role="navigation">
+                        <div class="sidebar" data-ng-cloak>
+                            <div class="widget stay-on-collapse">
+                                <nav class="widget-body">
+                                    <ul data-ng-controller="NavigationController" class="acc-menu" sticky-scroll="40">
+                                        <li data-ng-repeat="item in menu"
+                                            data-ng-class="{ hasChild: (item.children!==undefined),
+                                            active: item.selected,
+                                            open: (item.children!==undefined) && item.open,
+                                            'nav-separator': item.separator==true,
+                                            'search-focus': (searchQuery.length>0 && item.selected) }"
+                                            data-ng-show="!(searchQuery.length && !item.selected)"
+                                            data-ng-include="'templates/nav_renderer.html'"
+                                            ></li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- #sidebar-->
+                </div>
+                <div class="static-content-wrapper">
+                    <div class="static-content">
+                        <div class="page-content mainview-animation animated" data-ng-view="">
+                        </div>
+                        <!--wrap -->
+                    </div>
+                    <footer role="contentinfo" data-ng-show="!layoutLoading" data-ng-cloak>
+                        <div class="clearfix">
+                            <ul class="list-unstyled list-inline pull-left">
+                                <li>
+                                    <h6 style="margin: 0;">&copy; 2017 fonePaisa Payment Solutions Pvt. Ltd.</h6>
+                                </li>
+                            </ul>
+                            <button class="pull-right btn btn-link btn-xs hidden-print" back-to-top><i class="ti ti-arrow-up"></i></button>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+			<button id="GOLOGIN" class="hidden" data-toggle="modal" data-target="#GOLOGINMODEL"></button>
+                <!-- Modal -->
+				<div class="modal fade" id="GOLOGINMODEL" tabindex="-1" role="dialog"
+						aria-labelledby="myModalLabel" aria-hidden="true">
+						<div class="modal-dialog" role="document">
+							<div class="modal-content">
+								<div class="modal-header">
+									<button type="button" class="close" data-dismiss="modal"
+										aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+									<h4 id='GOLOGIN_HEAD'>Session Expired</h4>
+								</div>
+								<div id='GOLOGIN_BODY' class="modal-body">
+									<p>Looks like your session has been expired.</br>
+									You will be automatically redirected to login page.</p>
+								</div>
+								<div class="modal-footer" onClick="location.href='login.html'">
+									<button type="button" class="btn btn-secondary"
+										data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- Modal -->
+        </div>
+        <!--[if lt IE 9]>
+        <script src="bower_components/es5-shim/es5-shim.js?v=0.0.0"></script>
+        <script src="bower_components/json3/lib/json3.min.js?v=0.0.0"></script>
+        <![endif]-->
+        <!-- build:js scripts/vendor.js?v=0.0.0 -->
+        <!-- bower:js -->
+        <script src="bower_components/jquery/dist/jquery.js?v=0.0.0"></script>
+        <script src="bower_components/angular/angular.js?v=0.0.0"></script>
+		<script type="text/javascript" src="//cdn.jsdelivr.net/momentjs/latest/moment.min.js?v=0.0.0"></script>
+        <script src="bower_components/angular-route/angular-route.js?v=0.0.0"></script>
+        <script src="bower_components/angular-cookies/angular-cookies.js?v=0.0.0"></script>
+        <script src="bower_components/angular-skycons/angular-skycons.js?v=0.0.0"></script>
+        <script src="bower_components/bootstrap-daterangepicker/daterangepicker.js?v=0.0.0"></script>
+        <script src="bower_components/enquire/dist/enquire.js?v=0.0.0"></script>
+        <script src="bower_components/jquery.sparkline/index.js?v=0.0.0"></script>
+        <script src="bower_components/oclazyload/dist/ocLazyLoad.min.js?v=0.0.0"></script>
+        <script src="bower_components/chartist/dist/chartist.min.js?v=0.0.0"></script>
+        <script src="bower_components/angular-chartist.js/dist/angular-chartist.js?v=0.0.0"></script>
+        <script src="bower_components/jszip-2.x/dist/jszip.min.js?v=0.0.0"></script>
+        <script src="bower_components/angular-sanitize/angular-sanitize.js?v=0.0.0"></script>
+        <script src="bower_components/date.js?v=0.0.0"></script>
+        <!-- endbower -->
+        <script type='text/javascript' src="assets/plugins/wijets/wijets.js?v=0.0.0"></script> 
+        <script type='text/javascript' src="assets/plugins/chartist-plugin-tooltip/chartist-plugin-tooltip.min.js?v=0.0.0"></script>
+        <!-- endbuild -->
+        <!-- build:js({.tmp,app}) scripts/scripts.js?v=0.0.0 -->
+        
+        <script src="scripts/common_util.js?v=0.0.0""></script>
+        <script src="scripts/chart/canvas.js?v=0.0.0"></script>
+	    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.6/d3.min.js?v=0.0.0" charset="utf-8"></script>
+	    <script src="https://cdnjs.cloudflare.com/ajax/libs/nvd3/1.8.2/nv.d3.min.js?v=0.0.0"></script>
+	    <script src="https://rawgit.com/krispo/angular-nvd3/v1.0.6/dist/angular-nvd3.js?v=0.0.0"></script>
+        
+        <script src="scripts/core/controllers/mainController.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/merNavigationController.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/merPayoutHistoryController.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/bulkUploadController.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/transactionControllerAll.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/transactionControllerSucess.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/transactionControllerFailed.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/transactionControllerUnclaimed.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/transactionControllerExpired.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/transactionControllerPending.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/transactionControllerReversed.js?v=0.0.0"></script>
+        <script src="scripts/core/controllers/collectPayController.js?v=0.0.0"></script>
+       
+        <script src="scripts/core/controllers/paymentIframeController.js?v=0.0.0"></script>
+    	<script src="scripts/core/controllers/bulkUploadController.js?v=0.0.0"></script>
+		<script src="scripts/core/controllers/merchantImageUploadController.js?v=0.0.0"></script>
+    	<script src="scripts/core/controllers/processBulkPayment.js?v=0.0.0"></script>
+    	<script src="scripts/core/controllers/dashboard.js?v=0.0.0"></script>
+    	<script src="scripts/core/controllers/EasyPayViewController.js?v=0.0.0"></script>
+    	<script src="scripts/core/controllers/changePassword.js?v=0.0.0"></script>
+    	<script src="scripts/core/controllers/logoutController.js?v=0.0.0"></script>
+        <script src="scripts/core/directives/directives.js?v=0.0.0"></script>
+        <script src="scripts/core/directives/form.js?v=0.0.0"></script>
+        <script src="scripts/core/directives/ui.js?v=0.0.0"></script>
+        <script src="scripts/core/modules/templateOverrides.js?v=0.0.0"></script>
+        <script src="scripts/core/modules/templates.js?v=0.0.0"></script>
+        <script src="scripts/core/services/services.js?v=0.0.0"></script>
+        <script src="scripts/core/services/theme.js?v=0.0.0"></script>
+        <script src="scripts/core/theme.js?v=0.0.0"></script>
+        <script src="scripts/chart/canvas.js?v=0.0.0"></script>
+        <script src="scripts/chart/sparklines.js?v=0.0.0"></script>
+        <script src="scripts/demos/modules/chartistCharts.js?v=0.0.0"></script>
+        <script src="scripts/demos/modules/sparklineCharts.js?v=0.0.0"></script>
+        <script src="scripts/demos/modules/signupPage.js?v=0.0.0"></script>
+        <script src="scripts/demos/modules/ui-components/controllers/alertsController.js?v=0.0.0"></script>
+        <script src="bower_components/google-code-prettify/src/prettify.js?v=0.0.0"></script>
+        <script src="scripts/core/modules/merchantMainModule.js?v=0.0.0"></script>
+        <script src="scripts/merchApp.js?v=0.0.0"></script>
+      <!-- Added to enable DataTables : Experimental -->
+        <script src="bower_components\angular-datatables\angular-datatables.min.js"></script>
+		<script src="bower_components\angular-datatables\buttons\angular-datatables.buttons.min.js"></script>
+
+
+        <script src="assets/plugins/DataTables/DataTables-1.10.11/js/jquery.dataTables.min.js?v=0.0.0"></script> 				<!-- Data Tables -->
+        <script src="assets/plugins/DataTables/Buttons-1.1.2/js/dataTables.buttons.min.js?v=0.0.0"></script> 					<!-- Buttons Tables -->
+        <script src="assets/plugins/DataTables/Buttons-1.1.2/js/buttons.colVis.min.js?v=0.0.0"></script> 					<!-- Buttons Tables -->
+        <script src="assets/plugins/DataTables/Buttons-1.1.2/js/buttons.print.min.js?v=0.0.0"></script> 						<!-- Buttons Tables -->
+        <script src="assets/plugins/DataTables/Buttons-1.1.2/js/buttons.html5.min.js?v=0.0.0"></script> 						<!-- Buttons Tables -->
+        <script src="assets/plugins/DataTables/ColReorder-1.3.1/js/dataTables.colReorder.min.js?v=0.0.0"></script> 				<!-- ColReorder -->
+        <script src="assets/plugins/DataTables/FixedHeader-3.1.1/js/dataTables.fixedHeader.min.js?v=0.0.0"></script> 			<!-- FixedHeader -->
+        <script src="assets/plugins/DataTables/KeyTable-2.1.1/js/dataTables.keyTable.min.js?v=0.0.0"></script> 					<!-- KeyTable -->
+        <!--script src="assets/plugins/DataTables/pdfmake-0.1.18/build/pdfmake.js?v=0.0.0"></script--> 							<!-- PDFMake -->
+        <!--script src="assets/plugins/DataTables/pdfmake-0.1.18/build/vfs_fonts.js?v=0.0.0"></script-->		 					<!-- PDFMake -->
+        <script src="assets/plugins/DataTables/Responsive-2.0.2/js/dataTables.responsive.min.js?v=0.0.0"></script>		 		<!-- Responsive -->
+        <script src="assets/plugins/DataTables/DataTables-1.10.11/js/dataTables.bootstrap.min.js?v=0.0.0"></script> 			<!-- Bootstrap Support for Datatables -->
+        <script src="assets/plugins/DataTables/datatables.min.js?v=0.0.0"></script> 
+     	<script src="bower_components/bootstrap/dist/js/bootstrap.js?v=0.0.0"></script>										<!-- Data Tables -->
+        <!-- endbuild -->
+        <script type="text/javascript">
+    	
+        </script>
+        <script type="text/javascript">
+        window.onload = function()
+        { 
+          	document.getElementById("hideAll").style.display = "none"; 
+        }
+		logoutUser = function(){
+        	document.location.replace("login.html");
+        }
+        </script>
+    </body>
+</html>

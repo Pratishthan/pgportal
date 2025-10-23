@@ -1,0 +1,122 @@
+<div class="page-heading">
+    <h1 class="col-sm-12">{{selectedMenuName}}</h1>
+</div>
+<div class="container-fluid" ng-controller="InvoiceEntityAccessMappingController" ng-init="init()">
+    <form name="dateForm" novalidate>
+        <div class="form-group">
+        	<div class="row">
+	            <div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+	                <label class="col-xs-6 col-sm-6 col-md-3 col-lg-4">Buyer Name *</label>
+	                <div class="col-xs-6 col-sm-6 col-md-4 col-lg-4">
+	                    <input class="form-control" type="search" value="" id="party_id" ng-disabled="fetched" ng-model="party_id" placeholder="Buyer Name *">
+	                </div>
+	            </div>
+            </div>
+            <div class="row">
+	           <div class="col-xs-12 col-sm-12 col-md-8 col-lg-6 center">
+	               <input type="submit" value="Fetch" style="margin-top:5px" class="btn-success btn" ng-click="fetchAgents()" ng-disabled="loading" ng-hide="fetched" />
+	               <input type="submit" value="Clear" style="margin-top:5px" class="btn-success btn" ng-click="reloadCtrlr()" ng-disabled="loading" ng-show="fetched" />
+	           </div>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+                <div ng-show="loading">
+                    <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                </div>
+                <p id="errorBox" class="hidden"></p>
+            </div>
+        </div>
+    </form>
+    <br />
+    <div class="panel panel-default" id="panel-tabletools1" style="margin-top:20px">
+        <div ng-show="fetched && !assigned" class="row">
+        	<div class="col-sm-2 col-md-2 col-lg-2  col-sm-offset-10 col-md-offset-10 col-lg-offset-10 center">
+            	<button  type="button" ng-click="addNewMapping()" data-toggle="modal" data-target="#agents_detail" class="btn-success btn btn-secondary">Add User</button>
+            </div>
+        </div>
+        <div class="panel-body panel-no-padding angular-dataTB">
+            <table datatable="ng" dt-options="dtOptions" dt-column-defs="dtColumnDefs" class="table table-striped table-bordered table-hover datatables" width="100%">
+                <thead>
+                    <tr>
+                        <th class="center">User Id </th>
+                        <th class="center">User Name</th>
+                        <th class="center">Role</th>
+                        <th class="center">Status</th>
+                        <th class="center">Delete</th>
+                    </tr>
+                </thead>
+                <tr ng-repeat="agent in agentList">
+                    <td class="center">{{ agent.fmt_id }}</td>
+                    <td class="center">{{ agent.first_name }}</td>
+                    <td class="center">{{ agent.role_for }}</td>
+                    <td class="center">{{ agent.status }}</td>
+                    <td class="center">
+                        	<button type="button" ng-show="agent.new_flg && !assigned" ng-click="removeUserData($index)" class="btn"><i class="fa fa-trash-o"></i></button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div ng-show="fetched && !assigned" class="row text-right">
+        	<div class="col-sm-2 col-md-2 col-lg-2  col-sm-offset-10 col-md-offset-10 col-lg-offset-10 center">
+            	<button ng-show="newMappingAdded" type="button" ng-click="updateMapping()" class="btn-success btn btn-secondary">Update</button>
+            </div>
+        </div>
+        </br>
+    </div>
+
+
+    <div class="modal fade" id="agents_detail" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="pull-right ">
+                        <button class="btn btn-primary pull-right" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">X</span>
+                        </button>
+                    </div>
+                    <h4 class="modal-title">Add a agent</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label"> Buyer Name *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i></span>
+                                <input class="form-control" type="text" ng-model="party_id" disabled />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group row">
+                        <label class="col-sm-4 col-md-6 col-lg-6 control-label">User Id/Name *</label>
+                        <div class="col-sm-8 col-md-6  col-lg-6">
+                            <div class="input-group">
+                                <span class="input-group-addon"> <i class="fa fa-pencil"></i>
+                                </span>
+                                <input class="form-control" type="text" placeholder="User Id/Name" ng-model="user_id" value="" id="user_inp">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+                            <div ng-show="M_loading">
+                                <i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+                            </div>
+                            <p id="M_errorBox" class="hidden"></p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 text-left">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-4 col-lg-3 col-md-offset-4 text-right">
+                        <button style="display: none" id="data_model_close" data-dismiss="modal"></button>
+                        <button type="button" ng-click="addUser()" class="btn-success btn btn-secondary">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,174 @@
+<div class="page-heading row">
+	<h1 class="col-sm-12">Payout Transactions</h1>
+</div>
+<div class="container-fluid" ng-controller="payout_tran_merch_ctrl"
+	ng-init="init()">
+	<form name="dateForm" novalidate>
+		<div class="row">
+			<div class="col-sm-2 title_weight" style="margin-top:5px">Please Enter Date Range</div>
+			<div id="reportrange" class="col-xs-6 col-sm-4 col-md-3 col-lg-3" style="width: 215px;">
+				<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span
+					id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+            </div>
+			<div class="col-xs-12 col-sm-6 col-md-3 col-lg-3 center">
+				<div class="row">
+					<div class="col-xs-2">
+						<input  type="radio" name="criteria" value="male" checked=true></input>
+					</div>
+					<div class="col-xs-2 center" style="margin-top:5px">
+					 <span class="title_weight">View</span>
+					</div>
+					<div class="col-xs-2">
+						<input  type="radio"  name="criteria" value="female"></input>
+					</div>
+					<div class="col-xs-4 center" style="margin-top:5px">
+						<span class="title_weight">Download</span>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-3 ">
+                                <input type="submit" value="Submit" style="margin-left: 2%;margin-right: 2%;padding-left: 24px;padding-right: 25px;" class="btn-success btn center" ng-click="submitClicked()" />
+			</div>
+		 </div>
+		 </br>
+		 </br>
+		 <div class="col-sm-12 has-success"
+			style="text-align: center; margin: 1em">
+			<div ng-show="loading">
+				<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+			</div>
+			<p id="errorBox" class="hidden"></p>
+		  </div>
+    </form>
+	</br></br></br>
+	<button type="button" class="btn"
+			data-toggle="modal" data-target="#column-toggle" id="coler_match">Show/Hide Columns</button>
+			<!-- Modal -->
+			<div class="modal fade" id="column-toggle" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+			  <div class="modal-dialog" role="document">
+				<div class="modal-content col-lg-11 noMargin">
+					<div class="modal-header">
+						<h4 class="modal-title">
+							Show/Hide Columns
+							<button align=right type="button"
+								class="btn btn-primary pull-right" data-dismiss="modal"
+								aria-label="Close">
+								<span aria-hidden="true">&times;</span>
+							</button>
+						</h4>
+					</div>
+				  <div class="modal-body">
+					<div class="row">
+						<div class="col-sm-4">
+							<input id="checkbox-0" class="checkbox-custom toggle-vis" name="checkbox-0" data-column="0" type="checkbox" checked>
+							<label for="checkbox-0"class="checkbox-custom-label">FP Tran. ID</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-1" class="checkbox-custom toggle-vis" name="checkbox-1" data-column="1" type="checkbox" checked>
+							<label for="checkbox-1"class="checkbox-custom-label">Consumer ID</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-2" class="checkbox-custom toggle-vis" name="checkbox-2" data-column="2" type="checkbox" checked>
+							<label for="checkbox-2"class="checkbox-custom-label">Inv. ID</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<input id="checkbox-3" class="checkbox-custom toggle-vis" name="checkbox-3" data-column="3" type="checkbox" checked>
+							<label for="checkbox-3"class="checkbox-custom-label">Inv. Amt.</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-4" class="checkbox-custom toggle-vis" name="checkbox-4" data-column="4" type="checkbox" checked>
+							<label for="checkbox-4"class="checkbox-custom-label">TDR. Amt.</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-5" class="checkbox-custom toggle-vis" name="checkbox-5" data-column="5" type="checkbox" checked>
+							<label for="checkbox-5"class="checkbox-custom-label">TDR TAX Amt.</label>
+						</div>
+							</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<input id="checkbox-6" class="checkbox-custom toggle-vis" name="checkbox-6" data-column="6" type="checkbox" checked>
+							<label for="checkbox-6"class="checkbox-custom-label">Conv. Fee</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-7" class="checkbox-custom toggle-vis" name="checkbox-7" data-column="7" type="checkbox" checked>
+							<label for="checkbox-7"class="checkbox-custom-label">Payout Amt.</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-9" class="checkbox-custom toggle-vis" name="checkbox-9" data-column="9" type="checkbox" checked>
+							<label for="checkbox-9"class="checkbox-custom-label">Settle Date</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<input id="checkbox-10" class="checkbox-custom toggle-vis" name="checkbox-10" data-column="10" type="checkbox" checked>
+							<label for="checkbox-10"class="checkbox-custom-label">Cr./ Dr.</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-11" class="checkbox-custom toggle-vis" name="checkbox-11" data-column="11" type="checkbox" >
+							<label for="checkbox-11"class="checkbox-custom-label">Soure Of Fund</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-12" class="checkbox-custom toggle-vis" name="checkbox-12" data-column="12" type="checkbox" >
+							<label for="checkbox-12"class="checkbox-custom-label">Acct. Type</label>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-sm-4">
+							<input id="checkbox-14" class="checkbox-custom toggle-vis" name="checkbox-14" data-column="14" type="checkbox" checked>
+							<label for="checkbox-14"class="checkbox-custom-label">Card Number</label>
+						</div>
+						<div class="col-sm-4">
+							<input id="checkbox-15" class="checkbox-custom toggle-vis" name="checkbox-15" data-column="15" type="checkbox" checked>
+							<label for="checkbox-15"class="checkbox-custom-label">Remarks</label>
+						</div>
+					</div>
+				  </div>
+				  <div class="modal-footer">
+					<button type="button" class="btn btn-primary pull-right"
+					data-toggle="modal" data-target="#column-toggle">Apply</button>
+				  </div>
+				</div>
+			  </div>
+			</div>
+			<!--  -->
+	<div class="panel panel-default " id="panel-tabletools"
+				data-widget='{"draggable":"true"}' style="overflow-x:auto;">
+				<div class="panel-heading">
+					<div class="panel-ctrls" data-actions-container="">
+					</div>
+				</div>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body panel-no-padding" >
+					<table cellpadding="0" cellspacing="0" border="0" 
+						class="table table-striped table-bordered datatables  dt-responsive width100"
+						id="tabletoolsPayout" style="width:100%">
+						<thead class = "thead">
+							<tr>
+								<th>FP Tran ID</th>
+								<th>Consumer ID</th>
+								<th>Inv. ID</th>
+								<th>Inv. Date</th>
+								<th>Inv. Amt(&#8377)</th>
+								<th>TDR Amt(&#8377)</th>
+								<th>TDR TAX Amt(&#8377)</th>
+								<th>Conv. fee(&#8377)</th>
+								<th>Payout Amt(&#8377)</th>
+								<th>Settlement Date</th>
+								<th>Cr./ Dr.</th>
+								<th>Source Of Fund</th>
+								<th>Acct. Type</th>
+								<th>Store ID</th>
+								<th>Card Number</th>
+								<th>Remarks</th>
+							</tr>
+						</thead>
+						<tbody class = "tbody">	
+						</tbody>
+					</table>
+					<div class="panel-footer">
+					</div>
+               </div>
+         </div>
+</div>

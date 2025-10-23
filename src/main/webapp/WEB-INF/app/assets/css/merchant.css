@@ -1,0 +1,317 @@
+	#inst_name{
+		display:none;
+	}
+	#inst_id{
+		display:none;
+	}
+	#user_dtls_div{
+		display:none;
+	}
+	#qo_div{
+		display:none;
+	}
+	.angular-dataTB .dataTables_length{
+		display :none;
+	}
+	.angular-dataTB .dt-buttons{
+		display :none;
+	}
+	.angular-dataTB .dataTables_filter{
+		width :100%;
+	}
+/* Smartphones (portrait) ----------- */
+@media only screen and (max-width : 320px) {
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+
+/* iPads (portrait) ----------- */
+@media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : portrait) and (-webkit-min-device-pixel-ratio : 2) {
+/* Styles */
+	#inst_id{
+		display:block;
+	}
+	#qo_div{
+		display:block;
+	}
+}
+
+/* iPads (landscape) ------------ */
+@media only screen and (min-device-width : 1024px) and (max-device-width : 1224px) and (orientation : landscape) {
+#inst_name{
+		display:block;
+	}
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+	#qo_div{
+		display:block;
+	}
+	.angular-dataTB .dataTables_length{
+		display :block;
+	}
+	.angular-dataTB .dt-buttons{
+		display :block;
+	}
+
+	.angular-dataTB .dataTables_filter{
+		width :30%;
+	}
+
+}
+/* Blackberry playbook */
+@media only screen and (min-device-width : 600px) and (max-device-height : 1024px) and (orientation : portrait) {
+/* Styles */
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+	
+}
+/* Digiflip */
+@media only screen and (min-device-width : 600px) and (max-device-height : 1024px) and (orientation : portrait) and (-webkit-min-device-pixel-ratio : 2) {
+/* Styles */
+
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+}
+/* Nexus 7 */
+@media only screen and (min-device-width : 600px) and (max-device-height : 760px) and (orientation : portrait) and (-webkit-min-device-pixel-ratio : 2) {
+/* Styles */
+#inst_name{
+		display:block;
+	}
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+}
+/* Nexus 10 */
+@media only screen and (min-device-width : 800px) and (max-device-height : 1280px) and (orientation : portrait) and (-webkit-min-device-pixel-ratio : 2) {
+/* Styles */
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+}
+/* Nexus 10 */
+@media only screen and (min-device-width : 800px) and (max-device-height : 1280px) and (orientation : landscape) and (-webkit-min-device-pixel-ratio : 2) {
+/* Styles */
+#inst_name{
+		display:block;
+	}
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+}
+
+/* Desktops and laptops ----------- */
+@media only screen  and (min-width : 1224px) {
+/* Styles */
+#inst_name{
+		display:block;
+	}
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+	#qo_div{
+		display:block;
+	}
+	.angular-dataTB .dataTables_length{
+		display :block;
+	}
+	.angular-dataTB .dt-buttons{
+		display :block;
+	}
+	.angular-dataTB .dataTables_filter{
+		width :30%;
+	}
+	
+
+}
+
+/* Large screens ----------- */
+@media only screen  and (min-width : 1824px) {
+/* Styles */
+#inst_name{
+		display:block;
+	}
+	#inst_id{
+		display:block;
+	}
+	#user_dtls_div{
+		display:block;
+	}
+	#qo_div{
+		display:block;
+	}
+	.angular-dataTB .dataTables_length{
+		display :block;
+	}
+	.angular-dataTB .dt-buttons{
+		display :block;
+	}
+	.angular-dataTB .dataTables_filter{
+		width :30%;
+	}
+}
+
+@media only screen and (min-device-width: 320px) and (max-device-height: 480px) and (orientation:portrait) and (-webkit-device-pixel-ratio : 2) {
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+	
+}
+@media only screen and (min-device-width: 320px) and (max-device-height: 480px) and (orientation:landscape) and (-webkit-device-pixel-ratio : 2) {
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* iPhone 5 ----------- */
+@media only screen and (min-device-width: 4800px) and (max-device-height: 568px) and (orientation : portrait) and (-webkit-device-pixel-ratio: 2){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+
+/* LG optimus  ----------- */
+@media only screen and (min-device-width: 375px) and (max-device-height: 667px) and (orientation : portrait) and (-webkit-device-pixel-ratio: 1.3){
+/* Styles */
+#inst_id{
+		display:none;
+	}
+}
+
+/* iPhone 6 ----------- */
+@media only screen and (min-device-width: 375px) and (max-device-height: 667px) and (orientation : portrait) and (-webkit-device-pixel-ratio: 2){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+
+/* iPhone 6+ ----------- */
+@media only screen and (min-device-width: 414px) and (max-device-height: 736px) and (orientation : portrait) and (-webkit-device-pixel-ratio: 3){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Nexus 6 ----------- */
+@media only screen and (min-device-width: 410px) and (max-device-height: 736px) and (orientation:portrait) and (-webkit-device-pixel-ratio: 3.5){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Nexus 6 ----------- */
+@media only screen and (min-device-width: 410px) and (max-device-height: 736px) and (orientation:landscape) and (-webkit-device-pixel-ratio: 3.5){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Nexus 6P ----------- */
+@media only screen and (min-device-width: 435px) and (max-device-height: 773px) and (orientation:portrait) and (-webkit-device-pixel-ratio: 3.3){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Nexus 6P ----------- */
+@media only screen and (min-device-width: 435px) and (max-device-height: 773px) and (orientation:landscape) and (-webkit-device-pixel-ratio: 3.3){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Samsung Galaxy S3/blackberry z30/ note 2 ----------- */
+@media only screen and (min-device-width: 360px) and (max-device-width:400px) and (min-device-height: 640px) and (orientation:portrait) and (-webkit-device-pixel-ratio: 2){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+@media only screen and (min-device-width: 360px) and (max-device-height: 640px) and (orientation:landscape) and (-webkit-device-pixel-ratio: 2){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+@media only screen and (min-device-width: 360px) and (max-device-height: 640px) and (orientation:landscape) and (-webkit-device-pixel-ratio: 2.6){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Samsung Galaxy S4 / Galaxy Note 3----------- */
+@media only screen and (min-device-width: 320px) and (max-device-height: 640px) and (orientation : portrait) and (-webkit-device-pixel-ratio: 3){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Samsung Galaxy S4 / Galaxy Note 3----------- */
+@media only screen and (min-device-width: 320px) and (max-device-height: 640px) and (orientation : landscape) and (-webkit-device-pixel-ratio: 3){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+/* Samsung Galaxy S4 / Galaxy Note 3----------- */
+@media only screen and (min-device-width: 320px) and (max-device-height: 640px) and (orientation : portrait) and (-webkit-device-pixel-ratio: 4){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+
+/* Samsung Galaxy Note 4/S5----------- */
+@media only screen and (min-device-width: 360px) and (max-device-height: 640px) and (orientation : portrait) and (-webkit-device-pixel-ratio: 3){
+/* Styles */
+	#inst_id{
+		display:none;
+	}
+}
+
+/*iphone X*/
+@media only screen and (device-width : 375px) and (device-height : 812px) and (orientation : portrait) and (-webkit-device-pixel-ratio : 3) { 
+	#inst_id{
+		display:none;
+	}
+}
+
+/*Nokia 9*/
+@media only screen and (device-width : 480px) and (device-height : 854px)  { 
+	#inst_id{
+		display:none;
+	}
+}
+
+.ui-autocomplete{
+	z-index: 2147483647 !important;
+}

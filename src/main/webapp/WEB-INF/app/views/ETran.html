@@ -1,0 +1,496 @@
+<div class="page-heading row">
+	<h1 class="col-xs-12" id="TranType">All Transactions</h1>
+</div>
+<div class="container-fluid" ng-controller="ETranCtrl" ng-init="init()">
+	<form name="dateForm" novalidate>
+		<div class="row">
+			<div class="col-xs-4 col-sm-6 col-md-2 col-lg-2 title_weight" style="margin-left:5px;margin-top:5px">Tender Id</div>
+			<div class="col-xs-6 col-sm-6 col-md-3 col-lg-3">
+			 <input type="text" ng-maxlength="200" id="tender_id" class="col-xs-10" type="text" ng-model="tender_id" placeholder="Enter tender id" 
+					style="padding-top: 4px;padding-bottom: 4px;width: 215px;margin-left: -12px;">
+			</div>
+		</div>
+		<div class="row">
+			<span class="col-xs-offset-1 col-sm-offset-1 col-md-offset-1 col-lg-offset-1 col-xs-2 col-sm-3 col-md-2 col-lg-2"> OR</span>
+		</div>
+		</br>
+		<div class="row">
+			<div class="col-xs-4 col-sm-6 col-md-2 col-lg-2 title_weight" style="margin-left:5px;margin-top:5px">Enter Date range</div>
+			<div id="reportrange" class="pull-left col-xs-7 col-sm-6 col-md-3 col-ld-3" style="width: 215px;">
+				<i class="glyphicon glyphicon-calendar fa fa-calendar"></i>&nbsp; <span
+					id="date_range" ng-model="date_range"></span> <b class="caret"></b>
+			 </div>
+			  <div class="col-xs-3 col-sm-1 center">
+				<input type="submit" id="submit" value="Submit" ng-disabled="loading"
+					class="btn-success btn pull-right" ng-click="submitDate('U')" />
+			</div>
+		</div>
+		</br>
+		<div class="col-sm-12 col-md-12 col-lg-12 center has-success">
+			<div ng-show="loading">
+				<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+			</div>
+			<p class="center" style="font-size:1.2em;font-weight:500">
+				<span ng-class="{'error-found' : errorFound, 'fa fa-success': !errorFound}"><span ng-class="{'fa fa-warning' : errorFound, 'fa fa-success': !errorFound}" id="errorBoxIcon" ></span></span>
+				<span  class="hidden" id="errorBox"></span>
+			</p>
+		</div>
+	</form>
+	<div class="row">
+		<div class="col-xs-6 col-sm-3 col-md-2 col-lg-2">
+			<p id="total_amount"></p>
+		</div>
+	</div>
+	<div class="row" data-widget-group="group1">
+		<div class="col-sm-12 col-md-12 col-md-12 col-lg-12">
+			<a><button class="btn" data-toggle="modal" 
+				data-target="#column-toggle" id="coler_match">Show/Hide
+				Columns</button></a>
+			<button  class="btn" id="ALL">
+				<a href="#/MTran?status=R" ng-click="go_to_reverse()"><u
+					id="coler_match">Reversed transaction listing</u></a>
+			</button>
+			<button class="btn" ng-show = "resend_all" id="coler_match" ng-click="resend_to_all()">Resend All
+			</button>
+			<!-- Modal -->
+			<div class="modal fade " id="column-toggle" tabindex="-1"
+				role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content col-lg-11 noMargin">
+						<div class="modal-header">
+							<h4 class="modal-title">
+								Show/Hide Columns
+								<button align=right type="button"
+									class="btn btn-primary pull-right" data-dismiss="modal"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+							</h4>
+						</div>
+						<div class="modal-body">
+							<div class="row">
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-1" class="checkbox-custom toggle-vis"
+										name="checkbox-1" data-column="1" type="checkbox" checked>
+									<label for="checkbox-1" class="checkbox-custom-label">Status</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-2" class="checkbox-custom toggle-vis"
+										name="checkbox-2" data-column="2" type="checkbox" checked>
+									<label for="checkbox-2" class="checkbox-custom-label">Status
+										Date</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-3" class="checkbox-custom toggle-vis"
+										name="checkbox-3" data-column="3" type="checkbox" checked>
+									<label for="checkbox-3" class="checkbox-custom-label">Inv.
+										ID</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-4" class="checkbox-custom toggle-vis"
+										name="checkbox-4" data-column="4" type="checkbox" checked>
+									<label for="checkbox-4" class="checkbox-custom-label">Inv.
+										Date</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-5" class="checkbox-custom toggle-vis"
+										name="checkbox-5" data-column="5" type="checkbox" checked>
+									<label for="checkbox-5" class="checkbox-custom-label">Inv.
+										Amt.</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-8" class="checkbox-custom toggle-vis"
+										name="checkbox-8" data-column="8" type="checkbox" checked>
+									<label for="checkbox-8" class="checkbox-custom-label">Payment
+										Ref.</label>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-9" class="checkbox-custom toggle-vis"
+										name="checkbox-9" data-column="9" type="checkbox">
+									<label for="checkbox-9" class="checkbox-custom-label"
+										id="fund_source">Fund Source</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-11" class="checkbox-custom toggle-vis"
+										name="checkbox-11" data-column="11" type="checkbox" checked>
+									<label for="checkbox-11" class="checkbox-custom-label"
+										id="fund_source">Tender ID</label>
+								</div>
+								<div class="col-xs-4 col-sm-4  col-md-4 col-lg-4">
+									<input id="checkbox-12" class="checkbox-custom toggle-vis"
+										name="checkbox-12" data-column="12" type="checkbox" checked>
+									<label for="checkbox-12" class="checkbox-custom-label"
+										id="fund_source">Bidder id</label>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-primary" data-toggle="modal"
+								data-target="#column-toggle">Apply</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--  -->
+			<div style="width:100%" class="panel panel-default" id="panel-tabletools"
+				data-widget='{"draggable":"true"}'>
+				<div class="panel-heading">
+					<div class="panel-ctrls" data-actions-container=""></div>
+				</div>
+				<div class="panel-editbox" data-widget-controls=""></div>
+				<div class="panel-body panel-no-padding">
+					<table cellpadding="0" cellspacing="0" border="0"
+						class="table table-striped table-bordered datatables dt-responsive width100"
+						id="tabletoolsAll" style="width:100%">
+						<thead class="thead">
+							<tr>
+								<th class="noExport">S/N</th>
+								<th>Status</th>
+								<th>Status Date</th>
+								<th>Inv. ID</th>
+								<th>Inv. Date</th>
+								<th>Inv. Amt(&#8377)</th>
+								<th>Paid Amt(&#8377)</th>
+								<th>Revd. Amt(&#8377)</th>
+								<th>Payment Ref.</th>
+								<th>Fund. Source</th>
+								<th class="noExport">Additional Detail</th>
+								<th>Tender ID</th>
+								<th>Bidder ID</th>
+								<th >Select</th>
+							</tr>
+						</thead>
+						<tbody class="tbody">
+						</tbody>
+					</table>
+					<div class="panel-footer">
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center" ng-show="show_reverse_button">
+								<button type="button" id="reverse_button"
+									class="btn btn-primary" data-toggle="modal"
+									data-target="#myModal" ng-click="clear(); check_number_operation(); " >Reverse</button>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 center" ng-show="show_claim_button">
+								<button class="	btn-success btn" ng-click="claimTxn()">
+									Claim</button>
+							</div>
+						</div>
+					</div>
+					<!-- Modal -->
+					<div class="modal fade" id="myModal" tabindex="-1" role="dialog"
+						aria-labelledby="myModalLabel" aria-hidden="true">
+						<div class="modal-dialog" role="document">
+							<div class="modal-content" style="width: 130%;">
+								<div class="modal-header">
+									<button type="button" class="close" data-dismiss="modal"
+										aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+									<h4 class="modal-title" id="myModalLabel">Reverse Payment </h4>
+								</div>
+								<div class="modal-body">
+									<div class="row">
+										<div class="col-xs-6">
+											<div name="myForm" class="form-group row">
+												<label class="col-xs-3 control-label">Amount</label>
+												<div class="col-xs-9">
+													<div class="input-group">
+														<span class="input-group-addon"> <i
+															class="fa fa-inr"></i>
+														</span> <input type="number" ng-pattern="/^\d+(\.)?(\d)?(\d)?$/" 
+															ng-model="cancel.amount" class="form-control"
+															placeholder="Amount" value="" required="required" ng-keyup="validate_request()">{{}}</input>
+															<span id="searchclear" class="fa fa-times"
+															ng-click="clear('C')"></span>
+													</div>
+												</div>
+												<div class="col-xs-offset-3 has-error">
+													<p ng-show="(cancel.amount !=null && (!(cancel.actual_amount >= cancel.amount)  || !(cancel.amount > 0)))"
+														class="help-block">Amount not entered or less than availble amount.</p>
+													<p class="help-block" ng-show="(cancel.amount == undefined)">Two decimal places allowed only</p>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-6">
+											<div class="form-group row">
+												<label class="col-xs-3 control-label">Request ID</label>
+												<div class="col-xs-9">
+													<div class="input-group">
+														<span class="input-group-addon"> <i
+															class="fa fa-pencil"></i>
+														</span> <input type="text" ng-pattern="/^[a-zA-Z0-9]{1,32}$/"
+															ng-model="cancel.request_id" id="request_id" class="form-control"
+															placeholder="Request ID" value="" required="required" ng-keyup="validate_request()">{{}}</input>
+															<span id="searchclear" class="fa fa-times"
+															ng-click="clear('D')"></span>
+													</div>
+												</div>
+												<div class="col-xs-offset-3 has-error">
+													<p class="help-block" ng-show="(cancel.request_id == undefined)">Invalid request id</p>
+													<p class="help-block" ng-show="(cancel.request_id.length >32)">Invalid request id length</p>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row" id="authorize">
+										<div class="col-xs-6">	
+											<div class="form-group row">
+												<label class="col-xs-3 control-label">User Id</label>
+												<div class="col-xs-9">
+													<div class="input-group">
+														<span class="input-group-addon"> <i
+															class="fa fa-user"></i>
+														</span> <input type="text" ng-maxlength="25"
+															ng-model="cancel.supId" class="form-control"
+															placeholder="Supervisor ID" value="" required="required" ng-keyup="validate_request()"> <span
+															id="searchclear" class="fa fa-times"
+															ng-click="clear('A')"></span>
+													</div>
+												</div>
+												<div class="col-xs-offset-2 has-error">
+													<p
+														ng-show="cancel.supId.$invalid && cancel.supId.$dirty"
+														class="help-block">Invalid User</p>
+												</div>
+											</div>
+										</div>
+										<div class="col-xs-6">		
+											<div class="form-group row">
+												<label class="col-md-3 control-label">Password</label>
+												<div class="col-xs-9">
+													<div class="input-group">
+														<span class="input-group-addon"> <i
+															class="fa fa-lock"></i>
+														</span> <input type="password"
+															ng-model="cancel.password" maxlength="40"
+															class="form-control" placeholder="Supervisor Password" ng-keyup="validate_request()" required >
+														<span id="searchclear" class="fa fa-times"
+															ng-click="clear('B')"></span>
+													</div>
+												</div>
+												<div class="col-xs-offset-2 has-error">
+													<p
+														ng-show="cancel.password.$invalid && cancel.password.$dirty"
+														class="help-block">Invalid Password</p>
+												</div>
+											</div>					
+										</div>
+									</div>
+									<div ng-show="show_previous_reversal">
+										<table id="previous_reversal"
+											class="table table-bordered table-striped" style="-webkit-box-shadow: -1px -1px 1px 1px #dde3e5; box-shadow: -1px -1px 1px 1px #dde3e5;">
+											<thead class="thead">
+												<tr>
+													<th colspan="6" align=center>Previous Reversal Request Status</th>
+												</tr>
+												<tr>
+													<th>Rev. Pay. Ref.</th>
+													<th>Request ID</th>
+													<th>Date</th>
+													<th>Time</th>
+													<th>Status</th>
+													<th>Type</th>
+													<th>Request Type</th>
+												</tr>
+											</thead>
+											<tbody class="tbody">
+											</tbody>
+										</table>
+									</div>
+									<div id="reverse_process">
+										<table
+											class="table table-striped table-bordered" style="-webkit-box-shadow: -1px -1px 1px 1px #dde3e5; box-shadow: -1px -1px 1px 1px #dde3e5;">
+											<thead style="font-weight: 500">
+												<tr>
+													<th colspan="4" align=center>Current Reversal Request Status</th>
+												</tr>
+												<tr>
+													<th>Reversal Amount</th>
+													<th>Payment Reference</th>
+													<th>Status</th>
+													<th>Action</th>
+												</tr>
+											</thead>
+											<tbody>
+												<tr class="odd gradeX" ng-repeat="cancelled in c_data">
+													<td align=right>{{cancelled.rev_amt}}</td>
+													<td>{{cancelled.payment_reference}}</td>
+													<td><i class="fa fa-circle-o-notch fa-spin fa-2x"
+														ng-show="cancelled.flag"></i> <span
+														ng-hide="cancelled.flag">{{cancelled.status}}</span></td>
+													<td ng-hide="cancelled.flag"><i class="fa fa-check fa-2x"
+														ng-hide="cancelled.action"></i><i class="fa fa-times fa-2x"
+														ng-show="cancelled.action"></i></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+									<div class="col-xs-12 center has-success" style="margin-top:-12px;">
+											<div ng-show="reversal_loading">
+											<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+											</div>
+											<p class="center">
+											<span  class="hidden" id="errorBox1"></span>
+											</p>
+									</div>
+								</div>
+								<div class="modal-footer">
+									<div class="row">
+										<div class="col-xs-offset-2 col-xs-4 center">
+											<button type="button" class="btn btn-primary" ng-click="process_reversal()" ng-disabled="(c_data[0].flag == false && c_data[0].action ==false)">Proceed</button>
+										</div>
+										<div class="col-xs-4 center">
+											<button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="clear_cdata()">Close</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!--  -->
+				</div>
+			</div>
+		</div>
+		<div class="col-md-12 has-success"
+			style="text-align: center; margin: 1em">
+			<p style="font-size: 1.3; font-weight: 500" class="fa hidden"
+				id="errorBox"></p>
+		</div>
+	</div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="detail" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button align="right" type="button"
+					class="btn btn-primary pull-right" data-dismiss="modal"
+					aria-label="Close">
+					<span aria-hidden="true">X</span>
+				</button>
+				<h4 class="modal-title" id="myModalLabel">Reversed
+					Detail</h4>
+			</div>
+			<div class="modal-body">
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+					<span id="originalReference"></span>
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+					<span id="originalInvoiceAmt"></span>
+				</div>
+				</br>
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+					<span id="originalConvFee"></span>
+				</div>
+				</br>
+				<table cellpadding="0" cellspacing="0" border="0"
+					class="table table-striped table-bordered" id="partial_detail">
+					<thead class="thead">
+						<tr>
+							<th>Rev. Pay. Ref.</th>
+							<th>Date</th>
+							<th>Time</th>
+							<th>Amount</th>
+							<th>Reversed Reason</th>
+						</tr>
+					</thead>
+					<tbody class="tbody">
+					</tbody>
+				</table>
+				<div id="loading_partial_detail" align=center>
+					<i class="fa fa-circle-o-notch fa-spin fa-2x "></i>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-dismiss="modal"
+					ng-click="clear_cdata()">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!--  -->
+<!-- Modal-->
+<div class="modal fade relcomplieNeeded" id="RESEND" tabindex="-1" role="dialog"
+	aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">
+								Resend SMS/Email
+								<button align=right type="button"
+									class="btn btn-primary pull-right" data-dismiss="modal"
+									aria-label="Close">
+									<span aria-hidden="true">&times;</span>
+								</button>
+				</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row" id="existing_channel">
+					<div class="col-xs-2 col-sm-1">
+						<input ng-click="check_channel()" type="radio" name="typeofmessage" value="" style="margin-top: 13px;" checked />
+					</div>
+					<div class="col-xs-10 col-sm-11" style="margin-top: 20px;">
+						<span>Resend to existing email id/mobile number.</span>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-2 col-sm-1">
+						<input ng-click="check_channel()" type="radio" name="typeofmessage" value="email" style="margin-top: 13px;"/>
+					</div>
+					<div class="col-xs-10 col-sm-11" style="margin-top: 20px;">
+						<div class="row">
+							<div class="col-xs-5">
+								<label>Resend to new email id.</label>
+							</div>
+							<div class="col-xs-6">
+								<input type="tel" ng-show="show_email" data-ng-model="resend.email_id" maxlength="50" 
+									ng-pattern="/^[-a-z0-9~!$%^&*_=+}{\'?]+(\.[-a-z0-9~!$%^&*_=+}{\'?]+)*@([a-z0-9_][-a-z0-9_]*(\.[-a-z0-9_]+)*\.(aero|arpa|biz|com|coop|edu|gov|info|int|mil|museum|name|net|org|pro|travel|mobi|[a-z][a-z])|([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}))(:[0-9]{1,5})?$/i"
+									 class="form-control" placeholder="Please Enter Email ID">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-2 col-sm-1">
+						<input  ng-click="check_channel()" type="radio" name="typeofmessage" value="mobile" style="margin-top: 13px;"/>
+					</div>
+					<div class="col-xs-10 col-sm-11" style="margin-top: 20px;">
+						<div class="row">
+							<div class="col-xs-5">
+								<label >Resend to new mobile number.</label>
+							</div>
+							<div class="col-xs-6">
+								<input ng-show="show_mobile" type="tel" data-ng-model="resend.mobile_number" ng-pattern="/^\d{10}$/" class="form-control" placeholder="Please Enter Mobile Number">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div id="loader_1" class="center">
+						<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+					</div>
+					<p class="center" id="resend"></p>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<div class="row">
+					<div class="col-xs-6 center">
+						<button type="button" class="btn btn-primary" ng-click="resend_sms_or_email()">Resend</button>
+					</div>
+					<div class="col-xs-6 center">
+						<button type="button" class="btn btn-secondary"
+						data-dismiss="modal" ng-click="clear_cdata()">Close</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- -->

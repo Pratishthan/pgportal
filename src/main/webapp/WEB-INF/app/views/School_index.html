@@ -1,0 +1,253 @@
+<div class="page-heading" style="margin:0 -12px 8px">
+	<h1 class="col-sm-3">Dashboard</h1>
+</div>
+<div class="container-fluid">
+	<div class="tab-content" ng-controller="SchoolDashboardController">
+		<div class="tab-pane active" id="dashboard-tab1">
+			
+			<div data-widget-group="group-dynamictile">
+				<div class="row">
+					<div class="col-sm-12">
+						<form ng-submit="fetchThisRecordWrapper()" style="text-align:right">
+							<div class="input-group" style="padding-bottom:1em;width:100%">
+								<div style="display:inline-block;width:20%">
+									<select class="form-control" id="sel1" ng-model="searchType">
+									     <option value="">Select A filter </option>
+										<option value="Admission_no">Student Admission Number </option>
+										<option value="pay_ref">fonePaisa Payment Reference</option>
+										<option value="pay_id">fonePaisa Payout Id</option>
+									</select>
+								</div>
+								<div style="display:inline-block;width:29%">
+									<div class="input-group">
+										<input id="txnIds" ng-model="searchValue" type="text" class="form-control" width="100%" placeholder="Search" aria-label="...">
+										<span class="input-group-addon">
+											<i ng-click="fetchThisRecordWrapper()" class="fa fa-search"></i>
+										</span>
+									</div>
+								</div><!-- /input-group -->
+							
+								<hr class="dashboard-hr hr">
+							</div>
+						</form>
+						<button id="txns_modal_btn" class="hidden" data-toggle="modal" data-target="#myModal1"></button>
+						<button id="payout_modal_btn" class="hidden" data-toggle="modal" data-target="#myModal2"></button>
+						<button id="Student_modal_btn" class="hidden" data-toggle="modal" data-target="#myModal5"></button>
+					</div>
+					<!-- Modal -->
+					<div class="modal fade" id="myModal1" tabindex="-1" role="dialog"
+						aria-labelledby="myModalLabel" aria-hidden="true">
+						<div class="modal-dialog" role="document">
+							<div class="modal-content">
+								<div class="modal-header">
+									<button type="button" class="close" data-dismiss="modal"
+										aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+									<h4 class="modal-title" id="myModalLabel">Payments status</h4>
+								</div>
+								<div class="modal-body">
+									<table cellpadding="0" cellspacing="0" border="0"
+									class="table table-striped table-bordered">
+										<thead style="font-weight:500">
+											<tr>
+												<th>Payment Ref</th>
+												<th>Invoice ID</th>
+												<th>Total(&#x20b9)</th>
+												<th>Status</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr class="odd gradeX" ng-repeat="succ in c_data">
+												<td>{{succ.paymentReference}}</td>
+												<td>{{succ.invoiceId}}</td>
+												<td>{{succ.total}}</td>
+												<td>{{succ.status}}</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary"
+										data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal fade" id="myModal5" tabindex="-1" role="dialog"
+						aria-labelledby="myModalLabel" aria-hidden="true">
+						<div class="modal-dialog" role="document">
+							<div class="modal-content">
+								<div class="modal-header">
+									<button type="button" class="close" data-dismiss="modal"
+										aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+									<h4 class="modal-title" id="myModalLabel">Fee Records For: <span ng-bind="student_data"></span></h4>
+								</div>
+								<div class="modal-body">
+									<table cellpadding="0" cellspacing="0" border="0"
+									class="table table-striped table-bordered">
+										<thead style="font-weight:500">
+											<tr>
+												<th>Tran. date</th>
+												<th>Inv. ID</th>
+												<th>Inv. Date</th>
+												<th>Inv. Amt(&#8377)</th>
+												<th>Payment Ref.</th>
+												<th>Status</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr class="odd gradeX" ng-repeat="fee_rec in fees_records">
+												<td>{{fee_rec.tran_date}}</td>
+												<td>{{fee_rec.inv_id}}</td>
+												<td>{{fee_rec.inv_date}}</td>
+												<td>{{fee_rec.inv_amount}}</td>
+												<td>{{fee_rec.pay_ref}}</td>
+												<td>{{fee_rec.status}}</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary"
+										data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- Modal -->
+					<div class="modal fade" id="myModal2" tabindex="-1" role="dialog"
+						aria-labelledby="myModalLabel" aria-hidden="true">
+						<div class="modal-dialog" role="document">
+							<div class="modal-content">
+								<div class="modal-header">
+									<button type="button" class="close" data-dismiss="modal"
+										aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+									<h4 class="modal-title" id="myModalLabel">Payout status</h4>
+								</div>
+								<div class="modal-body">
+									<table cellpadding="0" cellspacing="0" border="0"
+									class="table table-striped table-bordered">
+										<thead style="font-weight:500">
+											<tr>
+												<th>Payout Date</th>
+												<th>Opening Balance(&#x20b9)</th>
+												<th>Closing Balance(&#x20b9)</th>
+												<th>Bank Account ID</th>
+												<th>Beneficiary Acc. No.</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr class="odd gradeX" ng-repeat="succ in c_data1">
+												<td>{{succ.payout_for_date}}</td>
+												<td>{{succ.opening_bal}}</td>
+												<td>{{succ.closing_bal}}</td>
+												<td>{{succ.bank_acct_id}}</td>
+												<td>{{succ.ben_bank_account_num}}</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="modal-footer">
+									<button type="button" class="btn btn-secondary"
+										data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				<div class="row">
+					<div class="col-md-3" ng-repeat="header in headers">
+						<a data-target="#tab{{$index + 1}}" data-toggle="tab">
+							<div class="amazo-tile tile-success" style="visibility:visible"
+						ng-click="itemClicked(header.id)" ng-class="{ xyzt: header.id == selectedIndex, blurred:oneSelected != 'initial' && header.id != selectedIndex}">
+							<div class="tile-heading">
+								<div class="title dash-title">{{header.title}}</div>
+								<div class="secondary">{{header.day}}</div>
+							</div>
+							<div class="tile-body">
+							<div class="content" style="text-align:right">{{header.number}}<br>&#x20b9 {{header.amount}}</div>
+						</div>
+						</div>
+						</a>
+					</div>
+				</div>
+			</div>
+			<div data-widget-group="group1">
+				<div class="row" id="tab1" class="tab-pane">
+					<div class="col-md-12">
+						<div class="panel panel-default demo-dashboard-graph"
+							data-widget=''>
+							<div class="panel-heading">
+								<div class="panel-ctrls button-icon-bg"
+									data-action-refresh='{"type": "circular"}'>
+								</div>
+								<h2>
+									<ul class="nav nav-tabs" id="chartist-tab">
+										<li class="active" ng-click="updateTxnCntView()"><a data-target="#tab-revenues"
+											data-toggle="tab"><i
+												class="fa fa-bar-chart-o visible-xs"></i><span
+												class="hidden-xs">Count View</span></a></li>
+										<li ng-click="updateTxnAmtView()"><a data-target="#tab-amount"
+											data-toggle="tab"><i
+												class="fa fa-bar-chart-o visible-xs"></i><span
+												class="hidden-xs">Amount View</span></a></li>
+									</ul>
+								</h2>
+							</div>
+							<div class="panel-editbox" data-widget-controls=""></div>
+							<div class="panel-body">
+								<div class="tab-content">
+									<div id="tab-revenues" class="tab-pane active">
+										<nvd3 options="options_count" data="txns_data_count"></nvd3>
+										<div class="pull-right">
+											<a href="#/Stransactions1">Show all transactions</a>
+										</div>
+									</div>
+									<div id="tab-amount" class="tab-pane">
+										<nvd3 options="options_amt" data="txns_data_amt"></nvd3>
+										<div class="pull-right">
+											<a href="#/Stransactions1">Show all transactions</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					</div>
+					<div align=center>
+						<div ng-show="loader">
+							<i class="fa fa-circle-o-notch fa-spin fa-2x"></i>
+						</div>
+					</div>
+					<div class = "row" id="tab2" class="tab-panel">
+					<div class="col-md-12">
+						<div class="panel panel-default demo-dashboard-graph" data-widget="">
+							<div class="panel-heading">
+								<div class="col-md-5">
+									<p align=center>Transaction Count</p>
+								</div>
+								<div class="col-md-6">
+									<p align=center>Transaction Amount</p>
+								</div>
+							</div>
+							<div class="panel-body">
+								<div  align=right class="col-md-6">
+									<svg  id="test1" class="mypiechart"></svg>
+								</div>
+								<div align=center class="col-md-6">
+									<svg id="test2" class="mypiechart"></svg>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<!-- .container-fluid -->
